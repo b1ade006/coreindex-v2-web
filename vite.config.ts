@@ -18,6 +18,26 @@ export default defineConfig(({ mode }) => {
       alias: {
         '@': path.resolve(__dirname, '.')
       }
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom'],
+            'lucide': ['lucide-react'],
+            'cms': [
+              './components/cms-dashboard/CmsDashboard',
+              './components/cms-add-provider/CmsAddProvider',
+              './components/cms-add-customer/CmsAddCustomer',
+              './components/cms-advertisers/CmsAdvertisers',
+              './components/cms-settings/CmsSettings',
+              './components/cms-taxonomy/CmsTaxonomy',
+              './components/cms-reviews/CmsReviews'
+            ]
+          }
+        }
+      },
+      chunkSizeWarningLimit: 600
     }
   }
 })
