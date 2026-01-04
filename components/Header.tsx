@@ -14,6 +14,7 @@ interface HeaderProps {
   onCaseStudiesClick?: () => void;
   onMarketResearchClick?: () => void;
   onViewAllProviders?: () => void;
+  onViewAllTalent?: () => void;
   onMethodologyClick?: () => void;
   onReviewsClick?: () => void;
   onLoginClick?: () => void;
@@ -45,6 +46,7 @@ const Header: React.FC<HeaderProps> = ({
   onCaseStudiesClick,
   onMarketResearchClick,
   onViewAllProviders,
+  onViewAllTalent,
   onMethodologyClick,
   onReviewsClick,
   onLoginClick,
