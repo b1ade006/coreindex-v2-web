@@ -6,10 +6,10 @@ import {
   Zap, 
   TrendingUp, 
   Users, 
-  Target, 
-  ChevronRight, 
+ 
+ 
   Plus, 
-  X, 
+ 
   CheckCircle2, 
   Sparkles, 
   Info,
@@ -19,8 +19,8 @@ import {
   ArrowRight,
   PieChart,
   Layers,
-  Cpu,
-  Globe,
+
+
   Building2,
   Filter
 } from 'lucide-react'

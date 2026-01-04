@@ -5,7 +5,7 @@ import { Provider } from '../../types'
 
 interface Props {
   onViewProfile: (provider: Provider) => void;
-  onBack: () => void;
+  onBack?: () => void;
 }
 
 const ReviewsDirectory: React.FC<Props> = ({ onViewProfile, onBack }) => {

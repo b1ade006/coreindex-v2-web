@@ -6,7 +6,7 @@ import {
   ChevronRight, 
   Search, 
   Filter, 
-  Trophy, 
+ 
   Sparkles, 
   Users, 
   Globe, 
@@ -14,7 +14,7 @@ import {
   ArrowRight,
   Zap,
   Star,
-  CheckCircle2,
+
   Building2,
   ChevronDown
 } from 'lucide-react'

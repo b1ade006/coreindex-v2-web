@@ -10,14 +10,14 @@ import {
   Fingerprint, 
   Globe, 
   Zap, 
-  Search, 
+ 
   Activity, 
   Shield, 
-  Award,
-  ChevronRight,
+
+
   ArrowRight,
   Server,
-  Cloud,
+
   // Fix: Added missing Target icon import
   Target
 } from 'lucide-react'

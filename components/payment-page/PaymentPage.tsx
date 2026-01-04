@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ShieldCheck, Lock, CreditCard, CheckCircle2, ChevronRight, ArrowRight, Shield, Award, Star, Sparkles, Rocket } from 'lucide-react'
+import { ShieldCheck, Lock, CreditCard, CheckCircle2, ChevronRight, ArrowRight, Shield, Award, Star, Sparkles } from 'lucide-react'
 
 interface PaymentPageProps {
   onSuccess: () => void;

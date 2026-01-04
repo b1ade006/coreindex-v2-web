@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { X, Mail, Lock, Shield, Building2, ChevronRight } from 'lucide-react'
+import { X, Lock, Shield, Building2, ChevronRight } from 'lucide-react'
 
 interface ProviderLoginModalProps {
   isOpen: boolean;

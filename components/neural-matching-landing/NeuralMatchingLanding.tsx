@@ -18,7 +18,7 @@ import {
   Lock,
   MessageSquare
 } from 'lucide-react'
-import { INDUSTRIES, USE_CASES } from '../../constants'
+import { INDUSTRIES } from '../../constants'
 
 interface Props {
   onBack: () => void;

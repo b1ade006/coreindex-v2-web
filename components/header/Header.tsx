@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { INDUSTRIES, USE_CASES } from '../../constants'
 import { Industry, UseCase } from '../../types'
-import { FileText, BarChart3, Newspaper, Tags, User, LogOut, Bookmark, LayoutDashboard, Settings, ArrowRight, Menu, X, ChevronDown, ChevronRight, Globe, Cpu } from 'lucide-react'
+import { FileText, BarChart3, Newspaper, Tags, User, LogOut, LayoutDashboard, Settings, ArrowRight, Menu, X, ChevronDown, ChevronRight } from 'lucide-react'
 
 interface HeaderProps {
   onLogoClick?: () => void;
@@ -46,7 +46,7 @@ const Header: React.FC<HeaderProps> = ({
   onCaseStudiesClick,
   onMarketResearchClick,
   onViewAllProviders,
-  onViewAllTalent,
+  onViewAllTalent: _onViewAllTalent,
   onMethodologyClick,
   onReviewsClick,
   onLoginClick,

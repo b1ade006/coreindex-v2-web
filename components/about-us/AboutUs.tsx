@@ -2,20 +2,16 @@
 import React from 'react'
 import { 
   ShieldCheck, 
-  Target, 
   Globe, 
   Zap, 
-  Users, 
   Cpu, 
   ArrowLeft, 
-  ArrowRight,
   Sparkles,
   Award,
   CheckCircle2,
   Database,
   Activity,
-  Lock,
-  Search
+  Lock
 } from 'lucide-react'
 
 interface Props {
