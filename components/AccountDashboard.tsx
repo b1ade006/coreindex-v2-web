@@ -31,7 +31,6 @@ import {
   MessageSquare,
   Clock,
   ArrowUpRight,
-  FileText,
   ArrowLeft,
   ChevronDown,
   Calendar,
@@ -609,7 +608,7 @@ const AccountDashboard: React.FC<Props> = ({
                             {statusOptions.map((opt, i) => (
                               <button key={i} className="w-full text-left px-5 py-3 hover:bg-gray-50 flex items-center gap-3 transition-colors">
                                 <span className={`p-1.5 rounded-lg ${opt.color.split(' ')[0]}`}>
-                                  {React.cloneElement(opt.icon as React.ReactElement, { className: 'w-3.5 h-3.5' })}
+                                  {React.cloneElement(opt.icon as React.ReactElement<{ className?: string }>, { className: 'w-3.5 h-3.5' })}
                                 </span>
                                 <span className="text-[13px] font-bold text-[#1d1d1f]">{opt.label}</span>
                               </button>
