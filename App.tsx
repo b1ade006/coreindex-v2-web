@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react'
 import Header from './components/Header';
 import Hero from './components/Hero';
 import CategoryGrid from './components/CategoryGrid';
@@ -49,27 +49,70 @@ import {
   Zap,
   ArrowRight
 } from 'lucide-react';
-import { INDUSTRIES, USE_CASES, MOCK_PROVIDERS, RECENT_REVIEWS } from './constants';
-import { Provider, Industry, UseCase, Inquiry } from './types';
+import { INDUSTRIES, USE_CASES, MOCK_PROVIDERS, RECENT_REVIEWS } from './constants'
+import { Provider, Industry, UseCase, Inquiry } from './types'
+import { useViewNavigation, useAuth, useModals, useShortlist, useInquiries } from './hooks'
 
-const App: React.FC = () => {
-  const [view, setView] = useState<'home' | 'results' | 'provider' | 'get-listed' | 'methodology' | 'reviews' | 'account' | 'provider-account' | 'rankings' | 'payment' | 'industries-landing' | 'capabilities-landing' | 'case-studies-landing' | 'case-study-detail' | 'providers-landing' | 'advertising-landing' | 'claim-profile' | 'neural-matching' | 'neural-matching-results' | 'cms' | 'provider-sponsorship' | 'about-us' | 'newsletter-landing' | 'partner-program' | 'partnership-application' | 'market-research' | 'how-to-hire' | 'project-catalog' | 'talent-scout' | 'safety-security'>('home');
-  const [dashboardSubView, setDashboardSubView] = useState<'shortlist' | 'profile' | 'settings' | 'inquiries'>('shortlist');
-  const [selectedProviders, setSelectedProviders] = useState<Provider[]>([]);
-  const [claimingProvider, setClaimingProvider] = useState<Provider | null>(null);
-  const [activeCategory, setActiveCategory] = useState<Industry | UseCase | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [matchingCriteria, setMatchingCriteria] = useState<any>(null);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [isProviderLoginOpen, setIsProviderLoginOpen] = useState(false);
-  const [isReviewOpen, setIsReviewOpen] = useState(false);
-  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userRole, setUserRole] = useState<'buyer' | 'provider'>('buyer');
-  const [selectedTier, setSelectedTier] = useState<string | null>(null);
-  const [isProviderVerified, setIsProviderVerified] = useState(false);
-  const [shortlist, setShortlist] = useState<Provider[]>(MOCK_PROVIDERS.slice(0, 2));
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+function App () {
+  // Custom hooks
+  const {
+    view,
+    selectedProviders,
+    claimingProvider,
+    activeCategory,
+    searchQuery,
+    matchingCriteria,
+    setView,
+    setSelectedProviders,
+    setClaimingProvider,
+    setActiveCategory,
+    setSearchQuery,
+    setMatchingCriteria,
+    navigateToView,
+    scrollToTop
+  } = useViewNavigation()
+
+  const {
+    isLoggedIn,
+    userRole,
+    isProviderVerified,
+    setIsLoggedIn,
+    setUserRole,
+    setIsProviderVerified,
+    handleLogin,
+    handleLogout,
+    verifyProvider
+  } = useAuth()
+
+  const {
+    isLoginOpen,
+    isProviderLoginOpen,
+    isReviewOpen,
+    isInquiryOpen,
+    setIsLoginOpen,
+    setIsProviderLoginOpen,
+    setIsReviewOpen,
+    setIsInquiryOpen,
+    openLogin,
+    closeLogin,
+    openInquiry,
+    closeInquiry
+  } = useModals()
+
+  const {
+    shortlist,
+    toggleShortlist,
+    removeFromShortlist
+  } = useShortlist()
+
+  const {
+    inquiries,
+    addMultipleInquiries
+  } = useInquiries()
+
+  // Local state
+  const [dashboardSubView, setDashboardSubView] = useState<'shortlist' | 'profile' | 'settings' | 'inquiries'>('shortlist')
+  const [selectedTier, setSelectedTier] = useState<string | null>(null)
 
   // Memoize top providers to ensure consistency between TopRated and Deduplication logic
   const topRatedProviders = useMemo(() => 
@@ -82,316 +125,201 @@ const App: React.FC = () => {
     return MOCK_PROVIDERS.filter(p => !topIds.includes(p.id)).slice(0, 8);
   }, [topRatedProviders]);
 
-  const handleSearch = (query: string) => {
-    const lowerQuery = query.toLowerCase().trim();
+  const handleSearch = useCallback((query: string) => {
+    const lowerQuery = query.toLowerCase().trim()
     
-    // Check if the query matches an industry name
-    const industryMatch = INDUSTRIES.find(i => i.name.toLowerCase() === lowerQuery);
-    // Check if the query matches a use case name
-    const useCaseMatch = USE_CASES.find(u => u.name.toLowerCase() === lowerQuery);
+    const industryMatch = INDUSTRIES.find(i => i.name.toLowerCase() === lowerQuery)
+    const useCaseMatch = USE_CASES.find(u => u.name.toLowerCase() === lowerQuery)
 
     if (industryMatch) {
-      setActiveCategory(industryMatch);
-      setSearchQuery('');
+      navigateToView('results', { category: industryMatch, query: '', providers: [] })
     } else if (useCaseMatch) {
-      setActiveCategory(useCaseMatch);
-      setSearchQuery('');
+      navigateToView('results', { category: useCaseMatch, query: '', providers: [] })
     } else {
-      setActiveCategory(null);
-      setSearchQuery(query);
+      navigateToView('results', { category: null, query, providers: [] })
     }
-    
-    setView('results');
-    setSelectedProviders([]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, [navigateToView])
 
-  const handleGoHome = () => {
-    setView('home');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    setSearchQuery('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleGoHome = useCallback(() => {
+    navigateToView('home', { providers: [], category: null, query: '' })
+  }, [navigateToView])
 
-  const handleViewProfile = (provider: Provider) => {
-    setSelectedProviders([provider]);
-    setView('provider');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleViewProfile = useCallback((provider: Provider) => {
+    navigateToView('provider', { providers: [provider] })
+  }, [navigateToView])
 
-  const handleRequestQuote = (input: Provider | Provider[]) => {
-    const providersArray = Array.isArray(input) ? input : [input];
-    setSelectedProviders(providersArray);
-    setIsInquiryOpen(true);
-  };
+  const handleRequestQuote = useCallback((input: Provider | Provider[]) => {
+    const providersArray = Array.isArray(input) ? input : [input]
+    setSelectedProviders(providersArray)
+    openInquiry()
+  }, [setSelectedProviders, openInquiry])
 
-  const handleGetListed = () => {
-    setView('get-listed');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleGetListed = useCallback(() => {
+    navigateToView('get-listed', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleClaimProfile = (provider: Provider) => {
-    setClaimingProvider(provider);
-    setView('claim-profile');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleClaimProfile = useCallback((provider: Provider) => {
+    navigateToView('claim-profile', { claimProvider: provider })
+  }, [navigateToView])
 
-  const handleNeuralMatching = () => {
-    setView('neural-matching');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleNeuralMatching = useCallback(() => {
+    navigateToView('neural-matching', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleNeuralMatchingComplete = (criteria: any) => {
-    setMatchingCriteria(criteria);
-    setView('neural-matching-results');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleNeuralMatchingComplete = useCallback((criteria: any) => {
+    navigateToView('neural-matching-results', { criteria })
+  }, [navigateToView])
 
-  const handleMethodology = () => {
-    setView('methodology');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleMethodology = useCallback(() => {
+    navigateToView('methodology', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleReviews = () => {
-    setView('reviews');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleReviews = useCallback(() => {
+    navigateToView('reviews', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleCaseStudies = () => {
-    setView('case-studies-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleCaseStudies = useCallback(() => {
+    navigateToView('case-studies-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleMarketResearch = () => {
-    setView('market-research');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleMarketResearch = useCallback(() => {
+    navigateToView('market-research', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleHowToHire = () => {
-    setView('how-to-hire');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleHowToHire = useCallback(() => {
+    navigateToView('how-to-hire', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleProjectCatalog = () => {
-    setView('project-catalog');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleProjectCatalog = useCallback(() => {
+    navigateToView('project-catalog', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleTalentScout = () => {
-    setView('talent-scout');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleTalentScout = useCallback(() => {
+    navigateToView('talent-scout', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleSafetySecurity = () => {
-    setView('safety-security');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleSafetySecurity = useCallback(() => {
+    navigateToView('safety-security', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleCaseStudyDetail = () => {
-    setView('case-study-detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleCaseStudyDetail = useCallback(() => {
+    setView('case-study-detail')
+    scrollToTop()
+  }, [setView, scrollToTop])
 
-  const handleViewAllProviders = () => {
-    setView('providers-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleViewAllProviders = useCallback(() => {
+    navigateToView('providers-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleViewAdvertising = () => {
-    setView('advertising-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleViewAdvertising = useCallback(() => {
+    navigateToView('advertising-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleRankings = () => {
-    setView('rankings');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleRankings = useCallback(() => {
+    navigateToView('rankings', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleAboutUs = () => {
-    setView('about-us');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleAboutUs = useCallback(() => {
+    navigateToView('about-us', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleNewsletter = () => {
-    setView('newsletter-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleNewsletter = useCallback(() => {
+    navigateToView('newsletter-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handlePartnerProgram = () => {
-    setView('partner-program');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handlePartnerProgram = useCallback(() => {
+    navigateToView('partner-program', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handlePartnershipApplication = () => {
-    setView('partnership-application');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handlePartnershipApplication = useCallback(() => {
+    navigateToView('partnership-application', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleAccount = (subView: 'shortlist' | 'profile' | 'settings' | 'inquiries' = 'shortlist') => {
+  const handleAccount = useCallback((subView: 'shortlist' | 'profile' | 'settings' | 'inquiries' = 'shortlist') => {
     if (isLoggedIn) {
       if (userRole === 'provider') {
-        setView('provider-account');
+        navigateToView('provider-account', { providers: [], category: null })
       } else {
-        setDashboardSubView(subView);
-        setView('account');
+        setDashboardSubView(subView)
+        navigateToView('account', { providers: [], category: null })
       }
-      setSelectedProviders([]);
-      setActiveCategory(null);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      setIsLoginOpen(true);
+      openLogin()
     }
-  };
+  }, [isLoggedIn, userRole, navigateToView, openLogin])
 
-  const handleLoginSuccess = (role: 'buyer' | 'provider' = 'buyer', tier?: string) => {
-    setIsLoggedIn(true);
-    setUserRole(role);
+  const handleLoginSuccess = useCallback((role: 'buyer' | 'provider' = 'buyer', tier?: string) => {
+    handleLogin(role)
     if (role === 'provider') {
       if (tier === 'Verified' || selectedTier === 'Verified') {
-        setView('payment');
+        setView('payment')
       } else {
-        setView('provider-account');
+        setView('provider-account')
       }
     } else {
-      if (view === 'home' || view === 'results' || view === 'provider') {
-        // stay
-      } else {
-        setView('home');
+      if (view !== 'home' && view !== 'results' && view !== 'provider') {
+        setView('home')
       }
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+    scrollToTop()
+  }, [handleLogin, selectedTier, view, setView, scrollToTop])
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setView('home');
-  };
+  const handleLogoutClick = useCallback(() => {
+    handleLogout()
+    setView('home')
+  }, [handleLogout, setView])
 
-  const handleToggleShortlist = (provider: Provider) => {
-    const isAlreadyShortlisted = shortlist.some(p => p.id === provider.id);
-    if (isAlreadyShortlisted) {
-      setShortlist(prev => prev.filter(p => p.id !== provider.id));
-    } else {
-      setShortlist(prev => [...prev, provider]);
-    }
-  };
+  const handleItemClick = useCallback((item: Industry | UseCase) => {
+    navigateToView('results', { category: item, query: '', providers: [] })
+  }, [navigateToView])
 
-  const handleRemoveFromShortlist = (id: string) => {
-    setShortlist(prev => prev.filter(p => p.id !== id));
-  };
+  const handleViewAllIndustries = useCallback(() => {
+    navigateToView('industries-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleItemClick = (item: Industry | UseCase) => {
-    setActiveCategory(item);
-    setSearchQuery('');
-    setView('results');
-    setSelectedProviders([]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleViewAllCapabilities = useCallback(() => {
+    navigateToView('capabilities-landing', { providers: [], category: null })
+  }, [navigateToView])
 
-  const handleViewAllIndustries = () => {
-    setView('industries-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleContactSuccess = useCallback((projectData: any) => {
+    addMultipleInquiries(selectedProviders, projectData)
+    handleLogin('buyer')
+    setDashboardSubView('inquiries')
+    navigateToView('account', { providers: [], category: null })
+  }, [addMultipleInquiries, selectedProviders, handleLogin, navigateToView])
 
-  const handleViewAllCapabilities = () => {
-    setView('capabilities-landing');
-    setSelectedProviders([]);
-    setActiveCategory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleContactSuccess = (projectData: any) => {
-    // Logic to add individual inquiries for each selected provider
-    const newInquiries: Inquiry[] = selectedProviders.map(provider => ({
-      id: `inq-${Date.now()}-${provider.id}`,
-      providerId: provider.id,
-      providerName: provider.name,
-      providerLogo: provider.logo,
-      project: projectData.projectName,
-      date: "Just now",
-      status: "Awaiting Response",
-      budget: projectData.budget,
-      brief: projectData.projectBrief,
-      timeline: projectData.timeline
-    }));
-
-    setInquiries(prev => [...newInquiries, ...prev]);
-    setIsLoggedIn(true);
-    setUserRole('buyer');
-    setDashboardSubView('inquiries');
-    setView('account');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const providerBenefits = [
+  const providerBenefits = useMemo(() => [
     {
-      title: "Targeted Enterprise Leads",
-      desc: "Connect directly with decision-makers from Fortune 500s actively seeking AI partners.",
+      title: 'Targeted Enterprise Leads',
+      desc: 'Connect directly with decision-makers from Fortune 500s actively seeking AI partners.',
       icon: <Users className="w-6 h-6 text-white" />
     },
     {
-      title: "Global Search Visibility",
-      desc: "Rank across 50+ specialized AI categories and industry niches.",
+      title: 'Global Search Visibility',
+      desc: 'Rank across 50+ specialized AI categories and industry niches.',
       icon: <Globe className="w-6 h-6 text-white" />
     },
     {
-      title: "Verified Industry Authority",
-      desc: "Build instant trust with the 'Verified Partner' badge and technical audits.",
+      title: 'Verified Industry Authority',
+      desc: 'Build instant trust with the \'Verified Partner\' badge and technical audits.',
       icon: <Award className="w-6 h-6 text-white" />
     },
     {
-      title: "Market Intelligence",
-      desc: "Access real-time data on trending sectors and technical needs.",
+      title: 'Market Intelligence',
+      desc: 'Access real-time data on trending sectors and technical needs.',
       icon: <TrendingUp className="w-6 h-6 text-white" />
     },
     {
-      title: "AI Match-Making",
-      desc: "Our neural selection engine recommends you based on your tech stack.",
+      title: 'AI Match-Making',
+      desc: 'Our neural selection engine recommends you based on your tech stack.',
       icon: <Cpu className="w-6 h-6 text-white" />
     },
     {
-      title: "Unrivaled ROI",
-      desc: "Join a marketplace where one listing puts you in front of thousands of CTOs.",
+      title: 'Unrivaled ROI',
+      desc: 'Join a marketplace where one listing puts you in front of thousands of CTOs.',
       icon: <Zap className="w-6 h-6 text-white" />
     }
-  ];
+  ], [])
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-[#0071e3]/10 selection:text-[#0071e3]">
@@ -411,7 +339,7 @@ const App: React.FC = () => {
           onViewAllTalent={handleTalentScout}
           onLoginClick={() => setIsLoginOpen(true)}
           onAccountClick={(sub) => handleAccount(sub as any)}
-          onLogout={handleLogout}
+          onLogout={handleLogoutClick}
           isLoggedIn={isLoggedIn}
         />
       )}
@@ -519,7 +447,7 @@ const App: React.FC = () => {
             provider={selectedProviders[0]} 
             onBack={handleGoHome} 
             shortlist={shortlist}
-            onToggleShortlist={handleToggleShortlist}
+            onToggleShortlist={toggleShortlist}
             onWriteReview={() => setIsReviewOpen(true)}
             onViewProfile={handleViewProfile}
             onClaimPage={() => handleClaimProfile(selectedProviders[0])}
@@ -609,7 +537,7 @@ const App: React.FC = () => {
             shortlist={shortlist} 
             inquiries={inquiries}
             onViewProfile={handleViewProfile} 
-            onRemoveFromShortlist={handleRemoveFromShortlist} 
+            onRemoveFromShortlist={removeFromShortlist} 
           />
         )}
         {view === 'provider-account' && (
