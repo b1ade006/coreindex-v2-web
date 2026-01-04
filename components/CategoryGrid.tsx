@@ -1,6 +1,6 @@
 
-import React from 'react';
-import { Industry, UseCase } from '../types';
+import React from 'react'
+import { Industry, UseCase } from '../types'
 
 interface Props {
   title: string;
@@ -11,7 +11,7 @@ interface Props {
 
 const CategoryGrid: React.FC<Props> = ({ title, items, type, onItemClick }) => {
   // Use a consistent 4-column layout for both types to align with the latest design requirements
-  const gridClasses = "grid grid-cols-2 lg:grid-cols-4 gap-6";
+  const gridClasses = 'grid grid-cols-2 lg:grid-cols-4 gap-6'
 
   return (
     <div className="py-10" id={type === 'industry' ? 'industries' : 'use-cases'}>
@@ -44,7 +44,7 @@ const CategoryGrid: React.FC<Props> = ({ title, items, type, onItemClick }) => {
           >
             <div className="mb-4 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-2 text-[#0071e3]">
               <div className="w-12 h-12 flex items-center justify-center">
-                {React.isValidElement(item.icon) ? React.cloneElement(item.icon as React.ReactElement<any>, { className: "w-8 h-8" }) : item.icon}
+                {React.isValidElement(item.icon) ? React.cloneElement(item.icon as React.ReactElement<any>, { className: 'w-8 h-8' }) : item.icon}
               </div>
             </div>
             <div className="text-[15px] font-bold text-center text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors">
@@ -64,7 +64,7 @@ const CategoryGrid: React.FC<Props> = ({ title, items, type, onItemClick }) => {
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CategoryGrid;
+export default CategoryGrid

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Check, 
   Rocket, 
@@ -11,8 +11,8 @@ import {
   X,
   Lock,
   ArrowRight
-} from 'lucide-react';
-import ProviderSignupModal from './ProviderSignupModal';
+} from 'lucide-react'
+import ProviderSignupModal from './ProviderSignupModal'
 
 interface Props {
   onBack: () => void;
@@ -21,87 +21,87 @@ interface Props {
 }
 
 const GetListed: React.FC<Props> = ({ onBack, onViewAdvertising, onProviderLogin }) => {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [isSignupOpen, setIsSignupOpen] = useState(false);
-  const [currentTier, setCurrentTier] = useState<string | null>(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(null)
+  const [isSignupOpen, setIsSignupOpen] = useState(false)
+  const [currentTier, setCurrentTier] = useState<string | null>(null)
 
   const pricingTiers = [
     {
-      name: "Basic",
-      subtitle: "Set Up Company Profile",
-      price: "Free",
-      cta: "Create a Free Profile",
-      description: "Basic includes:",
+      name: 'Basic',
+      subtitle: 'Set Up Company Profile',
+      price: 'Free',
+      cta: 'Create a Free Profile',
+      description: 'Basic includes:',
       features: [
-        { text: "Basic Company Information", included: true },
-        { text: "Basic Analytics", included: true },
-        { text: "Limited Case Studies", included: true },
-        { text: "CoreIndex Verification", included: false },
-        { text: "No Competitor Ads on Profile", included: false },
-        { text: "Priority Directory Placement", included: false },
-        { text: "Website Link from Directories", included: false }
+        { text: 'Basic Company Information', included: true },
+        { text: 'Basic Analytics', included: true },
+        { text: 'Limited Case Studies', included: true },
+        { text: 'CoreIndex Verification', included: false },
+        { text: 'No Competitor Ads on Profile', included: false },
+        { text: 'Priority Directory Placement', included: false },
+        { text: 'Website Link from Directories', included: false }
       ],
       popular: false
     },
     {
-      name: "Verified",
-      subtitle: "Build Credibility & Buyer Trust",
-      price: "$499/year",
-      cta: "Get Verified",
-      description: "Everything in Basic, and:",
+      name: 'Verified',
+      subtitle: 'Build Credibility & Buyer Trust',
+      price: '$499/year',
+      cta: 'Get Verified',
+      description: 'Everything in Basic, and:',
       features: [
-        { text: "Verification Builds Credibility", included: true },
-        { text: "Greater Visibility above Non-Verified", included: true },
-        { text: "No Competitors on Your Profile", included: true },
-        { text: "Link to Website from Directory Pages", included: true },
-        { text: "Custom URLs on Directory Page", included: true },
-        { text: "Unlimited Case Studies", included: true },
-        { text: "365-Day Performance Data", included: true },
-        { text: "Dedicated Support Rep", included: true }
+        { text: 'Verification Builds Credibility', included: true },
+        { text: 'Greater Visibility above Non-Verified', included: true },
+        { text: 'No Competitors on Your Profile', included: true },
+        { text: 'Link to Website from Directory Pages', included: true },
+        { text: 'Custom URLs on Directory Page', included: true },
+        { text: 'Unlimited Case Studies', included: true },
+        { text: '365-Day Performance Data', included: true },
+        { text: 'Dedicated Support Rep', included: true }
       ],
       popular: true
     },
     {
-      name: "Advertiser",
-      subtitle: "Boost Visibility on Directories",
-      price: "Custom Pricing",
-      cta: "Learn About Advertising",
-      description: "Everything in Verified, and:",
+      name: 'Advertiser',
+      subtitle: 'Boost Visibility on Directories',
+      price: 'Custom Pricing',
+      cta: 'Learn About Advertising',
+      description: 'Everything in Verified, and:',
       features: [
-        { text: "Priority Placement on Service Pages", included: true },
-        { text: "Robust Targeting Options", included: true },
-        { text: "90-day Strategic Onboarding", included: true },
-        { text: "Dedicated Success Analyst", included: true }
+        { text: 'Priority Placement on Service Pages', included: true },
+        { text: 'Robust Targeting Options', included: true },
+        { text: '90-day Strategic Onboarding', included: true },
+        { text: 'Dedicated Success Analyst', included: true }
       ],
       popular: false,
       isAd: true
     }
-  ];
+  ]
 
   const faqs = [
     {
-      q: "How much does it cost to get listed?",
-      a: "Creating a basic profile and being listed in our directory is completely free. We also offer Verified and Advertiser tiers for agencies looking for advanced analytics and priority visibility."
+      q: 'How much does it cost to get listed?',
+      a: 'Creating a basic profile and being listed in our directory is completely free. We also offer Verified and Advertiser tiers for agencies looking for advanced analytics and priority visibility.'
     },
     {
-      q: "How does the review verification work?",
-      a: "We use a multi-step verification process. For high-value reviews, our analysts conduct phone interviews with your clients. For others, we verify identity via LinkedIn and proof of work documentation."
+      q: 'How does the review verification work?',
+      a: 'We use a multi-step verification process. For high-value reviews, our analysts conduct phone interviews with your clients. For others, we verify identity via LinkedIn and proof of work documentation.'
     },
     {
-      q: "Can I manage my own profile updates?",
-      a: "Yes. Once your agency is claimed, you have full access to a dashboard to update your service focus, add new case studies, and track your ranking progress."
+      q: 'Can I manage my own profile updates?',
+      a: 'Yes. Once your agency is claimed, you have full access to a dashboard to update your service focus, add new case studies, and track your ranking progress.'
     },
     {
-      q: "How long does it take to get verified?",
-      a: "Basic profiles are usually approved within 24-48 hours. The verification of your first client reviews typically takes 5-7 business days depending on client availability."
+      q: 'How long does it take to get verified?',
+      a: 'Basic profiles are usually approved within 24-48 hours. The verification of your first client reviews typically takes 5-7 business days depending on client availability.'
     }
-  ];
+  ]
 
   const handleSignupSuccess = () => {
     if (onProviderLogin) {
-      onProviderLogin('provider', currentTier || undefined);
+      onProviderLogin('provider', currentTier || undefined)
     }
-  };
+  }
 
   return (
     <div className="bg-[#fbfcfd] min-h-screen selection:bg-[#0071e3]/10 selection:text-[#0071e3]">
@@ -148,17 +148,17 @@ const GetListed: React.FC<Props> = ({ onBack, onViewAdvertising, onProviderLogin
                     type="button"
                     onClick={() => {
                       if (tier.isAd && onViewAdvertising) {
-                        onViewAdvertising();
+                        onViewAdvertising()
                       } else {
-                        setCurrentTier(tier.name);
-                        setIsSignupOpen(true);
+                        setCurrentTier(tier.name)
+                        setIsSignupOpen(true)
                       }
                     }}
                     className={`w-full py-3.5 rounded-xl font-black text-[14px] transition-all active:scale-95 shadow-md ${
-                    tier.popular 
-                      ? 'bg-[#0071e3] text-white hover:bg-[#0077ed] shadow-blue-500/20' 
-                      : 'bg-[#1d1d1f] text-white hover:bg-black'
-                  }`}>
+                      tier.popular 
+                        ? 'bg-[#0071e3] text-white hover:bg-[#0077ed] shadow-blue-500/20' 
+                        : 'bg-[#1d1d1f] text-white hover:bg-black'
+                    }`}>
                     {tier.cta}
                   </button>
                 </div>
@@ -206,18 +206,18 @@ const GetListed: React.FC<Props> = ({ onBack, onViewAdvertising, onProviderLogin
                 {[
                   {
                     icon: <ShieldCheck className="w-6 h-6 text-white" />,
-                    title: "The Badge of Trust",
-                    desc: "Agencies with the Verified Badge receive 4x more profile views and 3x higher direct inquiry rates."
+                    title: 'The Badge of Trust',
+                    desc: 'Agencies with the Verified Badge receive 4x more profile views and 3x higher direct inquiry rates.'
                   },
                   {
                     icon: <Trophy className="w-6 h-6 text-white" />,
-                    title: "Leaderboard Recognition",
-                    desc: "Our annual Global AI Index awards are the industry standard for recognizing technical excellence."
+                    title: 'Leaderboard Recognition',
+                    desc: 'Our annual Global AI Index awards are the industry standard for recognizing technical excellence.'
                   },
                   {
                     icon: <BarChart3 className="w-6 h-6 text-white" />,
-                    title: "Deep Intent Analytics",
-                    desc: "Identify exactly which Fortune 500 companies are auditing your capabilities in real-time."
+                    title: 'Deep Intent Analytics',
+                    desc: 'Identify exactly which Fortune 500 companies are auditing your capabilities in real-time.'
                   }
                 ].map((item, i) => (
                   <div key={i} className="flex gap-6">
@@ -242,30 +242,30 @@ const GetListed: React.FC<Props> = ({ onBack, onViewAdvertising, onProviderLogin
 
             <div className="bg-white/5 border border-white/10 rounded-[36px] p-8 md:p-10 backdrop-blur-md">
               <div className="bg-white rounded-[24px] p-8 text-[#1d1d1f] shadow-2xl relative">
-                 <div className="flex items-center gap-4 mb-6">
-                   <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center font-black text-lg">L</div>
-                   <div>
-                     <h5 className="font-black text-[15px]">Lumina AI Labs</h5>
-                     <div className="flex gap-0.5">
-                       {[...Array(5)].map((_, i) => <Star key={i} className="w-2.5 h-2.5 text-[#ffb33e] fill-current" />)}
-                     </div>
-                   </div>
-                 </div>
-                 <blockquote className="text-[16px] font-bold italic leading-relaxed mb-6">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center font-black text-lg">L</div>
+                  <div>
+                    <h5 className="font-black text-[15px]">Lumina AI Labs</h5>
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => <Star key={i} className="w-2.5 h-2.5 text-[#ffb33e] fill-current" />)}
+                    </div>
+                  </div>
+                </div>
+                <blockquote className="text-[16px] font-bold italic leading-relaxed mb-6">
                    "Since getting verified on CoreIndex, we've seen a massive shift in lead quality. We're now talking directly to CTOs at Global 2000s."
-                 </blockquote>
-                 <div className="flex items-center justify-between border-t border-gray-100 pt-5">
-                   <div>
-                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Growth ROI</span>
-                     <span className="text-[16px] font-black text-green-600">+340%</span>
-                   </div>
-                   <div className="text-right">
-                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Status</span>
-                     <span className="text-[13px] font-black text-[#0071e3] flex items-center gap-1">
-                       <ShieldCheck className="w-3.5 h-3.5" /> VERIFIED
-                     </span>
-                   </div>
-                 </div>
+                </blockquote>
+                <div className="flex items-center justify-between border-t border-gray-100 pt-5">
+                  <div>
+                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Growth ROI</span>
+                    <span className="text-[16px] font-black text-green-600">+340%</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Status</span>
+                    <span className="text-[13px] font-black text-[#0071e3] flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5" /> VERIFIED
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -305,7 +305,7 @@ const GetListed: React.FC<Props> = ({ onBack, onViewAdvertising, onProviderLogin
       />
 
     </div>
-  );
-};
+  )
+}
 
-export default GetListed;
+export default GetListed

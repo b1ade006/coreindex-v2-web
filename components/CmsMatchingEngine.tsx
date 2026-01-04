@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Zap, 
   Cpu, 
@@ -22,12 +22,12 @@ import {
   Save,
   Globe,
   Database
-} from 'lucide-react';
+} from 'lucide-react'
 
 const CmsMatchingEngine: React.FC = () => {
-  const [view, setView] = useState<'dashboard' | 'config' | 'deploy'>('dashboard');
-  const [isDeploying, setIsDeploying] = useState(false);
-  const [deployProgress, setDeployProgress] = useState(0);
+  const [view, setView] = useState<'dashboard' | 'config' | 'deploy'>('dashboard')
+  const [isDeploying, setIsDeploying] = useState(false)
+  const [deployProgress, setDeployProgress] = useState(0)
 
   // Mock data for recent matches
   const recentMatches = [
@@ -35,25 +35,25 @@ const CmsMatchingEngine: React.FC = () => {
     { id: 'm2', user: 'j.wilson@investocorp.com', industry: 'Fintech', objective: 'Custom LLM', matches: ['EtherMind', 'NeuralNexus'], time: '14 mins ago', score: '94.2%' },
     { id: 'm3', user: 'ops@greenflux.energy', industry: 'Energy', objective: 'Grid Balancing', matches: ['GreenFlux', 'AutoAura'], time: '1h ago', score: '99.1%' },
     { id: 'm4', user: 'tech@apexlaw.com', industry: 'Legal', objective: 'Contract Audit', matches: ['Cognito Legal', 'EtherMind'], time: '3h ago', score: '89.5%' },
-  ];
+  ]
 
   const handleDeploy = () => {
-    setIsDeploying(true);
-    setDeployProgress(0);
+    setIsDeploying(true)
+    setDeployProgress(0)
     const interval = setInterval(() => {
       setDeployProgress(prev => {
         if (prev >= 100) {
-          clearInterval(interval);
+          clearInterval(interval)
           setTimeout(() => {
-            setIsDeploying(false);
-            setView('dashboard');
-          }, 1000);
-          return 100;
+            setIsDeploying(false)
+            setView('dashboard')
+          }, 1000)
+          return 100
         }
-        return prev + 5;
-      });
-    }, 100);
-  };
+        return prev + 5
+      })
+    }, 100)
+  }
 
   if (view === 'config') {
     return (
@@ -161,7 +161,7 @@ const CmsMatchingEngine: React.FC = () => {
           </div>
         </div>
       </div>
-    );
+    )
   }
 
   if (view === 'deploy') {
@@ -229,7 +229,7 @@ const CmsMatchingEngine: React.FC = () => {
           </div>
         )}
       </div>
-    );
+    )
   }
 
   return (
@@ -268,7 +268,7 @@ const CmsMatchingEngine: React.FC = () => {
               <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
                 {stat.icon}
               </div>
-              <span className={`text-[11px] font-black text-green-600 uppercase`}>{stat.change}</span>
+              <span className={'text-[11px] font-black text-green-600 uppercase'}>{stat.change}</span>
             </div>
             <div className="text-[24px] font-black text-slate-900">{stat.value}</div>
             <div className="text-[12px] font-black text-slate-400 uppercase tracking-widest">{stat.label}</div>
@@ -331,50 +331,50 @@ const CmsMatchingEngine: React.FC = () => {
         {/* Algorithm Weights Sidebar */}
         <div className="lg:col-span-4 space-y-6">
           <div className="bg-slate-900 text-white rounded-3xl p-8 relative overflow-hidden">
-             <div className="absolute top-0 right-0 p-8">
-                <Cpu className="w-12 h-12 text-blue-500 opacity-20" />
-             </div>
-             <h3 className="text-[18px] font-black mb-8 relative z-10">Active Weights</h3>
-             <div className="space-y-6 relative z-10">
-               {[
-                 { label: 'Sector Expertise', weight: 40 },
-                 { label: 'Tech Stack Overlap', weight: 35 },
-                 { label: 'Client Satisfaction', weight: 20 },
-                 { label: 'Geographic Distance', weight: 5 }
-               ].map((w, i) => (
-                 <div key={i}>
-                    <div className="flex justify-between text-[12px] font-bold mb-2">
-                       <span className="text-slate-400">{w.label}</span>
-                       <span className="text-white">{w.weight}%</span>
-                    </div>
-                    <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                       <div className="h-full bg-blue-500 rounded-full" style={{ width: `${w.weight}%` }}></div>
-                    </div>
-                 </div>
-               ))}
-             </div>
-             <button onClick={() => setView('deploy')} className="w-full mt-8 py-3 bg-white/10 border border-white/10 rounded-xl text-[12px] font-black hover:bg-white/20 transition-all">
+            <div className="absolute top-0 right-0 p-8">
+              <Cpu className="w-12 h-12 text-blue-500 opacity-20" />
+            </div>
+            <h3 className="text-[18px] font-black mb-8 relative z-10">Active Weights</h3>
+            <div className="space-y-6 relative z-10">
+              {[
+                { label: 'Sector Expertise', weight: 40 },
+                { label: 'Tech Stack Overlap', weight: 35 },
+                { label: 'Client Satisfaction', weight: 20 },
+                { label: 'Geographic Distance', weight: 5 }
+              ].map((w, i) => (
+                <div key={i}>
+                  <div className="flex justify-between text-[12px] font-bold mb-2">
+                    <span className="text-slate-400">{w.label}</span>
+                    <span className="text-white">{w.weight}%</span>
+                  </div>
+                  <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-full bg-blue-500 rounded-full" style={{ width: `${w.weight}%` }}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button onClick={() => setView('deploy')} className="w-full mt-8 py-3 bg-white/10 border border-white/10 rounded-xl text-[12px] font-black hover:bg-white/20 transition-all">
                Adjust Weight Distribution
-             </button>
+            </button>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-3xl p-6">
-             <h3 className="text-[15px] font-black text-slate-900 mb-4 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-slate-400" />
+            <h3 className="text-[15px] font-black text-slate-900 mb-4 flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-slate-400" />
                 Debug Console
-             </h3>
-             <div className="bg-slate-50 rounded-xl p-4 font-mono text-[10px] text-slate-600 space-y-1">
-                <div>[14:42:01] Inference starting...</div>
-                <div>[14:42:01] Load: 0.42 ops/sec</div>
-                <div>[14:42:01] Cache hit: 94%</div>
-                <div>[14:42:01] Match success.</div>
-                <div className="animate-pulse">_</div>
-             </div>
+            </h3>
+            <div className="bg-slate-50 rounded-xl p-4 font-mono text-[10px] text-slate-600 space-y-1">
+              <div>[14:42:01] Inference starting...</div>
+              <div>[14:42:01] Load: 0.42 ops/sec</div>
+              <div>[14:42:01] Cache hit: 94%</div>
+              <div>[14:42:01] Match success.</div>
+              <div className="animate-pulse">_</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CmsMatchingEngine;
+export default CmsMatchingEngine

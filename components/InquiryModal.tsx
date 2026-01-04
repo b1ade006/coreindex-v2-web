@@ -1,7 +1,7 @@
 
-import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, ArrowRight, ShieldCheck, Mail, Lock, Briefcase, Target, Clock, Zap, UserPlus, Users } from 'lucide-react';
-import { Provider } from '../types';
+import React, { useState, useEffect } from 'react'
+import { X, CheckCircle2, ArrowRight, ShieldCheck, Mail, Lock, Briefcase, Target, Clock, Zap, UserPlus, Users } from 'lucide-react'
+import { Provider } from '../types'
 
 interface Props {
   isOpen: boolean;
@@ -12,50 +12,50 @@ interface Props {
 }
 
 const InquiryModal: React.FC<Props> = ({ isOpen, onClose, providers, isLoggedIn, onSuccess }) => {
-  const [step, setStep] = useState<1 | 2 | 3>(isLoggedIn ? 2 : 1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(isLoggedIn ? 2 : 1)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState({
     projectName: '',
     projectBrief: '',
     budget: '',
     timeline: ''
-  });
+  })
 
   useEffect(() => {
     if (isOpen) {
-      setStep(isLoggedIn ? 2 : 1);
-      document.body.style.overflow = 'hidden';
+      setStep(isLoggedIn ? 2 : 1)
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = 'unset'
     }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [isOpen, isLoggedIn]);
+    return () => { document.body.style.overflow = 'unset' }
+  }, [isOpen, isLoggedIn])
 
   const handleAuthSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     setTimeout(() => {
-      setStep(2);
-      setIsSubmitting(false);
-    }, 1200);
-  };
+      setStep(2)
+      setIsSubmitting(false)
+    }, 1200)
+  }
 
   const handleProjectSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulation logic before moving to success screen
     setTimeout(() => {
-      setIsSubmitting(false);
-      setStep(3);
-    }, 1500);
-  };
+      setIsSubmitting(false)
+      setStep(3)
+    }, 1500)
+  }
 
   const handleFinalize = () => {
-    onSuccess(formData);
-    onClose();
-  };
+    onSuccess(formData)
+    onClose()
+  }
 
-  if (!isOpen || providers.length === 0) return null;
+  if (!isOpen || providers.length === 0) return null
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
@@ -246,19 +246,19 @@ const InquiryModal: React.FC<Props> = ({ isOpen, onClose, providers, isLoggedIn,
               </p>
               
               <div className="bg-gray-50 rounded-2xl p-7 mb-10 text-left border border-gray-100">
-                 <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-4">Pipeline Status</div>
-                 <ul className="space-y-4">
-                   {[
-                     "The providers review your technical requirements",
-                     "An analyst confirms project feasibility across nodes",
-                     "You'll be notified as each agency responds"
-                   ].map((t, i) => (
-                     <li key={i} className="flex gap-4 text-[13px] font-bold text-[#1d1d1f]">
-                       <div className="w-6 h-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[10px] text-[#0071e3] shrink-0 font-black shadow-sm">{i+1}</div>
-                       <span className="leading-tight">{t}</span>
-                     </li>
-                   ))}
-                 </ul>
+                <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-4">Pipeline Status</div>
+                <ul className="space-y-4">
+                  {[
+                    'The providers review your technical requirements',
+                    'An analyst confirms project feasibility across nodes',
+                    'You\'ll be notified as each agency responds'
+                  ].map((t, i) => (
+                    <li key={i} className="flex gap-4 text-[13px] font-bold text-[#1d1d1f]">
+                      <div className="w-6 h-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[10px] text-[#0071e3] shrink-0 font-black shadow-sm">{i+1}</div>
+                      <span className="leading-tight">{t}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <button 
@@ -273,7 +273,7 @@ const InquiryModal: React.FC<Props> = ({ isOpen, onClose, providers, isLoggedIn,
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default InquiryModal;
+export default InquiryModal

@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Star, 
   Search, 
@@ -19,10 +19,10 @@ import {
   ShieldAlert,
   // Added Zap to fix "Cannot find name 'Zap'" error on line 144
   Zap
-} from 'lucide-react';
+} from 'lucide-react'
 
 const CmsReviews: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'pending' | 'flagged'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'pending' | 'flagged'>('all')
 
   // Mock Review Data for CMS
   const mockCmsReviews = [
@@ -34,7 +34,7 @@ const CmsReviews: React.FC = () => {
       rating: 5, 
       status: 'Published', 
       date: '2h ago', 
-      comment: "Outstanding technical depth on our RAG implementation. Security was handled flawlessly.",
+      comment: 'Outstanding technical depth on our RAG implementation. Security was handled flawlessly.',
       identityVerified: true,
       sentiment: 'Positive'
     },
@@ -46,7 +46,7 @@ const CmsReviews: React.FC = () => {
       rating: 4, 
       status: 'Pending', 
       date: '5h ago', 
-      comment: "Solid delivery on computer vision nodes, though timeline shifted by 2 weeks.",
+      comment: 'Solid delivery on computer vision nodes, though timeline shifted by 2 weeks.',
       identityVerified: true,
       sentiment: 'Neutral'
     },
@@ -70,11 +70,11 @@ const CmsReviews: React.FC = () => {
       rating: 5, 
       status: 'Published', 
       date: '2d ago', 
-      comment: "EtherMind is the real deal for custom transformer research.",
+      comment: 'EtherMind is the real deal for custom transformer research.',
       identityVerified: true,
       sentiment: 'Positive'
     },
-  ];
+  ]
 
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-500">
@@ -142,10 +142,10 @@ const CmsReviews: React.FC = () => {
             />
           </div>
           <div className="flex items-center gap-3">
-             <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-[#0071e3] rounded-lg text-[11px] font-black uppercase tracking-wider">
-               <Zap className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-[#0071e3] rounded-lg text-[11px] font-black uppercase tracking-wider">
+              <Zap className="w-3.5 h-3.5" />
                Neural Fraud Detection Active
-             </div>
+            </div>
           </div>
         </div>
 
@@ -184,8 +184,8 @@ const CmsReviews: React.FC = () => {
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-1.5">
-                       <span className="text-[15px] font-black text-slate-900">{rev.rating}</span>
-                       <Star className="w-3.5 h-3.5 text-amber-500 fill-current" />
+                      <span className="text-[15px] font-black text-slate-900">{rev.rating}</span>
+                      <Star className="w-3.5 h-3.5 text-amber-500 fill-current" />
                     </div>
                     <div className={`text-[10px] font-black uppercase tracking-wider ${rev.sentiment === 'Positive' ? 'text-green-600' : rev.sentiment === 'Negative' ? 'text-red-600' : 'text-slate-400'}`}>
                       {rev.sentiment} Sentiment
@@ -194,29 +194,29 @@ const CmsReviews: React.FC = () => {
                   <td className="px-6 py-5">
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
                       rev.status === 'Published' ? 'bg-green-50 text-green-700' : 
-                      rev.status === 'Pending' ? 'bg-blue-50 text-blue-700' : 'bg-red-50 text-red-700'
+                        rev.status === 'Pending' ? 'bg-blue-50 text-blue-700' : 'bg-red-50 text-red-700'
                     }`}>
                       {rev.status === 'Published' ? <CheckCircle2 className="w-2.5 h-2.5" /> : 
-                       rev.status === 'Pending' ? <Clock className="w-2.5 h-2.5" /> : <AlertTriangle className="w-2.5 h-2.5" />}
+                        rev.status === 'Pending' ? <Clock className="w-2.5 h-2.5" /> : <AlertTriangle className="w-2.5 h-2.5" />}
                       {rev.status}
                     </span>
                   </td>
                   <td className="px-6 py-5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                       {rev.status === 'Pending' && (
-                         <button className="p-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-all" title="Approve">
-                           <CheckCircle2 className="w-4 h-4" />
-                         </button>
-                       )}
-                       <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-[#0071e3] transition-all" title="View Detail">
-                         <Eye className="w-4 h-4" />
-                       </button>
-                       <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-red-500 transition-all" title="Delete">
-                         <Trash2 className="w-4 h-4" />
-                       </button>
-                       <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 transition-all">
-                         <MoreVertical className="w-4 h-4" />
-                       </button>
+                      {rev.status === 'Pending' && (
+                        <button className="p-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-all" title="Approve">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </button>
+                      )}
+                      <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-[#0071e3] transition-all" title="View Detail">
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-red-500 transition-all" title="Delete">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                      <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 transition-all">
+                        <MoreVertical className="w-4 h-4" />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -226,15 +226,15 @@ const CmsReviews: React.FC = () => {
         </div>
         
         <div className="p-6 bg-slate-50/30 border-t border-slate-100 flex items-center justify-between">
-           <span className="text-[12px] font-medium text-slate-500">Identity-linked project audits: 92% (Target: >90%)</span>
-           <div className="flex gap-2">
-             <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Previous</button>
-             <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Next</button>
-           </div>
+          <span className="text-[12px] font-medium text-slate-500">Identity-linked project audits: 92% (Target: &gt;90%)</span>
+          <div className="flex gap-2">
+            <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Previous</button>
+            <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Next</button>
+          </div>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CmsReviews;
+export default CmsReviews

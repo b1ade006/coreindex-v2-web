@@ -1,6 +1,6 @@
 
-import React from 'react';
-import { Provider } from '../types';
+import React from 'react'
+import { Provider } from '../types'
 
 interface Props {
   provider: Provider;
@@ -34,19 +34,19 @@ const ProviderCard: React.FC<Props> = ({ provider }) => {
       'p23': '1522202176988-66273c2fd55f', // Edu
       'p24': '1563986768609-322da13575f3', // SecurityNode
       'p25': '1436491865332-7a61a109cc05', // AeroLink
-    };
+    }
     
-    const baseId = id.split(' ')[0];
-    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d';
-    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`;
-  };
+    const baseId = id.split(' ')[0]
+    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d'
+    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`
+  }
 
-  const screenshotUrl = getBusinessScreenshot(provider.id);
+  const screenshotUrl = getBusinessScreenshot(provider.id)
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80';
-  };
+    const target = e.target as HTMLImageElement
+    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+  }
 
   return (
     <div className="bg-white border border-gray-100 rounded-[22px] card-hover-effect flex flex-col h-full overflow-hidden group">
@@ -122,7 +122,7 @@ const ProviderCard: React.FC<Props> = ({ provider }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProviderCard;
+export default ProviderCard

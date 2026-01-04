@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Users, 
   Building2, 
@@ -32,31 +32,31 @@ import {
   Star,
   Database,
   Upload
-} from 'lucide-react';
-import { MOCK_PROVIDERS } from '../constants';
-import { Provider, Customer } from '../types';
-import CmsProviderDetail from './CmsProviderDetail';
-import CmsCustomerDetail from './CmsCustomerDetail';
-import CmsMatchingEngine from './CmsMatchingEngine';
-import CmsRevenueAnalytics from './CmsRevenueAnalytics';
-import CmsAddProvider from './CmsAddProvider';
-import CmsAddCustomer from './CmsAddCustomer';
-import CmsAdvertisers from './CmsAdvertisers';
-import CmsSettings from './CmsSettings';
-import CmsTaxonomy from './CmsTaxonomy';
-import CmsReviews from './CmsReviews';
+} from 'lucide-react'
+import { MOCK_PROVIDERS } from '../constants'
+import { Provider, Customer } from '../types'
+import CmsProviderDetail from './CmsProviderDetail'
+import CmsCustomerDetail from './CmsCustomerDetail'
+import CmsMatchingEngine from './CmsMatchingEngine'
+import CmsRevenueAnalytics from './CmsRevenueAnalytics'
+import CmsAddProvider from './CmsAddProvider'
+import CmsAddCustomer from './CmsAddCustomer'
+import CmsAdvertisers from './CmsAdvertisers'
+import CmsSettings from './CmsSettings'
+import CmsTaxonomy from './CmsTaxonomy'
+import CmsReviews from './CmsReviews'
 
 interface Props {
   onBack: () => void;
 }
 
 const CmsDashboard: React.FC<Props> = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState<'providers' | 'customers' | 'inquiries' | 'matching' | 'revenue' | 'advertisers' | 'settings' | 'taxonomy' | 'reviews'>('providers');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
-  const [isAddingProvider, setIsAddingProvider] = useState(false);
-  const [isAddingCustomer, setIsAddingCustomer] = useState(false);
+  const [activeTab, setActiveTab] = useState<'providers' | 'customers' | 'inquiries' | 'matching' | 'revenue' | 'advertisers' | 'settings' | 'taxonomy' | 'reviews'>('providers')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null)
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null)
+  const [isAddingProvider, setIsAddingProvider] = useState(false)
+  const [isAddingCustomer, setIsAddingCustomer] = useState(false)
 
   // Mock Customer Data
   const mockCustomers: Customer[] = [
@@ -64,29 +64,29 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
     { id: 'c2', name: 'Sarah Chen', company: 'MedTech Global', role: 'CTO', karma: 1250, status: 'Active', joined: 'Oct 2023', email: 's.chen@medtech.io', location: 'San Francisco, CA', bio: 'CTO with a focus on medical imaging and patient data privacy.' },
     { id: 'c3', name: 'Michael Smith', company: 'Auto Dynamics', role: 'VP Engineering', karma: 420, status: 'Pending', joined: 'Feb 2024', email: 'm.smith@autodynamics.com', location: 'Detroit, MI' },
     { id: 'c4', name: 'David Miller', company: 'Retail Hub', role: 'Head of Data', karma: 150, status: 'Active', joined: 'Feb 2024', email: 'd.miller@retailhub.com', location: 'Austin, TX' },
-  ];
+  ]
 
   // Mock Inquiry Data
   const mockInquiries = [
     { id: 'i1', provider: 'NeuralNexus Systems', customer: 'Alex Johnson', project: 'Healthcare RAG Pipeline', status: 'In Review', date: '2h ago' },
     { id: 'i2', provider: 'Visionary AI Lab', customer: 'Sarah Chen', project: 'Defect Detection 2.0', status: 'Replied', date: '5h ago' },
     { id: 'i3', provider: 'DataPulse Analytics', customer: 'David Miller', project: 'Inventory Prediction', status: 'Awaiting', date: '1d ago' },
-  ];
+  ]
 
   if (selectedProvider) {
-    return <CmsProviderDetail provider={selectedProvider} onBack={() => setSelectedProvider(null)} />;
+    return <CmsProviderDetail provider={selectedProvider} onBack={() => setSelectedProvider(null)} />
   }
 
   if (selectedCustomer) {
-    return <CmsCustomerDetail customer={selectedCustomer} onBack={() => setSelectedCustomer(null)} />;
+    return <CmsCustomerDetail customer={selectedCustomer} onBack={() => setSelectedCustomer(null)} />
   }
 
   if (isAddingProvider) {
-    return <CmsAddProvider onBack={() => setIsAddingProvider(false)} />;
+    return <CmsAddProvider onBack={() => setIsAddingProvider(false)} />
   }
 
   if (isAddingCustomer) {
-    return <CmsAddCustomer onBack={() => setIsAddingCustomer(false)} />;
+    return <CmsAddCustomer onBack={() => setIsAddingCustomer(false)} />
   }
 
   // Dynamic stats based on active tab
@@ -97,15 +97,15 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
         { label: 'Organic (Free)', value: '1,197', change: '+18', icon: <Zap className="w-5 h-5 text-amber-500" /> },
         { label: 'Self-Serve Verified', value: '368', change: '+12', icon: <ShieldCheck className="w-5 h-5 text-[#0071e3]" /> },
         { label: 'Admin Onboarded', value: '277', change: '-6', icon: <Database className="w-5 h-5 text-purple-500" /> }
-      ];
+      ]
     }
     return [
       { label: 'Total Customers', value: '12,480', change: '+156', icon: <Users className="w-5 h-5 text-purple-500" /> },
       { label: 'Pending Audits', value: '18', change: '-2', icon: <ShieldCheck className="w-5 h-5 text-amber-500" /> },
       { label: 'Inquiry Volume', value: '428', change: '+42%', icon: <TrendingUp className="w-5 h-5 text-green-500" /> },
       { label: 'Shortlist Adds', value: '2.4k', change: '+8%', icon: <Target className="w-5 h-5 text-blue-500" /> }
-    ];
-  };
+    ]
+  }
 
   return (
     <div className="bg-[#f8fafc] min-h-screen flex flex-col">
@@ -279,9 +279,9 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
                     <button 
                       onClick={() => {
                         if (activeTab === 'providers') {
-                          setIsAddingProvider(true);
+                          setIsAddingProvider(true)
                         } else if (activeTab === 'customers') {
-                          setIsAddingCustomer(true);
+                          setIsAddingCustomer(true)
                         }
                       }}
                       className="flex items-center gap-2 px-4 py-2.5 bg-[#1d1d1f] text-white rounded-xl text-[13px] font-black hover:bg-black"
@@ -326,22 +326,22 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
                           </td>
                           <td className="px-6 py-5">
                             <div className="flex items-center gap-2">
-                               <div className={`w-3 h-3 rounded-full ${p.verified ? 'bg-[#0071e3]' : 'bg-slate-200'}`}></div>
-                               <span className="text-[13px] font-bold text-slate-700">{p.verified ? 'YES' : 'NO'}</span>
+                              <div className={`w-3 h-3 rounded-full ${p.verified ? 'bg-[#0071e3]' : 'bg-slate-200'}`}></div>
+                              <span className="text-[13px] font-bold text-slate-700">{p.verified ? 'YES' : 'NO'}</span>
                             </div>
                           </td>
                           <td className="px-6 py-5 text-[13px] font-medium text-slate-500">{p.founded}</td>
                           <td className="px-6 py-5 text-right">
                             <div className="flex items-center justify-end gap-2">
-                               <button 
-                                 onClick={() => setSelectedProvider(p)}
-                                 className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-[#0071e3] transition-all"
-                                >
-                                 <Edit className="w-4 h-4" />
-                               </button>
-                               <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-red-500 transition-all">
-                                 <Trash2 className="w-4 h-4" />
-                               </button>
+                              <button 
+                                onClick={() => setSelectedProvider(p)}
+                                className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-[#0071e3] transition-all"
+                              >
+                                <Edit className="w-4 h-4" />
+                              </button>
+                              <button className="p-2 hover:bg-white hover:shadow-sm rounded-lg text-slate-400 hover:text-red-500 transition-all">
+                                <Trash2 className="w-4 h-4" />
+                              </button>
                             </div>
                           </td>
                         </tr>
@@ -413,11 +413,11 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
 
                 {/* Pagination */}
                 <div className="p-6 bg-slate-50/30 border-t border-slate-100 flex items-center justify-between">
-                   <span className="text-[12px] font-medium text-slate-500">Showing 1-10 of {activeTab === 'providers' ? '1,842' : '12,480'} entries</span>
-                   <div className="flex gap-2">
-                     <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Previous</button>
-                     <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Next</button>
-                   </div>
+                  <span className="text-[12px] font-medium text-slate-500">Showing 1-10 of {activeTab === 'providers' ? '1,842' : '12,480'} entries</span>
+                  <div className="flex gap-2">
+                    <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Previous</button>
+                    <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-[12px] font-bold hover:bg-slate-50 transition-all">Next</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -425,7 +425,7 @@ const CmsDashboard: React.FC<Props> = ({ onBack }) => {
         </main>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CmsDashboard;
+export default CmsDashboard

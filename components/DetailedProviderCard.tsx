@@ -1,7 +1,7 @@
 
-import React from 'react';
-import { Provider } from '../types';
-import { MapPin, Users, DollarSign, Clock, ExternalLink, ChevronRight, Trophy, ShieldCheck, Star, CheckCircle2, Zap } from 'lucide-react';
+import React from 'react'
+import { Provider } from '../types'
+import { MapPin, Users, DollarSign, Clock, ExternalLink, ChevronRight, Trophy, ShieldCheck, Star, CheckCircle2, Zap } from 'lucide-react'
 
 interface Props {
   provider: Provider;
@@ -48,19 +48,19 @@ const DetailedProviderCard: React.FC<Props> = ({
       'p23': '1522202176988-66273c2fd55f', // Edu
       'p24': '1563986768609-322da13575f3', // SecurityNode
       'p25': '1436491865332-7a61a109cc05', // AeroLink
-    };
+    }
     
     // Ensure we handle IDs that might have extra strings (like sponsored)
-    const baseId = id.split(' ')[0];
-    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d';
-    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1200&q=80`;
-  };
+    const baseId = id.split(' ')[0]
+    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d'
+    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1200&q=80`
+  }
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
+    const target = e.target as HTMLImageElement
     // Fallback to a high-quality tech/office shot if specific photo fails
-    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80';
-  };
+    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+  }
 
   return (
     <div className={`bg-white border rounded-[24px] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] transition-all overflow-hidden group relative ${isSelected ? 'border-[#0071e3] ring-2 ring-[#0071e3]/10' : provider.verified ? 'border-[#0071e3]/30 ring-1 ring-[#0071e3]/5' : 'border-gray-100'}`}>
@@ -69,15 +69,15 @@ const DetailedProviderCard: React.FC<Props> = ({
       <div className="absolute top-6 right-6 z-40">
         <button 
           onClick={(e) => {
-            e.stopPropagation();
-            onToggleSelect?.(provider.id);
+            e.stopPropagation()
+            onToggleSelect?.(provider.id)
           }}
           className={`w-7 h-7 rounded-xl border-2 flex items-center justify-center transition-all transform active:scale-90 ${
             isSelected 
               ? 'bg-[#0071e3] border-[#0071e3] text-white shadow-lg shadow-blue-500/30' 
               : 'bg-white border-gray-200 hover:border-[#0071e3] hover:shadow-md'
           }`}
-          title={isSelected ? "Remove from bulk request" : "Add to bulk request"}
+          title={isSelected ? 'Remove from bulk request' : 'Add to bulk request'}
         >
           {isSelected ? <CheckCircle2 className="w-4 h-4" /> : <div className="w-1.5 h-1.5 rounded-full bg-gray-200 group-hover:bg-[#0071e3]/40"></div>}
         </button>
@@ -177,9 +177,9 @@ const DetailedProviderCard: React.FC<Props> = ({
           <button 
             onClick={() => {
               if (provider.verified) {
-                window.open(provider.website, '_blank');
+                window.open(provider.website, '_blank')
               } else {
-                onViewProfile?.(provider);
+                onViewProfile?.(provider)
               }
             }}
             className="w-full bg-[#0071e3] hover:bg-[#0077ed] text-white py-4 rounded-xl font-black text-[13px] flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 transition-all active:scale-[0.98]"
@@ -197,14 +197,14 @@ const DetailedProviderCard: React.FC<Props> = ({
           )}
           
           <div className="mt-4 pt-4 border-t border-gray-100 flex flex-col items-center">
-             <div className={`flex items-center gap-1.5 font-black text-[12px] ${provider.verified ? 'text-[#0071e3]' : 'text-green-600'}`}>
-               <CheckCircle2 className="w-3.5 h-3.5" /> {provider.verified ? 'Trust Vetted' : 'High Impact'}
-             </div>
+            <div className={`flex items-center gap-1.5 font-black text-[12px] ${provider.verified ? 'text-[#0071e3]' : 'text-green-600'}`}>
+              <CheckCircle2 className="w-3.5 h-3.5" /> {provider.verified ? 'Trust Vetted' : 'High Impact'}
+            </div>
           </div>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default DetailedProviderCard;
+export default DetailedProviderCard

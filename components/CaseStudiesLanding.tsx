@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { MOCK_PROVIDERS, INDUSTRIES } from '../constants';
-import { Provider } from '../types';
+import React, { useState } from 'react'
+import { MOCK_PROVIDERS, INDUSTRIES } from '../constants'
+import { Provider } from '../types'
 import { 
   ChevronRight, 
   ArrowRight, 
@@ -19,7 +19,7 @@ import {
   Layers,
   Activity,
   Users
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -28,80 +28,80 @@ interface Props {
 }
 
 const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStudyClick }) => {
-  const [activeIndustry, setActiveIndustry] = useState<string>('All Industries');
+  const [activeIndustry, setActiveIndustry] = useState<string>('All Industries')
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80';
-  };
+    const target = e.target as HTMLImageElement
+    target.src = 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80'
+  }
 
   // Mock comprehensive case studies derived from providers
   const allCaseStudies = [
     {
       id: 'cs1',
       provider: MOCK_PROVIDERS[0], // NeuralNexus
-      title: "Secure RAG Implementation for Sovereign Wealth",
-      client: "Global Asset Mgmt",
-      industry: "Fintech",
-      metric: "94% Accuracy",
-      metricDesc: "In document retrieval latency",
-      challenge: "Processing 1M+ legacy financial documents with zero data leakage risk.",
-      solution: "On-prem custom transformer fine-tuning with vectorized metadata tagging.",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+      title: 'Secure RAG Implementation for Sovereign Wealth',
+      client: 'Global Asset Mgmt',
+      industry: 'Fintech',
+      metric: '94% Accuracy',
+      metricDesc: 'In document retrieval latency',
+      challenge: 'Processing 1M+ legacy financial documents with zero data leakage risk.',
+      solution: 'On-prem custom transformer fine-tuning with vectorized metadata tagging.',
+      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80'
     },
     {
       id: 'cs2',
       provider: MOCK_PROVIDERS[1], // Visionary AI
-      title: "Real-time Defect Detection in Semi-conductor Fab",
-      client: "NexGen Micro",
-      industry: "Manufacturing",
-      metric: "400% ROI",
-      metricDesc: "Reduction in manual QC costs",
-      challenge: "High false-positive rates in legacy computer vision systems costing $2M/mo.",
-      solution: "Edge-deployed YOLOv8 architecture with continuous active learning loops.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+      title: 'Real-time Defect Detection in Semi-conductor Fab',
+      client: 'NexGen Micro',
+      industry: 'Manufacturing',
+      metric: '400% ROI',
+      metricDesc: 'Reduction in manual QC costs',
+      challenge: 'High false-positive rates in legacy computer vision systems costing $2M/mo.',
+      solution: 'Edge-deployed YOLOv8 architecture with continuous active learning loops.',
+      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80'
     },
     {
       id: 'cs3',
       provider: MOCK_PROVIDERS[5], // OmniScan
-      title: "AI-Augmented Radiology for Oncology Centers",
-      client: "St. Jude Health",
-      industry: "Healthcare",
-      metric: "35% Faster",
-      metricDesc: "Diagnostic turnaround time",
-      challenge: "Radiologist fatigue leading to 12% delay in critical scan reviews.",
-      solution: "Integrated PACS-layer AI screening tool for early-stage tumor detection.",
-      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+      title: 'AI-Augmented Radiology for Oncology Centers',
+      client: 'St. Jude Health',
+      industry: 'Healthcare',
+      metric: '35% Faster',
+      metricDesc: 'Diagnostic turnaround time',
+      challenge: 'Radiologist fatigue leading to 12% delay in critical scan reviews.',
+      solution: 'Integrated PACS-layer AI screening tool for early-stage tumor detection.',
+      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80'
     },
     {
       id: 'cs4',
       provider: MOCK_PROVIDERS[7], // GreenFlux
-      title: "Grid Balancing with Reinforcement Learning",
-      client: "Nordic Power",
-      industry: "Supply Chain",
-      metric: "12% Energy Saved",
-      metricDesc: "Annual peak-load reduction",
-      challenge: "Unpredictable wind energy surges destabilizing regional distribution.",
-      solution: "PPO-based multi-agent reinforcement learning for real-time grid switching.",
-      image: "https://images.unsplash.com/photo-1473341304170-b74ed883a3d3?auto=format&fit=crop&w=1200&q=80"
+      title: 'Grid Balancing with Reinforcement Learning',
+      client: 'Nordic Power',
+      industry: 'Supply Chain',
+      metric: '12% Energy Saved',
+      metricDesc: 'Annual peak-load reduction',
+      challenge: 'Unpredictable wind energy surges destabilizing regional distribution.',
+      solution: 'PPO-based multi-agent reinforcement learning for real-time grid switching.',
+      image: 'https://images.unsplash.com/photo-1473341304170-b74ed883a3d3?auto=format&fit=crop&w=1200&q=80'
     },
     {
       id: 'cs5',
       provider: MOCK_PROVIDERS[6], // Cognito Legal
-      title: "Automated M&A Due Diligence Suite",
-      client: "Apex Law Group",
-      industry: "Legal",
-      metric: "12,000 Hours",
-      metricDesc: "Paralegal time saved per year",
-      challenge: "Manual review of 500+ contracts per acquisition cycle.",
-      solution: "Domain-specific BERT model for semantic clause identification and risk scoring.",
-      image: "https://images.unsplash.com/photo-1589232390623-667798782a0b?auto=format&fit=crop&w=1200&q=80"
+      title: 'Automated M&A Due Diligence Suite',
+      client: 'Apex Law Group',
+      industry: 'Legal',
+      metric: '12,000 Hours',
+      metricDesc: 'Paralegal time saved per year',
+      challenge: 'Manual review of 500+ contracts per acquisition cycle.',
+      solution: 'Domain-specific BERT model for semantic clause identification and risk scoring.',
+      image: 'https://images.unsplash.com/photo-1589232390623-667798782a0b?auto=format&fit=crop&w=1200&q=80'
     }
-  ];
+  ]
 
   const filteredStudies = activeIndustry === 'All Industries' 
     ? allCaseStudies 
-    : allCaseStudies.filter(cs => cs.industry === activeIndustry);
+    : allCaseStudies.filter(cs => cs.industry === activeIndustry)
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen">
@@ -202,15 +202,15 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
 
                 {/* Sub-card decorative elements */}
                 <div className="absolute -left-8 -bottom-4 bg-white border border-gray-100 rounded-2xl p-4 shadow-xl z-20 animate-float" style={{ animationDelay: '1.5s' }}>
-                   <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600">
-                        <Cpu className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-[12px] font-black text-slate-900">99.8% Reliability</div>
-                        <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Vetted Node</div>
-                      </div>
-                   </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600">
+                      <Cpu className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[12px] font-black text-slate-900">99.8% Reliability</div>
+                      <div className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Vetted Node</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -247,12 +247,12 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
           </div>
           
           <div className="relative w-full md:w-72 group">
-             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 group-focus-within:text-[#0071e3] transition-colors" />
-             <input 
-               type="text" 
-               placeholder="Find by keyword..." 
-               className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#0071e3] transition-all shadow-inner"
-             />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 group-focus-within:text-[#0071e3] transition-colors" />
+            <input 
+              type="text" 
+              placeholder="Find by keyword..." 
+              className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-transparent rounded-xl text-[13px] font-bold outline-none focus:bg-white focus:border-[#0071e3] transition-all shadow-inner"
+            />
           </div>
         </div>
       </div>
@@ -293,18 +293,18 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
                         {cs.title}
                       </h2>
                       <div className="flex items-center gap-3">
-                         <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Client: {cs.client}</span>
-                         <div className="w-1 h-1 bg-gray-200 rounded-full"></div>
-                         <button 
-                           onClick={() => onViewProvider(cs.provider)}
-                           className="text-[11px] font-black text-[#0071e3] hover:underline"
-                         >
+                        <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Client: {cs.client}</span>
+                        <div className="w-1 h-1 bg-gray-200 rounded-full"></div>
+                        <button 
+                          onClick={() => onViewProvider(cs.provider)}
+                          className="text-[11px] font-black text-[#0071e3] hover:underline"
+                        >
                            By {cs.provider.name}
-                         </button>
+                        </button>
                       </div>
                     </div>
                     <div className="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl p-2.5 flex items-center justify-center shrink-0 shadow-sm group-hover:shadow-md transition-all">
-                       <img src={cs.provider.logo} alt={cs.provider.name} className="w-full h-full object-contain rounded" />
+                      <img src={cs.provider.logo} alt={cs.provider.name} className="w-full h-full object-contain rounded" />
                     </div>
                   </div>
 
@@ -331,14 +331,14 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
 
                   <div className="mt-auto pt-8 border-t border-gray-50 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex flex-wrap gap-8">
-                       <div className="flex items-center gap-2.5">
-                         <ShieldCheck className="w-5 h-5 text-green-500" />
-                         <span className="text-[12px] font-black text-[#1d1d1f] uppercase tracking-wider">Vetted Build</span>
-                       </div>
-                       <div className="flex items-center gap-2.5">
-                         <Globe className="w-5 h-5 text-blue-500" />
-                         <span className="text-[12px] font-black text-[#1d1d1f] uppercase tracking-wider">Scale Ready</span>
-                       </div>
+                      <div className="flex items-center gap-2.5">
+                        <ShieldCheck className="w-5 h-5 text-green-500" />
+                        <span className="text-[12px] font-black text-[#1d1d1f] uppercase tracking-wider">Vetted Build</span>
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        <Globe className="w-5 h-5 text-blue-500" />
+                        <span className="text-[12px] font-black text-[#1d1d1f] uppercase tracking-wider">Scale Ready</span>
+                      </div>
                     </div>
                     <button 
                       onClick={() => cs.id === 'cs1' && onCaseStudyClick?.(cs.id)}
@@ -359,34 +359,34 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
       <section className="bg-[#1d1d1f] py-24 text-white overflow-hidden relative border-t border-gray-800">
         <div className="absolute top-0 left-0 w-full h-1/2 bg-[#0071e3] opacity-10 blur-[150px] -mt-32"></div>
         <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-            <div className="text-center mb-16">
-               <h2 className="text-[40px] font-black tracking-tighter mb-4 leading-tight">Neutral ROI <span className="text-[#0071e3]">Validation.</span></h2>
-               <p className="text-[18px] text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
+          <div className="text-center mb-16">
+            <h2 className="text-[40px] font-black tracking-tighter mb-4 leading-tight">Neutral ROI <span className="text-[#0071e3]">Validation.</span></h2>
+            <p className="text-[18px] text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
                  Every case study listed is audited by our internal engineering team. We cross-reference deployment logs and perform neutral client interviews.
-               </p>
-            </div>
+            </p>
+          </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-               {[
-                 { label: "Identity Verified", value: "100%", icon: <Users className="w-5 h-5" /> },
-                 { label: "Architecture Audited", value: "42%", icon: <Layers className="w-5 h-5" /> },
-                 { label: "Contract Validated", value: "100%", icon: <ShieldCheck className="w-5 h-5" /> },
-                 { label: "ROI Accuracy", value: "99.2%", icon: <Activity className="w-5 h-5" /> }
-               ].map((item, i) => (
-                 <div key={i} className="space-y-2 text-center">
-                   <div className="w-9 h-9 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mx-auto text-[#0071e3] mb-4">
-                     {item.icon}
-                   </div>
-                   <div className="text-[28px] font-black text-white leading-none">{item.value}</div>
-                   <div className="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em]">{item.label}</div>
-                 </div>
-               ))}
-            </div>
-            <div className="text-center">
-               <button className="bg-[#0071e3] hover:bg-[#0077ed] text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-2xl shadow-blue-500/20 active:scale-95">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+            {[
+              { label: 'Identity Verified', value: '100%', icon: <Users className="w-5 h-5" /> },
+              { label: 'Architecture Audited', value: '42%', icon: <Layers className="w-5 h-5" /> },
+              { label: 'Contract Validated', value: '100%', icon: <ShieldCheck className="w-5 h-5" /> },
+              { label: 'ROI Accuracy', value: '99.2%', icon: <Activity className="w-5 h-5" /> }
+            ].map((item, i) => (
+              <div key={i} className="space-y-2 text-center">
+                <div className="w-9 h-9 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mx-auto text-[#0071e3] mb-4">
+                  {item.icon}
+                </div>
+                <div className="text-[28px] font-black text-white leading-none">{item.value}</div>
+                <div className="text-[9px] font-black text-gray-500 uppercase tracking-[0.2em]">{item.label}</div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <button className="bg-[#0071e3] hover:bg-[#0077ed] text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-2xl shadow-blue-500/20 active:scale-95">
                  Submit Your Success Story
-               </button>
-            </div>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -394,24 +394,24 @@ const CaseStudiesLanding: React.FC<Props> = ({ onBack, onViewProvider, onCaseStu
       <section className="py-24 text-center bg-white relative">
         <div className="max-w-2xl mx-auto px-6">
           <div className="w-16 h-16 bg-blue-50 rounded-[28px] flex items-center justify-center mx-auto mb-8 shadow-xl border border-blue-100">
-             <FileText className="w-8 h-8 text-[#0071e3]" />
+            <FileText className="w-8 h-8 text-[#0071e3]" />
           </div>
           <h2 className="text-[32px] font-black text-[#1d1d1f] tracking-tight mb-4 leading-tight">Need sector-specific data?</h2>
           <p className="text-[17px] text-gray-500 font-medium mb-10 leading-relaxed">
             Download our annual AI Performance Index. The industry's benchmark for technical feasibility and implementation ROI.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-             <button className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-xl active:scale-95">
+            <button className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-xl active:scale-95">
                Get 2025 Market Report
-             </button>
-             <button className="bg-white border border-gray-200 hover:border-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-sm">
+            </button>
+            <button className="bg-white border border-gray-200 hover:border-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-sm">
                Speak with an Analyst
-             </button>
+            </button>
           </div>
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default CaseStudiesLanding;
+export default CaseStudiesLanding

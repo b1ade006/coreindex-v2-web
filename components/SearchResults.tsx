@@ -1,7 +1,7 @@
 
-import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { MOCK_PROVIDERS, INDUSTRIES, USE_CASES } from '../constants';
-import DetailedProviderCard from './DetailedProviderCard';
+import React, { useState, useRef, useEffect, useMemo } from 'react'
+import { MOCK_PROVIDERS, INDUSTRIES, USE_CASES } from '../constants'
+import DetailedProviderCard from './DetailedProviderCard'
 import { 
   ChevronDown, 
   ChevronLeft,
@@ -11,8 +11,8 @@ import {
   X, 
   Send, 
   Search 
-} from 'lucide-react';
-import { Provider, Industry, UseCase } from '../types';
+} from 'lucide-react'
+import { Provider, Industry, UseCase } from '../types'
 
 interface Props {
   onViewProfile?: (provider: Provider) => void;
@@ -31,64 +31,64 @@ const SearchResults: React.FC<Props> = ({
   onNeuralMatching,
   onSearch
 }) => {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [localSearchQuery, setLocalSearchQuery] = useState(searchQuery);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] = useState<string | null>(null)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [currentPage, setCurrentPage] = useState(1)
+  const [localSearchQuery, setLocalSearchQuery] = useState(searchQuery)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setLocalSearchQuery(searchQuery);
-  }, [searchQuery]);
+    setLocalSearchQuery(searchQuery)
+  }, [searchQuery])
   
   const totalCount = useMemo(() => {
-    const seed = activeCategory?.name || searchQuery || "Default";
-    let hash = 0;
+    const seed = activeCategory?.name || searchQuery || 'Default'
+    let hash = 0
     for (let i = 0; i < seed.length; i++) {
-      hash = seed.charCodeAt(i) + ((hash << 5) - hash);
+      hash = seed.charCodeAt(i) + ((hash << 5) - hash)
     }
-    return Math.abs(hash % 550) + 300;
-  }, [activeCategory, searchQuery]);
+    return Math.abs(hash % 550) + 300
+  }, [activeCategory, searchQuery])
 
-  const totalPages = Math.ceil(totalCount / 10);
+  const totalPages = Math.ceil(totalCount / 10)
 
   const filteredProviders = useMemo(() => {
-    let list = MOCK_PROVIDERS;
+    let list = MOCK_PROVIDERS
     if (activeCategory) {
       list = list.filter(p => 
         p.industries.includes(activeCategory.name) || 
         p.useCases.includes(activeCategory.name)
-      );
+      )
     }
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
+      const q = searchQuery.toLowerCase().trim()
       list = list.filter(p => 
         p.name.toLowerCase().includes(q) ||
         p.tagline.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         p.industries.some(i => i.toLowerCase().includes(q)) ||
         p.useCases.some(u => u.toLowerCase().includes(q))
-      );
+      )
     }
-    return list;
-  }, [activeCategory, searchQuery]);
+    return list
+  }, [activeCategory, searchQuery])
 
   const providers = useMemo(() => {
-    if (searchQuery && filteredProviders.length === 0) return [];
-    const results = [...filteredProviders];
-    if (results.length >= 10) return results.slice(0, 10);
+    if (searchQuery && filteredProviders.length === 0) return []
+    const results = [...filteredProviders]
+    if (results.length >= 10) return results.slice(0, 10)
     const others = MOCK_PROVIDERS
       .filter(p => !results.find(r => r.id === p.id))
-      .sort((a, b) => b.rating - a.rating);
-    const paddedResults = [...results];
+      .sort((a, b) => b.rating - a.rating)
+    const paddedResults = [...results]
     while (paddedResults.length < 10 && others.length > 0) {
-      paddedResults.push(others.shift()!);
+      paddedResults.push(others.shift()!)
     }
-    return paddedResults;
-  }, [filteredProviders, searchQuery]);
+    return paddedResults
+  }, [filteredProviders, searchQuery])
 
-  const sponsoredProviders = useMemo(() => providers.slice(0, 1), [providers]);
-  const organicProviders = useMemo(() => providers.slice(1), [providers]);
+  const sponsoredProviders = useMemo(() => providers.slice(0, 1), [providers])
+  const organicProviders = useMemo(() => providers.slice(1), [providers])
 
   const filterData = {
     'Service Type': USE_CASES.map(uc => uc.name),
@@ -97,43 +97,43 @@ const SearchResults: React.FC<Props> = ({
     'Hourly Rate': ['<$50 / hr', '$50 - $99 / hr', '$100 - $149 / hr', '$150 - $199 / hr', '$200 - $300 / hr', '$300+ / hr'],
     'Company Size': ['1 (Freelance)', '2 - 9', '10 - 49', '50 - 249', '250 - 999', '1,000+'],
     'Location': ['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East', 'Remote / Global']
-  };
+  }
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setActiveFilter(null);
+        setActiveFilter(null)
       }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const toggleFilter = (filterName: string) => {
-    setActiveFilter(activeFilter === filterName ? null : filterName);
-  };
+    setActiveFilter(activeFilter === filterName ? null : filterName)
+  }
 
   const toggleSelect = (id: string) => {
     setSelectedIds(prev => 
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
-    );
-  };
+    )
+  }
 
   const handleBulkRequest = () => {
-    const selectedProviders = providers.filter(p => selectedIds.includes(p.id));
-    onRequestQuote?.(selectedProviders);
-  };
+    const selectedProviders = providers.filter(p => selectedIds.includes(p.id))
+    onRequestQuote?.(selectedProviders)
+  }
 
   const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSearch?.(localSearchQuery);
-  };
+    e.preventDefault()
+    onSearch?.(localSearchQuery)
+  }
 
   const title = useMemo(() => {
-    if (activeCategory) return `Top ${activeCategory.name} AI Providers`;
-    if (searchQuery) return `Search Results for "${searchQuery}"`;
-    return "AI Consulting Firms";
-  }, [activeCategory, searchQuery]);
+    if (activeCategory) return `Top ${activeCategory.name} AI Providers`
+    if (searchQuery) return `Search Results for "${searchQuery}"`
+    return 'AI Consulting Firms'
+  }, [activeCategory, searchQuery])
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen relative">
@@ -380,7 +380,7 @@ const SearchResults: React.FC<Props> = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default SearchResults;
+export default SearchResults

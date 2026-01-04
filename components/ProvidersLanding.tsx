@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { MOCK_PROVIDERS, USE_CASES, INDUSTRIES } from '../constants';
-import { Provider } from '../types';
-import DetailedProviderCard from './DetailedProviderCard';
+import React, { useState } from 'react'
+import { MOCK_PROVIDERS, USE_CASES, INDUSTRIES } from '../constants'
+import { Provider } from '../types'
+import DetailedProviderCard from './DetailedProviderCard'
 import { 
   ChevronRight, 
   Search, 
@@ -17,7 +17,7 @@ import {
   CheckCircle2,
   Building2,
   ChevronDown
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -26,22 +26,22 @@ interface Props {
 }
 
 const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatching }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filterVerified, setFilterVerified] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('')
+  const [filterVerified, setFilterVerified] = useState(false)
 
   const filteredProviders = MOCK_PROVIDERS.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          p.tagline.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesVerified = filterVerified ? p.verified : true;
-    return matchesSearch && matchesVerified;
-  });
+                          p.tagline.toLowerCase().includes(searchQuery.toLowerCase())
+    const matchesVerified = filterVerified ? p.verified : true
+    return matchesSearch && matchesVerified
+  })
 
   const collections = [
-    { name: "Enterprise Masters", desc: "Teams proven at global scale.", count: 42, icon: <Building2 className="w-5 h-5" /> },
-    { name: "RAG Specialists", desc: "Elite document intelligence.", count: 18, icon: <FileText className="w-5 h-5" /> },
-    { name: "Fast Movers", desc: "MVP delivery in under 4 weeks.", count: 24, icon: <Zap className="w-5 h-5" /> },
-    { name: "Security First", desc: "On-prem & air-gapped experts.", count: 12, icon: <ShieldCheck className="w-5 h-5" /> }
-  ];
+    { name: 'Enterprise Masters', desc: 'Teams proven at global scale.', count: 42, icon: <Building2 className="w-5 h-5" /> },
+    { name: 'RAG Specialists', desc: 'Elite document intelligence.', count: 18, icon: <FileText className="w-5 h-5" /> },
+    { name: 'Fast Movers', desc: 'MVP delivery in under 4 weeks.', count: 24, icon: <Zap className="w-5 h-5" /> },
+    { name: 'Security First', desc: 'On-prem & air-gapped experts.', count: 12, icon: <ShieldCheck className="w-5 h-5" /> }
+  ]
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen">
@@ -105,14 +105,14 @@ const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatc
       <div className="sticky top-16 z-40 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm">
         <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="relative w-full md:w-[480px]">
-             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-             <input 
-               type="text" 
-               placeholder="Search by agency name, tech, or location..." 
-               className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-transparent rounded-2xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#0071e3] transition-all"
-               value={searchQuery}
-               onChange={(e) => setSearchQuery(e.target.value)}
-             />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <input 
+              type="text" 
+              placeholder="Search by agency name, tech, or location..." 
+              className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-transparent rounded-2xl text-[14px] font-bold outline-none focus:bg-white focus:border-[#0071e3] transition-all"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
           
           <div className="flex items-center gap-3 w-full md:w-auto">
@@ -180,9 +180,9 @@ const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatc
 
             {/* Pagination Placeholder */}
             <div className="pt-12 text-center">
-               <button className="bg-white border border-gray-200 px-10 py-4 rounded-2xl font-black text-[15px] hover:border-[#0071e3] hover:text-[#0071e3] transition-all shadow-sm">
+              <button className="bg-white border border-gray-200 px-10 py-4 rounded-2xl font-black text-[15px] hover:border-[#0071e3] hover:text-[#0071e3] transition-all shadow-sm">
                  Load 200 More Agencies
-               </button>
+              </button>
             </div>
           </div>
 
@@ -191,66 +191,66 @@ const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatc
             
             {/* Neural Matcher Card */}
             <div className="bg-[#1d1d1f] rounded-[40px] p-8 text-white relative overflow-hidden shadow-2xl">
-               <div className="absolute top-0 right-0 w-48 h-48 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
-               <div className="relative z-10">
-                 <div className="w-12 h-12 bg-[#0071e3] rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-500/20">
-                    <Sparkles className="w-6 h-6 text-white" />
-                 </div>
-                 <h3 className="text-[24px] font-black tracking-tight leading-tight mb-4">Neural Matching</h3>
-                 <p className="text-[15px] text-gray-400 font-medium leading-relaxed mb-8">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
+              <div className="relative z-10">
+                <div className="w-12 h-12 bg-[#0071e3] rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-500/20">
+                  <Sparkles className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-[24px] font-black tracking-tight leading-tight mb-4">Neural Matching</h3>
+                <p className="text-[15px] text-gray-400 font-medium leading-relaxed mb-8">
                    Don't browse alone. Describe your project architecture and our neural selection engine will shortlist the top 3 ideal partners in under 60 seconds.
-                 </p>
-                 <button 
+                </p>
+                <button 
                   onClick={onNeuralMatching}
                   className="w-full bg-white text-[#1d1d1f] py-4 rounded-2xl font-black text-[14px] hover:bg-[#f5f5f7] transition-all flex items-center justify-center gap-2 group"
-                 >
+                >
                    Launch Neural Matcher
-                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                 </button>
-               </div>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
             </div>
 
             {/* Top Categories Index */}
             <div className="bg-white border border-gray-100 rounded-[40px] p-8 shadow-sm">
-               <h4 className="text-[16px] font-black text-[#1d1d1f] mb-6 uppercase tracking-wider">Top Sub-Sectors</h4>
-               <div className="space-y-2">
-                 {[
-                   { name: "LLM Fine-tuning", count: 84 },
-                   { name: "Agentic Workflows", count: 32 },
-                   { name: "Neural Search / RAG", count: 56 },
-                   { name: "Predictive IoT", count: 22 },
-                   { name: "Computer Vision Edge", count: 18 }
-                 ].map((cat, i) => (
-                   <button key={i} className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-gray-50 transition-all group text-left">
-                     <span className="text-[14px] font-bold text-gray-600 group-hover:text-[#0071e3] transition-colors">{cat.name}</span>
-                     <span className="text-[11px] font-black text-gray-300 group-hover:text-[#0071e3] transition-colors">{cat.count}</span>
-                   </button>
-                 ))}
-               </div>
-               <div className="mt-6 pt-6 border-t border-gray-50">
-                 <button className="text-[13px] font-black text-[#0071e3] hover:underline flex items-center gap-1 group">
+              <h4 className="text-[16px] font-black text-[#1d1d1f] mb-6 uppercase tracking-wider">Top Sub-Sectors</h4>
+              <div className="space-y-2">
+                {[
+                  { name: 'LLM Fine-tuning', count: 84 },
+                  { name: 'Agentic Workflows', count: 32 },
+                  { name: 'Neural Search / RAG', count: 56 },
+                  { name: 'Predictive IoT', count: 22 },
+                  { name: 'Computer Vision Edge', count: 18 }
+                ].map((cat, i) => (
+                  <button key={i} className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-gray-50 transition-all group text-left">
+                    <span className="text-[14px] font-bold text-gray-600 group-hover:text-[#0071e3] transition-colors">{cat.name}</span>
+                    <span className="text-[11px] font-black text-gray-300 group-hover:text-[#0071e3] transition-colors">{cat.count}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-6 pt-6 border-t border-gray-50">
+                <button className="text-[13px] font-black text-[#0071e3] hover:underline flex items-center gap-1 group">
                     View All Sub-Sectors <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                 </button>
-               </div>
+                </button>
+              </div>
             </div>
 
             {/* Verification Methodology Teaser */}
             <div className="bg-blue-50 border border-blue-100 rounded-[40px] p-8 shadow-sm">
-               <ShieldCheck className="w-10 h-10 text-[#0071e3] mb-6" />
-               <h4 className="text-[18px] font-black text-[#1d1d1f] mb-3">Our integrity standard.</h4>
-               <p className="text-[13px] text-gray-500 font-medium leading-relaxed mb-6">
+              <ShieldCheck className="w-10 h-10 text-[#0071e3] mb-6" />
+              <h4 className="text-[18px] font-black text-[#1d1d1f] mb-3">Our integrity standard.</h4>
+              <p className="text-[13px] text-gray-500 font-medium leading-relaxed mb-6">
                  We manually audit every provider on this list. Our technical engineers review code snippets, model performance reports, and interview previous enterprise clients.
-               </p>
-               <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-white rounded-2xl shadow-sm">
-                    <div className="text-[18px] font-black text-[#1d1d1f]">12k+</div>
-                    <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Audits Done</div>
-                  </div>
-                  <div className="p-4 bg-white rounded-2xl shadow-sm">
-                    <div className="text-[18px] font-black text-[#1d1d1f]">48h</div>
-                    <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Update cycle</div>
-                  </div>
-               </div>
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-white rounded-2xl shadow-sm">
+                  <div className="text-[18px] font-black text-[#1d1d1f]">12k+</div>
+                  <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Audits Done</div>
+                </div>
+                <div className="p-4 bg-white rounded-2xl shadow-sm">
+                  <div className="text-[18px] font-black text-[#1d1d1f]">48h</div>
+                  <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Update cycle</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -265,11 +265,11 @@ const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatc
             Whether you need on-premise expertise in Zurich or a scalable remote engineering team from Bangalore, we've vetted the best locally and globally.
           </p>
           <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 grayscale opacity-40">
-             <span className="font-black text-[20px] tracking-widest uppercase">New York</span>
-             <span className="font-black text-[20px] tracking-widest uppercase">London</span>
-             <span className="font-black text-[20px] tracking-widest uppercase">Berlin</span>
-             <span className="font-black text-[20px] tracking-widest uppercase">Tokyo</span>
-             <span className="font-black text-[20px] tracking-widest uppercase">Singapore</span>
+            <span className="font-black text-[20px] tracking-widest uppercase">New York</span>
+            <span className="font-black text-[20px] tracking-widest uppercase">London</span>
+            <span className="font-black text-[20px] tracking-widest uppercase">Berlin</span>
+            <span className="font-black text-[20px] tracking-widest uppercase">Tokyo</span>
+            <span className="font-black text-[20px] tracking-widest uppercase">Singapore</span>
           </div>
         </div>
       </section>
@@ -288,14 +288,14 @@ const ProvidersLanding: React.FC<Props> = ({ onBack, onViewProfile, onNeuralMatc
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
 // Internal icon for the collections
 const FileText = ({ className }: { className?: string }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
   </svg>
-);
+)
 
-export default ProvidersLanding;
+export default ProvidersLanding

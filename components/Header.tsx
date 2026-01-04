@@ -1,8 +1,8 @@
 
-import React, { useState, useEffect, useRef } from 'react';
-import { INDUSTRIES, USE_CASES } from '../constants';
-import { Industry, UseCase } from '../types';
-import { FileText, BarChart3, Newspaper, Tags, User, LogOut, Bookmark, LayoutDashboard, Settings, ArrowRight, Menu, X, ChevronDown, ChevronRight, Globe, Cpu } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react'
+import { INDUSTRIES, USE_CASES } from '../constants'
+import { Industry, UseCase } from '../types'
+import { FileText, BarChart3, Newspaper, Tags, User, LogOut, Bookmark, LayoutDashboard, Settings, ArrowRight, Menu, X, ChevronDown, ChevronRight, Globe, Cpu } from 'lucide-react'
 
 interface HeaderProps {
   onLogoClick?: () => void;
@@ -34,7 +34,7 @@ const LogoIcon = () => (
     />
     <rect x="59" y="59" width="11" height="11" fill="white"/>
   </svg>
-);
+)
 
 const Header: React.FC<HeaderProps> = ({ 
   onLogoClick, 
@@ -54,42 +54,42 @@ const Header: React.FC<HeaderProps> = ({
   onAccountClick,
   isLoggedIn = false
 }) => {
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const timeoutRef = useRef<number | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const timeoutRef = useRef<number | null>(null)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = ''
     }
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen])
 
   const handleMouseEnter = (id: string) => {
-    if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    setActiveDropdown(id);
-  };
+    if (timeoutRef.current) window.clearTimeout(timeoutRef.current)
+    setActiveDropdown(id)
+  }
 
   const handleMouseLeave = () => {
     timeoutRef.current = window.setTimeout(() => {
-      setActiveDropdown(null);
-    }, 150);
-  };
+      setActiveDropdown(null)
+    }, 150)
+  }
 
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  const closeMobileMenu = () => setIsMobileMenuOpen(false)
 
   return (
     <>
       <div className="bg-[#1d1d1f] text-white py-2 text-center text-[11px] font-bold tracking-wider uppercase z-[110] relative">
-        Vetted AI Partners for Enterprise & Scaleups. <button onClick={(e) => { e.preventDefault(); onMethodologyClick?.(); }} className="underline text-blue-400 ml-1 hover:text-white transition-colors">Learn about our methodology</button>
+        Vetted AI Partners for Enterprise & Scaleups. <button onClick={(e) => { e.preventDefault(); onMethodologyClick?.() }} className="underline text-blue-400 ml-1 hover:text-white transition-colors">Learn about our methodology</button>
       </div>
 
       <header 
@@ -102,9 +102,9 @@ const Header: React.FC<HeaderProps> = ({
               href="/" 
               onClick={(e) => {
                 if (onLogoClick) {
-                  e.preventDefault();
-                  onLogoClick();
-                  closeMobileMenu();
+                  e.preventDefault()
+                  onLogoClick()
+                  closeMobileMenu()
                 }
               }}
               className="flex items-center gap-3 group mr-6 lg:mr-12"
@@ -135,13 +135,13 @@ const Header: React.FC<HeaderProps> = ({
                       <div className="flex-[1.4]">
                         <div className="flex items-center justify-between mb-8 border-b border-gray-50 pb-4">
                           <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Browse by Industry</h3>
-                          <button onClick={() => { onViewAllIndustries?.(); setActiveDropdown(null); }} className="text-[13px] text-[#0071e3] font-bold hover:underline">View all {INDUSTRIES.length} industries &rarr;</button>
+                          <button onClick={() => { onViewAllIndustries?.(); setActiveDropdown(null) }} className="text-[13px] text-[#0071e3] font-bold hover:underline">View all {INDUSTRIES.length} industries &rarr;</button>
                         </div>
                         <div className="grid grid-cols-2 gap-x-12 gap-y-6">
                           {INDUSTRIES.slice(0, 10).map(ind => (
-                            <button key={ind.id} onClick={() => { onIndustryClick?.(ind); setActiveDropdown(null); }} className="group/item flex gap-4 p-2 -m-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
+                            <button key={ind.id} onClick={() => { onIndustryClick?.(ind); setActiveDropdown(null) }} className="group/item flex gap-4 p-2 -m-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
                               <div className="w-10 h-10 shrink-0 rounded-xl bg-gray-50 flex items-center justify-center text-[#1d1d1f] group-hover/item:text-[#0071e3] group-hover/item:bg-white group-hover/item:shadow-sm transition-all">
-                                {React.isValidElement(ind.icon) ? React.cloneElement(ind.icon as React.ReactElement<any>, { className: "w-5 h-5" }) : ind.icon}
+                                {React.isValidElement(ind.icon) ? React.cloneElement(ind.icon as React.ReactElement<any>, { className: 'w-5 h-5' }) : ind.icon}
                               </div>
                               <div className="min-w-0">
                                 <h4 className="text-[14px] font-extrabold text-[#1d1d1f] group-hover/item:text-[#0071e3] transition-colors whitespace-normal">{ind.name}</h4>
@@ -151,22 +151,22 @@ const Header: React.FC<HeaderProps> = ({
                           ))}
                         </div>
                         <div className="mt-8 pt-6 border-t border-gray-50">
-                          <button onClick={() => { onViewAllProviders?.(); setActiveDropdown(null); }} className="flex items-center gap-3 text-[14px] font-black text-[#0071e3] group/btn">
+                          <button onClick={() => { onViewAllProviders?.(); setActiveDropdown(null) }} className="flex items-center gap-3 text-[14px] font-black text-[#0071e3] group/btn">
                              Search all 1,842 Vetted Agencies
-                             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                            <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                           </button>
                         </div>
                       </div>
                       <div className="flex-1 border-l border-gray-100 pl-12">
                         <div className="flex items-center justify-between mb-8 border-b border-gray-50 pb-4">
                           <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest">By Capabilities</h3>
-                          <button onClick={() => { onViewAllCapabilities?.(); setActiveDropdown(null); }} className="text-[13px] text-[#0071e3] font-bold hover:underline">Full directory &rarr;</button>
+                          <button onClick={() => { onViewAllCapabilities?.(); setActiveDropdown(null) }} className="text-[13px] text-[#0071e3] font-bold hover:underline">Full directory &rarr;</button>
                         </div>
                         <div className="grid grid-cols-1 gap-y-6">
                           {USE_CASES.slice(0, 5).map(uc => (
-                            <button key={uc.id} onClick={() => { onUseCaseClick?.(uc); setActiveDropdown(null); }} className="group/item flex gap-4 p-2 -m-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
+                            <button key={uc.id} onClick={() => { onUseCaseClick?.(uc); setActiveDropdown(null) }} className="group/item flex gap-4 p-2 -m-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
                               <div className="w-12 h-12 shrink-0 rounded-xl bg-gray-50 flex items-center justify-center text-[#1d1d1f] group-hover/item:text-[#0071e3] group-hover/item:bg-white group-hover/item:shadow-sm transition-all">
-                                {React.isValidElement(uc.icon) ? React.cloneElement(uc.icon as React.ReactElement<any>, { className: "w-6 h-6" }) : uc.icon}
+                                {React.isValidElement(uc.icon) ? React.cloneElement(uc.icon as React.ReactElement<any>, { className: 'w-6 h-6' }) : uc.icon}
                               </div>
                               <div>
                                 <h4 className="text-[15px] font-extrabold text-[#1d1d1f] group-hover/item:text-[#0071e3] transition-colors whitespace-normal">{uc.name}</h4>
@@ -202,7 +202,7 @@ const Header: React.FC<HeaderProps> = ({
                     ].map(item => (
                       <button 
                         key={item.id} 
-                        onClick={() => { item.action?.(); setActiveDropdown(null); }}
+                        onClick={() => { item.action?.(); setActiveDropdown(null) }}
                         className="w-full flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 group/res transition-colors text-left"
                       >
                         <div className="text-[#1d1d1f] group-hover/res:text-[#0071e3] transition-colors shrink-0 mt-0.5">{item.icon}</div>
@@ -217,7 +217,7 @@ const Header: React.FC<HeaderProps> = ({
               </div>
               
               <button 
-                onClick={(e) => { e.preventDefault(); onReviewsClick?.(); }}
+                onClick={(e) => { e.preventDefault(); onReviewsClick?.() }}
                 className="text-[14px] px-5 font-bold text-[#1d1d1f] hover:text-[#0071e3] transition-colors h-full"
               >
                 Reviews
@@ -243,15 +243,15 @@ const Header: React.FC<HeaderProps> = ({
 
                 {activeDropdown === 'profile' && (
                   <div className="absolute top-[80%] right-0 min-w-[220px] bg-white border border-gray-100 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] rounded-2xl p-2 z-[200] animate-in fade-in slide-in-from-top-1 duration-150">
-                    <button onClick={() => { onAccountClick?.('shortlist'); setActiveDropdown(null); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
+                    <button onClick={() => { onAccountClick?.('shortlist'); setActiveDropdown(null) }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
                       <LayoutDashboard className="w-4 h-4 text-[#0071e3]" />
                       My Dashboard
                     </button>
-                    <button onClick={() => { onAccountClick?.('profile'); setActiveDropdown(null); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
+                    <button onClick={() => { onAccountClick?.('profile'); setActiveDropdown(null) }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
                       <User className="w-4 h-4 text-[#0071e3]" />
                       Profile
                     </button>
-                    <button onClick={() => { onAccountClick?.('settings'); setActiveDropdown(null); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
+                    <button onClick={() => { onAccountClick?.('settings'); setActiveDropdown(null) }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-[13px] font-bold text-[#1d1d1f] transition-all">
                       <Settings className="w-4 h-4 text-[#0071e3]" />
                       Account Settings
                     </button>
@@ -265,7 +265,7 @@ const Header: React.FC<HeaderProps> = ({
               </div>
             ) : (
               <button 
-                onClick={(e) => { e.preventDefault(); onLoginClick?.(); }}
+                onClick={(e) => { e.preventDefault(); onLoginClick?.() }}
                 className="hidden lg:block text-[14px] font-bold text-[#1d1d1f] hover:text-[#0071e3] transition-colors"
               >
                 Log In
@@ -273,7 +273,7 @@ const Header: React.FC<HeaderProps> = ({
             )}
             
             <button 
-              onClick={(e) => { e.preventDefault(); onListAgency?.(); }}
+              onClick={(e) => { e.preventDefault(); onListAgency?.() }}
               className="hidden sm:block bg-[#1d1d1f] hover:bg-black text-white px-7 py-3 rounded-full text-[14px] font-black shadow-lg shadow-gray-200 transition-all active:scale-95 transform"
             >
               List Your Agency
@@ -314,19 +314,19 @@ const Header: React.FC<HeaderProps> = ({
               {/* Main Links */}
               <div className="space-y-6">
                 <button 
-                  onClick={() => { onReviewsClick?.(); closeMobileMenu(); }}
+                  onClick={() => { onReviewsClick?.(); closeMobileMenu() }}
                   className="w-full flex items-center justify-between text-[24px] font-black text-[#1d1d1f]"
                 >
                   Reviews <ChevronRight className="w-6 h-6 text-[#0071e3]" />
                 </button>
                 <button 
-                  onClick={() => { onCaseStudiesClick?.(); closeMobileMenu(); }}
+                  onClick={() => { onCaseStudiesClick?.(); closeMobileMenu() }}
                   className="w-full flex items-center justify-between text-[24px] font-black text-[#1d1d1f]"
                 >
                   Case Studies <ChevronRight className="w-6 h-6 text-[#0071e3]" />
                 </button>
                 <button 
-                  onClick={() => { onMarketResearchClick?.(); closeMobileMenu(); }}
+                  onClick={() => { onMarketResearchClick?.(); closeMobileMenu() }}
                   className="w-full flex items-center justify-between text-[24px] font-black text-[#1d1d1f]"
                 >
                   Market Research <ChevronRight className="w-6 h-6 text-[#0071e3]" />
@@ -338,13 +338,13 @@ const Header: React.FC<HeaderProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Top Industries</h3>
-                    <button onClick={() => { onViewAllIndustries?.(); closeMobileMenu(); }} className="text-[12px] text-[#0071e3] font-bold">View all</button>
+                    <button onClick={() => { onViewAllIndustries?.(); closeMobileMenu() }} className="text-[12px] text-[#0071e3] font-bold">View all</button>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     {INDUSTRIES.slice(0, 6).map(ind => (
                       <button 
                         key={ind.id} 
-                        onClick={() => { onIndustryClick?.(ind); closeMobileMenu(); }}
+                        onClick={() => { onIndustryClick?.(ind); closeMobileMenu() }}
                         className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gray-50 hover:bg-blue-50 group transition-all text-center"
                       >
                         <div className="text-gray-400 group-hover:text-[#0071e3] transition-colors">{ind.icon}</div>
@@ -357,13 +357,13 @@ const Header: React.FC<HeaderProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Capabilities</h3>
-                    <button onClick={() => { onViewAllCapabilities?.(); closeMobileMenu(); }} className="text-[12px] text-[#0071e3] font-bold">View all</button>
+                    <button onClick={() => { onViewAllCapabilities?.(); closeMobileMenu() }} className="text-[12px] text-[#0071e3] font-bold">View all</button>
                   </div>
                   <div className="space-y-2">
                     {USE_CASES.slice(0, 4).map(uc => (
                       <button 
                         key={uc.id} 
-                        onClick={() => { onUseCaseClick?.(uc); closeMobileMenu(); }}
+                        onClick={() => { onUseCaseClick?.(uc); closeMobileMenu() }}
                         className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-all text-left"
                       >
                         <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-[#1d1d1f] shrink-0">{uc.icon}</div>
@@ -383,11 +383,11 @@ const Header: React.FC<HeaderProps> = ({
                     <div className="w-12 h-12 bg-[#1d1d1f] rounded-full flex items-center justify-center text-white text-lg font-black">A</div>
                     <div>
                       <div className="text-[16px] font-black text-[#1d1d1f]">Alex Johnson</div>
-                      <button onClick={() => { onAccountClick?.(); closeMobileMenu(); }} className="text-[12px] font-bold text-[#0071e3]">View Dashboard</button>
+                      <button onClick={() => { onAccountClick?.(); closeMobileMenu() }} className="text-[12px] font-bold text-[#0071e3]">View Dashboard</button>
                     </div>
                   </div>
                   <button 
-                    onClick={() => { onLogout?.(); closeMobileMenu(); }}
+                    onClick={() => { onLogout?.(); closeMobileMenu() }}
                     className="w-full py-4 text-center text-red-500 font-black text-[15px]"
                   >
                     Log Out
@@ -395,14 +395,14 @@ const Header: React.FC<HeaderProps> = ({
                 </>
               ) : (
                 <button 
-                  onClick={() => { onLoginClick?.(); closeMobileMenu(); }}
+                  onClick={() => { onLoginClick?.(); closeMobileMenu() }}
                   className="w-full py-5 bg-[#0071e3] text-white rounded-2xl font-black text-[16px] shadow-xl shadow-blue-500/10"
                 >
                   Log In to Account
                 </button>
               )}
               <button 
-                onClick={() => { onListAgency?.(); closeMobileMenu(); }}
+                onClick={() => { onListAgency?.(); closeMobileMenu() }}
                 className="w-full py-5 border border-gray-200 text-[#1d1d1f] rounded-2xl font-black text-[16px]"
               >
                 List Your Agency
@@ -412,7 +412,7 @@ const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
     </>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header

@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react';
-import { Provider, Review } from '../types';
+import React, { useState } from 'react'
+import { Provider, Review } from '../types'
 import { 
   MapPin, 
   Globe, 
@@ -31,8 +31,8 @@ import {
   BarChart4,
   UserPlus,
   Bookmark
-} from 'lucide-react';
-import { RECENT_REVIEWS, MOCK_PROVIDERS } from '../constants';
+} from 'lucide-react'
+import { RECENT_REVIEWS, MOCK_PROVIDERS } from '../constants'
 
 interface Props {
   provider: Provider;
@@ -59,50 +59,50 @@ const ProviderProfile: React.FC<Props> = ({
   isLoggedIn,
   onLoginClick
 }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'services' | 'case-studies' | 'reviews'>('overview');
-  const providerReviews = RECENT_REVIEWS.filter(r => r.providerId === provider.id);
-  const isShortlisted = shortlist.some(p => p.id === provider.id);
+  const [activeTab, setActiveTab] = useState<'overview' | 'services' | 'case-studies' | 'reviews'>('overview')
+  const providerReviews = RECENT_REVIEWS.filter(r => r.providerId === provider.id)
+  const isShortlisted = shortlist.some(p => p.id === provider.id)
 
   const handleShortlistClick = () => {
     if (isLoggedIn) {
-      onToggleShortlist(provider);
+      onToggleShortlist(provider)
     } else {
-      onLoginClick?.();
+      onLoginClick?.()
     }
-  };
+  }
 
   // Mock case studies data
   const caseStudies = [
     {
       id: 'cs1',
       title: `Scalable ${provider.useCases[0]} for Enterprise Logistics`,
-      client: "Global Delivery Corp",
+      client: 'Global Delivery Corp',
       industry: provider.industries[0],
-      metric: "42% Efficiency Gain",
-      metricDesc: "Reduction in manual sorting hours",
-      challenge: "The client struggled with legacy data silos and manual categorization of over 50,000 daily shipping records, leading to a 15% error rate in routing.",
+      metric: '42% Efficiency Gain',
+      metricDesc: 'Reduction in manual sorting hours',
+      challenge: 'The client struggled with legacy data silos and manual categorization of over 50,000 daily shipping records, leading to a 15% error rate in routing.',
       solution: `We implemented a custom ${provider.useCases[0]} pipeline using transformer-based models and a real-time feedback loop for continuous optimization.`,
-      result: "Achieved a 99.8% categorization accuracy and successfully automated 85% of the workflow within the first quarter of deployment.",
-      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+      result: 'Achieved a 99.8% categorization accuracy and successfully automated 85% of the workflow within the first quarter of deployment.',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80'
     },
     {
       id: 'cs2',
       title: `Predictive Maintenance for ${provider.industries[1] || 'Industrial'} Manufacturing`,
-      client: "NexGen Systems",
+      client: 'NexGen Systems',
       industry: provider.industries[1] || 'Manufacturing',
-      metric: "$2.4M Saved",
-      metricDesc: "Annual reduction in unplanned downtime",
-      challenge: "Unexpected hardware failures were costing the client millions in lost production time and emergency repair fees across three global plants.",
+      metric: '$2.4M Saved',
+      metricDesc: 'Annual reduction in unplanned downtime',
+      challenge: 'Unexpected hardware failures were costing the client millions in lost production time and emergency repair fees across three global plants.',
       solution: `Deployment of an IoT-integrated ${provider.useCases[1] || 'Machine Learning'} system that monitors vibration and thermal data to predict failures up to 72 hours in advance.`,
-      result: "Reduced unplanned downtime by 68% and optimized spare parts inventory by 25% through data-driven procurement.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+      result: 'Reduced unplanned downtime by 68% and optimized spare parts inventory by 25% through data-driven procurement.',
+      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80'
     }
-  ];
+  ]
 
   // Get verified alternatives if this provider is not verified
   const verifiedAlternatives = MOCK_PROVIDERS
     .filter(p => p.verified && p.id !== provider.id)
-    .slice(0, 3);
+    .slice(0, 3)
 
   const getBusinessScreenshot = (id: string) => {
     const photos: Record<string, string> = {
@@ -114,18 +114,18 @@ const ProviderProfile: React.FC<Props> = ({
       'p6': '1504384308090-c894fdcc538d',
       'p7': '1589232390623-667798782a0b',
       'p8': '1473341304170-b74ed883a3d3',
-    };
-    const baseId = id.split(' ')[0];
-    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d';
-    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1200&q=80`;
-  };
+    }
+    const baseId = id.split(' ')[0]
+    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d'
+    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1200&q=80`
+  }
 
-  const screenshotUrl = getBusinessScreenshot(provider.id);
+  const screenshotUrl = getBusinessScreenshot(provider.id)
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80';
-  };
+    const target = e.target as HTMLImageElement
+    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+  }
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen pb-20">
@@ -237,13 +237,13 @@ const ProviderProfile: React.FC<Props> = ({
                   {isShortlisted ? 'Shortlisted' : 'Add to Shortlist'}
                 </button>
                 {!provider.verified && (
-                   <button 
+                  <button 
                     onClick={onClaimPage}
                     className="w-full bg-white border border-[#0071e3] text-[#0071e3] py-4 rounded-xl font-black text-[15px] flex items-center justify-center gap-2 transition-all active:scale-95"
-                   >
+                  >
                     <UserPlus className="w-4 h-4" />
                     Claim Profile
-                   </button>
+                  </button>
                 )}
               </div>
             </div>
@@ -575,12 +575,12 @@ const ProviderProfile: React.FC<Props> = ({
                   {caseStudies.map((cs) => (
                     <div key={cs.id} className="bg-white border border-gray-100 rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col lg:flex-row">
                       <div className="lg:w-[320px] shrink-0 h-64 lg:h-auto overflow-hidden relative">
-                         <img src={cs.image} alt={cs.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                         <div className="absolute bottom-6 left-6 right-6">
-                            <span className="text-[10px] font-black text-white/80 uppercase tracking-widest block mb-1">Project Metric</span>
-                            <div className="text-[20px] font-black text-white leading-tight">{cs.metric}</div>
-                         </div>
+                        <img src={cs.image} alt={cs.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div className="absolute bottom-6 left-6 right-6">
+                          <span className="text-[10px] font-black text-white/80 uppercase tracking-widest block mb-1">Project Metric</span>
+                          <div className="text-[20px] font-black text-white leading-tight">{cs.metric}</div>
+                        </div>
                       </div>
                       
                       <div className="flex-grow p-8 lg:p-10 flex flex-col">
@@ -620,20 +620,20 @@ const ProviderProfile: React.FC<Props> = ({
                         </div>
 
                         <div className="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between">
-                           <div className="flex items-center gap-4">
-                             <div className="flex items-center gap-2">
-                               <CheckCircle2 className="w-4 h-4 text-green-500" />
-                               <span className="text-[12px] font-bold text-[#1d1d1f]">Audited ROI</span>
-                             </div>
-                             <div className="flex items-center gap-2">
-                               <ShieldCheck className="w-4 h-4 text-[#0071e3]" />
-                               <span className="text-[12px] font-bold text-[#1d1d1f]">Verified Tech</span>
-                             </div>
-                           </div>
-                           <button className="text-[13px] font-black text-[#0071e3] hover:underline flex items-center gap-1 group">
+                          <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-green-500" />
+                              <span className="text-[12px] font-bold text-[#1d1d1f]">Audited ROI</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <ShieldCheck className="w-4 h-4 text-[#0071e3]" />
+                              <span className="text-[12px] font-bold text-[#1d1d1f]">Verified Tech</span>
+                            </div>
+                          </div>
+                          <button className="text-[13px] font-black text-[#0071e3] hover:underline flex items-center gap-1 group">
                              Full Project PDF
-                             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                           </button>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -731,7 +731,7 @@ const ProviderProfile: React.FC<Props> = ({
               <div className="space-y-6">
                 <div>
                   <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-2">Website</span>
-                  <a href={provider.website} target="_blank" className="text-[14px] font-black text-[#0071e3] hover:underline flex items-center gap-2">
+                  <a href={provider.website} target="_blank" className="text-[14px] font-black text-[#0071e3] hover:underline flex items-center gap-2" rel="noreferrer">
                     {provider.website.replace('https://', '')}
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -795,7 +795,7 @@ const ProviderProfile: React.FC<Props> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProviderProfile;
+export default ProviderProfile

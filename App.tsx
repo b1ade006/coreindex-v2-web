@@ -1,45 +1,45 @@
 
 import React, { useState, useMemo, useCallback } from 'react'
-import Header from './components/Header';
-import Hero from './components/Hero';
-import CategoryGrid from './components/CategoryGrid';
-import ProviderCard from './components/ProviderCard';
-import ReviewFeed from './components/ReviewFeed';
-import TopRatedSection from './components/TopRatedSection';
-import Footer from './components/Footer';
-import SearchResults from './components/SearchResults';
-import ProviderProfile from './components/ProviderProfile';
-import GetListed from './components/GetListed';
-import Methodology from './components/Methodology';
-import ReviewsDirectory from './components/ReviewsDirectory';
-import LoginModal from './components/LoginModal';
-import ProviderLoginModal from './components/ProviderLoginModal';
-import AccountDashboard from './components/AccountDashboard';
-import ProviderDashboard from './components/ProviderDashboard';
-import FullRankings from './components/FullRankings';
-import ReviewModal from './components/ReviewModal';
-import PaymentPage from './components/PaymentPage';
-import IndustriesLanding from './components/IndustriesLanding';
-import CapabilitiesLanding from './components/CapabilitiesLanding';
-import CaseStudiesLanding from './components/CaseStudiesLanding';
-import CaseStudyDetail from './components/CaseStudyDetail';
-import ProvidersLanding from './components/ProvidersLanding';
-import AdvertisingLanding from './components/AdvertisingLanding';
-import ClaimProfileLanding from './components/ClaimProfileLanding';
-import NeuralMatchingLanding from './components/NeuralMatchingLanding';
-import NeuralMatchingResults from './components/NeuralMatchingResults';
-import InquiryModal from './components/InquiryModal';
-import CmsDashboard from './components/CmsDashboard';
-import ProviderSponsorship from './components/ProviderSponsorship';
-import AboutUs from './components/AboutUs';
-import NewsletterLanding from './components/NewsletterLanding';
-import PartnerProgram from './components/PartnerProgram';
-import PartnershipApplication from './components/PartnershipApplication';
-import MarketResearch from './components/MarketResearch';
-import HowToHire from './components/HowToHire';
-import ProjectCatalog from './components/ProjectCatalog';
-import TalentScout from './components/TalentScout';
-import SafetySecurity from './components/SafetySecurity';
+import Header from './components/Header'
+import Hero from './components/Hero'
+import CategoryGrid from './components/CategoryGrid'
+import ProviderCard from './components/ProviderCard'
+import ReviewFeed from './components/ReviewFeed'
+import TopRatedSection from './components/TopRatedSection'
+import Footer from './components/Footer'
+import SearchResults from './components/SearchResults'
+import ProviderProfile from './components/ProviderProfile'
+import GetListed from './components/GetListed'
+import Methodology from './components/Methodology'
+import ReviewsDirectory from './components/ReviewsDirectory'
+import LoginModal from './components/LoginModal'
+import ProviderLoginModal from './components/ProviderLoginModal'
+import AccountDashboard from './components/AccountDashboard'
+import ProviderDashboard from './components/ProviderDashboard'
+import FullRankings from './components/FullRankings'
+import ReviewModal from './components/ReviewModal'
+import PaymentPage from './components/PaymentPage'
+import IndustriesLanding from './components/IndustriesLanding'
+import CapabilitiesLanding from './components/CapabilitiesLanding'
+import CaseStudiesLanding from './components/CaseStudiesLanding'
+import CaseStudyDetail from './components/CaseStudyDetail'
+import ProvidersLanding from './components/ProvidersLanding'
+import AdvertisingLanding from './components/AdvertisingLanding'
+import ClaimProfileLanding from './components/ClaimProfileLanding'
+import NeuralMatchingLanding from './components/NeuralMatchingLanding'
+import NeuralMatchingResults from './components/NeuralMatchingResults'
+import InquiryModal from './components/InquiryModal'
+import CmsDashboard from './components/CmsDashboard'
+import ProviderSponsorship from './components/ProviderSponsorship'
+import AboutUs from './components/AboutUs'
+import NewsletterLanding from './components/NewsletterLanding'
+import PartnerProgram from './components/PartnerProgram'
+import PartnershipApplication from './components/PartnershipApplication'
+import MarketResearch from './components/MarketResearch'
+import HowToHire from './components/HowToHire'
+import ProjectCatalog from './components/ProjectCatalog'
+import TalentScout from './components/TalentScout'
+import SafetySecurity from './components/SafetySecurity'
 import { 
   Users, 
   Globe, 
@@ -48,7 +48,7 @@ import {
   Cpu, 
   Zap,
   ArrowRight
-} from 'lucide-react';
+} from 'lucide-react'
 import { INDUSTRIES, USE_CASES, MOCK_PROVIDERS, RECENT_REVIEWS } from './constants'
 import { Provider, Industry, UseCase, Inquiry } from './types'
 import { useViewNavigation, useAuth, useModals, useShortlist, useInquiries } from './hooks'
@@ -117,13 +117,13 @@ function App () {
   // Memoize top providers to ensure consistency between TopRated and Deduplication logic
   const topRatedProviders = useMemo(() => 
     [...MOCK_PROVIDERS].sort((a, b) => b.rating - a.rating).slice(0, 3)
-  , []);
+  , [])
 
   // Filter Qualified Partners to ensure NO overlap with Top Rated section
   const qualifiedPartners = useMemo(() => {
-    const topIds = topRatedProviders.map(p => p.id);
-    return MOCK_PROVIDERS.filter(p => !topIds.includes(p.id)).slice(0, 8);
-  }, [topRatedProviders]);
+    const topIds = topRatedProviders.map(p => p.id)
+    return MOCK_PROVIDERS.filter(p => !topIds.includes(p.id)).slice(0, 8)
+  }, [topRatedProviders])
 
   const handleSearch = useCallback((query: string) => {
     const lowerQuery = query.toLowerCase().trim()
@@ -494,8 +494,8 @@ function App () {
             provider={claimingProvider} 
             onBack={() => setView('provider')} 
             onSelectTier={(tier) => {
-              setSelectedTier(tier);
-              handleLoginSuccess('provider', tier);
+              setSelectedTier(tier)
+              handleLoginSuccess('provider', tier)
             }}
           />
         )}
@@ -510,16 +510,16 @@ function App () {
             onBack={handleGoHome} 
             onViewAdvertising={handleViewAdvertising}
             onProviderLogin={(role, tier) => {
-              setSelectedTier(tier || null);
-              handleLoginSuccess(role, tier);
+              setSelectedTier(tier || null)
+              handleLoginSuccess(role, tier)
             }} 
           />
         )}
         {view === 'payment' && (
           <PaymentPage 
             onSuccess={() => {
-              setIsProviderVerified(true);
-              setView('provider-account');
+              setIsProviderVerified(true)
+              setView('provider-account')
             }} 
             onCancel={() => setView('get-listed')}
           />
@@ -555,22 +555,22 @@ function App () {
         <Footer 
           onListAgency={handleGetListed} 
           onProviderLogin={() => {
-            setIsLoggedIn(true);
-            setUserRole('provider');
-            setIsProviderVerified(false);
-            setView('provider-account');
-            window.scrollTo({ top: 0 });
+            setIsLoggedIn(true)
+            setUserRole('provider')
+            setIsProviderVerified(false)
+            setView('provider-account')
+            window.scrollTo({ top: 0 })
           }} 
           onProviderVerifiedLogin={() => {
-            setIsLoggedIn(true);
-            setUserRole('provider');
-            setIsProviderVerified(true);
-            setView('provider-account');
-            window.scrollTo({ top: 0 });
+            setIsLoggedIn(true)
+            setUserRole('provider')
+            setIsProviderVerified(true)
+            setView('provider-account')
+            window.scrollTo({ top: 0 })
           }}
           onLoginClick={() => setIsLoginOpen(true)}
           onNeuralMatching={handleNeuralMatching}
-          onCmsClick={() => { setView('cms'); window.scrollTo({ top: 0 }); }}
+          onCmsClick={() => { setView('cms'); window.scrollTo({ top: 0 }) }}
           onAdvertisingClick={handleViewAdvertising}
           onAboutClick={handleAboutUs}
           onNewsletterClick={handleNewsletter}
@@ -611,7 +611,7 @@ function App () {
         />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default App;
+export default App

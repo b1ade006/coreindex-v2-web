@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React from 'react'
 import { 
   Handshake, 
   ArrowLeft, 
@@ -15,7 +15,7 @@ import {
   Trophy,
   Rocket,
   Code2
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -25,24 +25,24 @@ interface Props {
 const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
   const partnerTypes = [
     {
-      title: "Solution Partners",
-      desc: "Tier-1 AI agencies and consultancies that implement production-grade neural architectures.",
+      title: 'Solution Partners',
+      desc: 'Tier-1 AI agencies and consultancies that implement production-grade neural architectures.',
       icon: <Users className="w-6 h-6 text-[#0071e3]" />,
-      benefits: ["Priority Referrals", "Co-marketing Assets", "RFP Direct Access"]
+      benefits: ['Priority Referrals', 'Co-marketing Assets', 'RFP Direct Access']
     },
     {
-      title: "Technology Partners",
-      desc: "Infrastructure, SaaS, and model providers building the foundation of the AI stack.",
+      title: 'Technology Partners',
+      desc: 'Infrastructure, SaaS, and model providers building the foundation of the AI stack.',
       icon: <Layers className="w-6 h-6 text-[#0071e3]" />,
-      benefits: ["Native API Integration", "Sandbox Priority", "Developer Spotlight"]
+      benefits: ['Native API Integration', 'Sandbox Priority', 'Developer Spotlight']
     },
     {
-      title: "Strategic Partners",
-      desc: "VC firms, accelerators, and enterprise innovation labs shaping the AI landscape.",
+      title: 'Strategic Partners',
+      desc: 'VC firms, accelerators, and enterprise innovation labs shaping the AI landscape.',
       icon: <Target className="w-6 h-6 text-[#0071e3]" />,
-      benefits: ["Market Sentiment Data", "Deal-flow Insights", "Index Sponsorship"]
+      benefits: ['Market Sentiment Data', 'Deal-flow Insights', 'Index Sponsorship']
     }
-  ];
+  ]
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen pb-24">
@@ -88,38 +88,38 @@ const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
             </div>
 
             <div className="lg:col-span-5 relative hidden lg:block">
-               <div className="relative bg-white/5 border border-white/10 rounded-[48px] p-12 backdrop-blur-2xl overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
-                  <div className="space-y-10 relative z-10">
-                     <div className="flex items-center gap-6">
-                        <div className="w-14 h-14 bg-[#0071e3] rounded-[22px] flex items-center justify-center shadow-xl shadow-blue-500/20 animate-shine overflow-hidden">
-                           <ShieldCheck className="w-8 h-8 text-white" />
-                        </div>
-                        <div>
-                           <div className="text-[20px] font-black tracking-tight">Vetted Status</div>
-                           <div className="text-[14px] text-gray-400 font-medium">Earn the seal of enterprise trust.</div>
-                        </div>
-                     </div>
-                     <div className="flex items-center gap-6">
-                        <div className="w-14 h-14 bg-white/10 rounded-[22px] flex items-center justify-center text-[#0071e3]">
-                           <TrendingUp className="w-8 h-8" />
-                        </div>
-                        <div>
-                           <div className="text-[20px] font-black tracking-tight">Market Growth</div>
-                           <div className="text-[14px] text-gray-400 font-medium">3x average conversion on referrals.</div>
-                        </div>
-                     </div>
-                     <div className="flex items-center gap-6">
-                        <div className="w-14 h-14 bg-white/10 rounded-[22px] flex items-center justify-center text-[#0071e3]">
-                           <Globe className="w-8 h-8" />
-                        </div>
-                        <div>
-                           <div className="text-[20px] font-black tracking-tight">Global Reach</div>
-                           <div className="text-[14px] text-gray-400 font-medium">Access 250k+ monthly active buyers.</div>
-                        </div>
-                     </div>
+              <div className="relative bg-white/5 border border-white/10 rounded-[48px] p-12 backdrop-blur-2xl overflow-hidden group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
+                <div className="space-y-10 relative z-10">
+                  <div className="flex items-center gap-6">
+                    <div className="w-14 h-14 bg-[#0071e3] rounded-[22px] flex items-center justify-center shadow-xl shadow-blue-500/20 animate-shine overflow-hidden">
+                      <ShieldCheck className="w-8 h-8 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-[20px] font-black tracking-tight">Vetted Status</div>
+                      <div className="text-[14px] text-gray-400 font-medium">Earn the seal of enterprise trust.</div>
+                    </div>
                   </div>
-               </div>
+                  <div className="flex items-center gap-6">
+                    <div className="w-14 h-14 bg-white/10 rounded-[22px] flex items-center justify-center text-[#0071e3]">
+                      <TrendingUp className="w-8 h-8" />
+                    </div>
+                    <div>
+                      <div className="text-[20px] font-black tracking-tight">Market Growth</div>
+                      <div className="text-[14px] text-gray-400 font-medium">3x average conversion on referrals.</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-6">
+                    <div className="w-14 h-14 bg-white/10 rounded-[22px] flex items-center justify-center text-[#0071e3]">
+                      <Globe className="w-8 h-8" />
+                    </div>
+                    <div>
+                      <div className="text-[20px] font-black tracking-tight">Global Reach</div>
+                      <div className="text-[14px] text-gray-400 font-medium">Access 250k+ monthly active buyers.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -145,12 +145,12 @@ const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
                 {tier.desc}
               </p>
               <div className="space-y-4 pt-10 border-t border-gray-50">
-                 {tier.benefits.map((benefit, bIdx) => (
-                   <div key={bIdx} className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                      <span className="text-[14px] font-bold text-[#1d1d1f]">{benefit}</span>
-                   </div>
-                 ))}
+                {tier.benefits.map((benefit, bIdx) => (
+                  <div key={bIdx} className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <span className="text-[14px] font-bold text-[#1d1d1f]">{benefit}</span>
+                  </div>
+                ))}
               </div>
             </div>
           ))}
@@ -164,33 +164,33 @@ const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
             <div className="relative">
               <div className="absolute -inset-4 bg-[#0071e3] opacity-5 blur-[80px] rounded-full"></div>
               <div className="relative bg-[#f8f9fa] border border-gray-200 rounded-[60px] p-12 shadow-2xl">
-                 <div className="flex flex-col gap-10">
-                    <div className="p-8 bg-white rounded-[32px] shadow-sm border border-gray-100">
-                       <div className="flex items-center gap-4 mb-4">
-                          <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[#0071e3]"><Rocket className="w-5 h-5" /></div>
-                          <h4 className="font-black text-[18px]">Onboarding Flow</h4>
-                       </div>
-                       <div className="space-y-6">
-                          {['Application Audit', 'Technical Vetting', 'Node Sync', 'Network Activation'].map((step, i) => (
-                            <div key={i} className="flex items-center gap-4">
-                               <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[10px] font-black text-[#0071e3]">{i+1}</div>
-                               <span className="text-[14px] font-bold text-gray-700">{step}</span>
-                            </div>
-                          ))}
-                       </div>
+                <div className="flex flex-col gap-10">
+                  <div className="p-8 bg-white rounded-[32px] shadow-sm border border-gray-100">
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[#0071e3]"><Rocket className="w-5 h-5" /></div>
+                      <h4 className="font-black text-[18px]">Onboarding Flow</h4>
                     </div>
-                    <div className="flex items-center justify-center">
-                       <div className="text-center px-10">
-                          <div className="text-[42px] font-black text-[#1d1d1f]">15min</div>
-                          <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Avg. Application Review</div>
-                       </div>
-                       <div className="w-px h-16 bg-gray-200"></div>
-                       <div className="text-center px-10">
-                          <div className="text-[42px] font-black text-[#0071e3]">100%</div>
-                          <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Secure Data Pipeline</div>
-                       </div>
+                    <div className="space-y-6">
+                      {['Application Audit', 'Technical Vetting', 'Node Sync', 'Network Activation'].map((step, i) => (
+                        <div key={i} className="flex items-center gap-4">
+                          <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[10px] font-black text-[#0071e3]">{i+1}</div>
+                          <span className="text-[14px] font-bold text-gray-700">{step}</span>
+                        </div>
+                      ))}
                     </div>
-                 </div>
+                  </div>
+                  <div className="flex items-center justify-center">
+                    <div className="text-center px-10">
+                      <div className="text-[42px] font-black text-[#1d1d1f]">15min</div>
+                      <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Avg. Application Review</div>
+                    </div>
+                    <div className="w-px h-16 bg-gray-200"></div>
+                    <div className="text-center px-10">
+                      <div className="text-[42px] font-black text-[#0071e3]">100%</div>
+                      <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Secure Data Pipeline</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -200,18 +200,18 @@ const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
                 We believe in a connected AI future. Our partner program is more than a directory listing; it's a collaborative engine designed to surface the best engineering and technology to the world's most innovative enterprises.
               </p>
               <ul className="space-y-6">
-                 <li className="flex items-start gap-4">
-                    <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
-                    <p className="text-[16px] text-gray-500 font-medium">Access the <span className="text-[#1d1d1f] font-bold">Neural Matching Engine</span> to receive high-intent project leads matched to your specific expertise.</p>
-                 </li>
-                 <li className="flex items-start gap-4">
-                    <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
-                    <p className="text-[16px] text-gray-500 font-medium">Leverage our <span className="text-[#1d1d1f] font-bold">Verified Trust Protocol</span> to instantly differentiate your brand in a crowded market.</p>
-                 </li>
-                 <li className="flex items-start gap-4">
-                    <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
-                    <p className="text-[16px] text-gray-500 font-medium">Participate in <span className="text-[#1d1d1f] font-bold">Global AI Index Awards</span> and gain industry-wide recognition for technical excellence.</p>
-                 </li>
+                <li className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
+                  <p className="text-[16px] text-gray-500 font-medium">Access the <span className="text-[#1d1d1f] font-bold">Neural Matching Engine</span> to receive high-intent project leads matched to your specific expertise.</p>
+                </li>
+                <li className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
+                  <p className="text-[16px] text-gray-500 font-medium">Leverage our <span className="text-[#1d1d1f] font-bold">Verified Trust Protocol</span> to instantly differentiate your brand in a crowded market.</p>
+                </li>
+                <li className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3] shrink-0 mt-1"><Zap className="w-3.5 h-3.5 fill-current" /></div>
+                  <p className="text-[16px] text-gray-500 font-medium">Participate in <span className="text-[#1d1d1f] font-bold">Global AI Index Awards</span> and gain industry-wide recognition for technical excellence.</p>
+                </li>
               </ul>
             </div>
           </div>
@@ -227,47 +227,47 @@ const PartnerProgram: React.FC<Props> = ({ onBack, onApply }) => {
             "CoreIndex is the primary source of truth for our internal innovation lab when selecting new vendors."
           </p>
           <div className="flex items-center justify-center gap-4">
-             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center font-bold">JD</div>
-             <div className="text-left">
-                <div className="text-[14px] font-black text-[#1d1d1f]">John Doe</div>
-                <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Head of AI, Global Pharma</div>
-             </div>
+            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center font-bold">JD</div>
+            <div className="text-left">
+              <div className="text-[14px] font-black text-[#1d1d1f]">John Doe</div>
+              <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Head of AI, Global Pharma</div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Bottom CTA Card */}
       <section className="max-w-[1200px] mx-auto px-6">
-         <div className="bg-[#1d1d1f] rounded-[60px] p-12 md:p-24 relative overflow-hidden text-center shadow-2xl">
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0071e3] opacity-10 blur-[150px] rounded-full -mr-72 -mt-72"></div>
-            <div className="relative z-10">
-               <div className="w-20 h-20 bg-[#0071e3] rounded-[30px] flex items-center justify-center mx-auto mb-10 shadow-2xl shadow-blue-500/20">
-                  <Handshake className="w-10 h-10 text-white" />
-               </div>
-               <h2 className="text-[44px] md:text-[60px] font-black text-white tracking-tighter leading-[1.1] mb-8">
-                  Let's shape the <br /><span className="text-[#0071e3]">Future of AI together.</span>
-               </h2>
-               <p className="text-[20px] text-gray-400 font-medium mb-12 max-w-2xl mx-auto">
-                  Applications for the 2025 Partner Cohort are now open. Secure your node in the global intelligence network.
-               </p>
-               <button 
-                onClick={onApply}
-                className="bg-[#0071e3] hover:bg-[#0077ed] text-white px-12 py-5 rounded-[24px] font-black text-[18px] shadow-2xl shadow-blue-500/30 transition-all active:scale-95"
-               >
-                  Start Your Application
-               </button>
+        <div className="bg-[#1d1d1f] rounded-[60px] p-12 md:p-24 relative overflow-hidden text-center shadow-2xl">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0071e3] opacity-10 blur-[150px] rounded-full -mr-72 -mt-72"></div>
+          <div className="relative z-10">
+            <div className="w-20 h-20 bg-[#0071e3] rounded-[30px] flex items-center justify-center mx-auto mb-10 shadow-2xl shadow-blue-500/20">
+              <Handshake className="w-10 h-10 text-white" />
             </div>
-         </div>
+            <h2 className="text-[44px] md:text-[60px] font-black text-white tracking-tighter leading-[1.1] mb-8">
+                  Let's shape the <br /><span className="text-[#0071e3]">Future of AI together.</span>
+            </h2>
+            <p className="text-[20px] text-gray-400 font-medium mb-12 max-w-2xl mx-auto">
+                  Applications for the 2025 Partner Cohort are now open. Secure your node in the global intelligence network.
+            </p>
+            <button 
+              onClick={onApply}
+              className="bg-[#0071e3] hover:bg-[#0077ed] text-white px-12 py-5 rounded-[24px] font-black text-[18px] shadow-2xl shadow-blue-500/30 transition-all active:scale-95"
+            >
+                  Start Your Application
+            </button>
+          </div>
+        </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
 // Internal icon proxy for consistency
 const Target = ({ className }: { className?: string }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
   </svg>
-);
+)
 
-export default PartnerProgram;
+export default PartnerProgram

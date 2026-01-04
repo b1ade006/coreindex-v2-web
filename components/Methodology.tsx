@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React from 'react'
 import { 
   ShieldCheck, 
   BarChart3, 
@@ -17,7 +17,7 @@ import {
   ArrowRight,
   // Added TrendingUp to solve error on line 202
   TrendingUp
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -67,23 +67,23 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
                 {[
                   {
                     icon: <Users className="w-6 h-6 text-[#0071e3]" />,
-                    title: "Verified Client Reviews",
-                    desc: "We perform direct interviews with previous clients to verify project scope, budget accuracy, and technical results."
+                    title: 'Verified Client Reviews',
+                    desc: 'We perform direct interviews with previous clients to verify project scope, budget accuracy, and technical results.'
                   },
                   {
                     icon: <Microscope className="w-6 h-6 text-[#0071e3]" />,
-                    title: "Technical Debt Audit",
-                    desc: "Our engineers review case studies and architecture diagrams to ensure scalability and modern AI practices."
+                    title: 'Technical Debt Audit',
+                    desc: 'Our engineers review case studies and architecture diagrams to ensure scalability and modern AI practices.'
                   },
                   {
                     icon: <Search className="w-6 h-6 text-[#0071e3]" />,
-                    title: "Market Presence & Stability",
-                    desc: "We analyze financial stability, employee retention, and industry focus to ensure long-term partnership viability."
+                    title: 'Market Presence & Stability',
+                    desc: 'We analyze financial stability, employee retention, and industry focus to ensure long-term partnership viability.'
                   },
                   {
                     icon: <CheckCircle2 className="w-6 h-6 text-[#0071e3]" />,
-                    title: "Compliance & Security",
-                    desc: "Agencies are vetted for GDPR, SOC2, and HIPAA compliance readiness, critical for enterprise-scale AI."
+                    title: 'Compliance & Security',
+                    desc: 'Agencies are vetted for GDPR, SOC2, and HIPAA compliance readiness, critical for enterprise-scale AI.'
                   }
                 ].map((pillar, i) => (
                   <div key={i} className="flex gap-5">
@@ -100,32 +100,32 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
             </div>
             
             <div className="bg-[#f5f5f7] rounded-[40px] p-12 relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-64 h-64 bg-[#0071e3] opacity-5 blur-[80px] rounded-full -mr-32 -mt-32"></div>
-               <h3 className="text-[20px] font-black text-[#1d1d1f] mb-8">The Ranking Algorithm</h3>
-               <div className="space-y-6">
-                 {[
-                   { label: "Client Satisfaction", weight: "40%", color: "bg-[#0071e3]" },
-                   { label: "Market Presence", weight: "25%", color: "bg-[#1d1d1f]" },
-                   { label: "Technical Capabilities", weight: "20%", color: "bg-[#0071e3]" },
-                   { label: "Research/Awards", weight: "15%", color: "bg-[#1d1d1f]" }
-                 ].map((stat, i) => (
-                   <div key={i}>
-                     <div className="flex justify-between items-end mb-2">
-                       <span className="text-[13px] font-bold text-gray-600">{stat.label}</span>
-                       <span className="text-[15px] font-black text-[#1d1d1f]">{stat.weight}</span>
-                     </div>
-                     <div className="w-full h-3 bg-white rounded-full overflow-hidden shadow-inner">
-                       <div className={`h-full ${stat.color} transition-all duration-1000`} style={{ width: stat.weight }}></div>
-                     </div>
-                   </div>
-                 ))}
-               </div>
-               <div className="mt-12 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                 <p className="text-[12px] text-gray-400 font-bold uppercase tracking-widest mb-2">Dynamic Equilibrium</p>
-                 <p className="text-[13px] text-gray-600 font-medium leading-relaxed">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#0071e3] opacity-5 blur-[80px] rounded-full -mr-32 -mt-32"></div>
+              <h3 className="text-[20px] font-black text-[#1d1d1f] mb-8">The Ranking Algorithm</h3>
+              <div className="space-y-6">
+                {[
+                  { label: 'Client Satisfaction', weight: '40%', color: 'bg-[#0071e3]' },
+                  { label: 'Market Presence', weight: '25%', color: 'bg-[#1d1d1f]' },
+                  { label: 'Technical Capabilities', weight: '20%', color: 'bg-[#0071e3]' },
+                  { label: 'Research/Awards', weight: '15%', color: 'bg-[#1d1d1f]' }
+                ].map((stat, i) => (
+                  <div key={i}>
+                    <div className="flex justify-between items-end mb-2">
+                      <span className="text-[13px] font-bold text-gray-600">{stat.label}</span>
+                      <span className="text-[15px] font-black text-[#1d1d1f]">{stat.weight}</span>
+                    </div>
+                    <div className="w-full h-3 bg-white rounded-full overflow-hidden shadow-inner">
+                      <div className={`h-full ${stat.color} transition-all duration-1000`} style={{ width: stat.weight }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-12 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                <p className="text-[12px] text-gray-400 font-bold uppercase tracking-widest mb-2">Dynamic Equilibrium</p>
+                <p className="text-[13px] text-gray-600 font-medium leading-relaxed">
                    Our rankings are updated in real-time. A provider's position is a living metric that responds to new reviews and updated technical achievements.
-                 </p>
-               </div>
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -154,10 +154,10 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
                   
                   <div className="w-full space-y-4 text-left">
                     {[
-                      "Technical Debt Audit: PASSED",
-                      "Client Reference: VERIFIED",
-                      "Compliance Check: VALID",
-                      "Operational Stability: CONFIRMED"
+                      'Technical Debt Audit: PASSED',
+                      'Client Reference: VERIFIED',
+                      'Compliance Check: VALID',
+                      'Operational Stability: CONFIRMED'
                     ].map((status, i) => (
                       <div key={i} className="flex items-center gap-3 py-3 border-b border-gray-50 last:border-0">
                         <CheckCircle2 className="w-4 h-4 text-green-500" />
@@ -167,9 +167,9 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
                   </div>
 
                   <div className="mt-10 pt-8 border-t border-gray-100 w-full">
-                     <p className="text-[11px] text-gray-400 font-medium leading-relaxed italic">
+                    <p className="text-[11px] text-gray-400 font-medium leading-relaxed italic">
                        "The Verified Badge is the industry's most rigorous seal of engineering excellence."
-                     </p>
+                    </p>
                   </div>
                 </div>
               </div>
@@ -212,13 +212,13 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
               </div>
 
               <div className="pt-8 flex flex-wrap gap-4">
-                 <button className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] shadow-2xl shadow-gray-200 transition-all flex items-center gap-2 group">
+                <button className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] shadow-2xl shadow-gray-200 transition-all flex items-center gap-2 group">
                    Audit Verification Process
-                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                 </button>
-                 <button className="bg-white border border-gray-200 hover:border-[#0071e3] hover:text-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <button className="bg-white border border-gray-200 hover:border-[#0071e3] hover:text-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all">
                    Download Trust Report
-                 </button>
+                </button>
               </div>
             </div>
           </div>
@@ -238,18 +238,18 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
             {[
               {
                 icon: <Zap className="w-8 h-8 text-[#0071e3]" />,
-                title: "Neural Fraud Detection",
-                desc: "Our AI systems analyze review metadata to flag suspicious patterns, bot behavior, or competitor manipulation."
+                title: 'Neural Fraud Detection',
+                desc: 'Our AI systems analyze review metadata to flag suspicious patterns, bot behavior, or competitor manipulation.'
               },
               {
                 icon: <BarChart3 className="w-8 h-8 text-[#0071e3]" />,
-                title: "Mandatory Proof of Work",
-                desc: "Reviewers must provide non-NDA project identifiers or contract confirmations before a review is processed."
+                title: 'Mandatory Proof of Work',
+                desc: 'Reviewers must provide non-NDA project identifiers or contract confirmations before a review is processed.'
               },
               {
                 icon: <Award className="w-8 h-8 text-[#0071e3]" />,
-                title: "Manual Quality Check",
-                desc: "A human analyst reviews every submission above a certain 'Impact Score' to ensure nuance and qualitative depth."
+                title: 'Manual Quality Check',
+                desc: 'A human analyst reviews every submission above a certain \'Impact Score\' to ensure nuance and qualitative depth.'
               }
             ].map((feature, i) => (
               <div key={i} className="p-8 rounded-[32px] bg-white/5 border border-white/10 backdrop-blur-sm">
@@ -280,7 +280,7 @@ const Methodology: React.FC<Props> = ({ onBack }) => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default Methodology;
+export default Methodology

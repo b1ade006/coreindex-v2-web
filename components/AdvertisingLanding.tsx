@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import { 
   ShieldCheck, 
   ArrowRight, 
@@ -21,7 +21,7 @@ import {
   Lock,
   Star,
   ExternalLink
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -60,16 +60,16 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
               
               <div className="flex flex-wrap gap-8 md:gap-12 pt-10 border-t border-white/10">
                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-white leading-none mb-2">12k+</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Monthly Audits</span>
+                  <span className="text-[32px] font-black text-white leading-none mb-2">12k+</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Monthly Audits</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-[#0071e3] leading-none mb-2">+400%</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Inquiry Lift</span>
+                  <span className="text-[32px] font-black text-[#0071e3] leading-none mb-2">+400%</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Inquiry Lift</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-white leading-none mb-2">92%</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Decision Makers</span>
+                  <span className="text-[32px] font-black text-white leading-none mb-2">92%</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Decision Makers</span>
                 </div>
               </div>
             </div>
@@ -228,44 +228,44 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
             </div>
 
             <div className="lg:w-1/2 relative group">
-               {/* Mock UI Visual */}
-               <div className="bg-white border border-gray-200 rounded-[32px] p-6 shadow-2xl transform lg:rotate-3 group-hover:rotate-0 transition-transform duration-700">
-                  <div className="flex items-center justify-between mb-6 border-b border-gray-100 pb-4">
-                     <span className="text-[12px] font-black text-gray-400 uppercase">Engine Preview</span>
-                     <div className="flex gap-1.5">
-                       <div className="w-2 h-2 rounded-full bg-gray-100"></div>
-                       <div className="w-2 h-2 rounded-full bg-gray-100"></div>
-                       <div className="w-2 h-2 rounded-full bg-gray-100"></div>
-                     </div>
+              {/* Mock UI Visual */}
+              <div className="bg-white border border-gray-200 rounded-[32px] p-6 shadow-2xl transform lg:rotate-3 group-hover:rotate-0 transition-transform duration-700">
+                <div className="flex items-center justify-between mb-6 border-b border-gray-100 pb-4">
+                  <span className="text-[12px] font-black text-gray-400 uppercase">Engine Preview</span>
+                  <div className="flex gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-gray-100"></div>
+                    <div className="w-2 h-2 rounded-full bg-gray-100"></div>
+                    <div className="w-2 h-2 rounded-full bg-gray-100"></div>
                   </div>
-                  <div className="space-y-4">
-                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-between">
-                       <div className="flex items-center gap-3">
-                         {/* Fix: Plus component now correctly imported */}
-                         <div className="w-8 h-8 bg-[#0071e3] rounded-lg flex items-center justify-center text-white"><Plus className="w-4 h-4" /></div>
-                         <span className="text-[14px] font-bold">LLM Fine-tuning</span>
-                       </div>
-                       <span className="text-[13px] font-black text-[#0071e3]">$245 / Spot</span>
+                </div>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      {/* Fix: Plus component now correctly imported */}
+                      <div className="w-8 h-8 bg-[#0071e3] rounded-lg flex items-center justify-center text-white"><Plus className="w-4 h-4" /></div>
+                      <span className="text-[14px] font-bold">LLM Fine-tuning</span>
                     </div>
-                    <div className="p-4 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-between opacity-60">
-                       <div className="flex items-center gap-3">
-                         {/* Fix: Plus component now correctly imported */}
-                         <div className="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400"><Plus className="w-4 h-4" /></div>
-                         <span className="text-[14px] font-bold">Custom RAG</span>
-                       </div>
-                       <span className="text-[13px] font-black text-gray-400">$180 / Spot</span>
+                    <span className="text-[13px] font-black text-[#0071e3]">$245 / Spot</span>
+                  </div>
+                  <div className="p-4 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-between opacity-60">
+                    <div className="flex items-center gap-3">
+                      {/* Fix: Plus component now correctly imported */}
+                      <div className="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400"><Plus className="w-4 h-4" /></div>
+                      <span className="text-[14px] font-bold">Custom RAG</span>
                     </div>
+                    <span className="text-[13px] font-black text-gray-400">$180 / Spot</span>
                   </div>
-                  <div className="mt-8 p-4 bg-[#1d1d1f] rounded-2xl">
-                     <div className="h-2 w-full bg-gray-800 rounded-full overflow-hidden">
-                       <div className="h-full bg-[#0071e3] w-3/4"></div>
-                     </div>
-                     <div className="flex justify-between mt-3">
-                       <span className="text-[10px] font-black text-gray-500">Monthly Budget</span>
-                       <span className="text-[10px] font-black text-white">$1,500</span>
-                     </div>
+                </div>
+                <div className="mt-8 p-4 bg-[#1d1d1f] rounded-2xl">
+                  <div className="h-2 w-full bg-gray-800 rounded-full overflow-hidden">
+                    <div className="h-full bg-[#0071e3] w-3/4"></div>
                   </div>
-               </div>
+                  <div className="flex justify-between mt-3">
+                    <span className="text-[10px] font-black text-gray-500">Monthly Budget</span>
+                    <span className="text-[10px] font-black text-white">$1,500</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -281,22 +281,22 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             {
-              title: "Category Takeovers",
-              desc: "Own the top spot in high-value categories like 'Generative AI' or 'Healthcare'. Be the first team buyers see.",
+              title: 'Category Takeovers',
+              desc: 'Own the top spot in high-value categories like \'Generative AI\' or \'Healthcare\'. Be the first team buyers see.',
               icon: <Layout className="w-7 h-7" />,
-              stat: "42% Avg. Click Share"
+              stat: '42% Avg. Click Share'
             },
             {
-              title: "Neural Match Priority",
-              desc: "Get prioritized by our neural selection engine when buyers describe projects matching your tech stack.",
+              title: 'Neural Match Priority',
+              desc: 'Get prioritized by our neural selection engine when buyers describe projects matching your tech stack.',
               icon: <Zap className="w-7 h-7" />,
-              stat: "6.5x Higher Lead Intent"
+              stat: '6.5x Higher Lead Intent'
             },
             {
-              title: "The Intelligence Report",
-              desc: "Featured slot in our weekly newsletter sent to 25,000+ technical decision-makers and VCs.",
+              title: 'The Intelligence Report',
+              desc: 'Featured slot in our weekly newsletter sent to 25,000+ technical decision-makers and VCs.',
               icon: <Mail className="w-7 h-7" />,
-              stat: "18% Avg. Open Rate"
+              stat: '18% Avg. Open Rate'
             }
           ].map((item, idx) => (
             <div key={idx} className="bg-white border border-gray-100 rounded-[40px] p-10 hover:shadow-2xl transition-all group flex flex-col">
@@ -308,8 +308,8 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
                 {item.desc}
               </p>
               <div className="pt-6 border-t border-gray-50 flex items-center justify-between">
-                 <span className="text-[12px] font-black text-[#0071e3] uppercase tracking-widest">{item.stat}</span>
-                 <CheckCircle2 className="w-5 h-5 text-green-500" />
+                <span className="text-[12px] font-black text-[#0071e3] uppercase tracking-widest">{item.stat}</span>
+                <CheckCircle2 className="w-5 h-5 text-green-500" />
               </div>
             </div>
           ))}
@@ -323,39 +323,39 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
             <div className="relative">
               <div className="absolute -inset-4 bg-[#0071e3] opacity-5 blur-[80px] rounded-full"></div>
               <div className="relative bg-[#fbfcfd] border border-gray-200 rounded-[32px] p-4 shadow-2xl">
-                 {/* Search Mockup */}
-                 <div className="bg-white rounded-2xl border border-gray-100 p-6 mb-4">
-                    <div className="flex items-center justify-between mb-6">
-                       <div className="h-4 w-32 bg-gray-100 rounded-full"></div>
-                       <div className="h-4 w-12 bg-gray-50 rounded-full"></div>
+                {/* Search Mockup */}
+                <div className="bg-white rounded-2xl border border-gray-100 p-6 mb-4">
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="h-4 w-32 bg-gray-100 rounded-full"></div>
+                    <div className="h-4 w-12 bg-gray-50 rounded-full"></div>
+                  </div>
+                  {/* AD SPOT */}
+                  <div className="bg-blue-50/50 border border-[#0071e3]/20 p-5 rounded-2xl mb-4 relative overflow-hidden">
+                    <div className="absolute top-2 right-2 bg-[#0071e3] text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest">Promoted</div>
+                    <div className="flex gap-4 items-center">
+                      <div className="w-10 h-10 bg-[#0071e3] rounded-lg"></div>
+                      <div className="space-y-1.5">
+                        <div className="h-3 w-40 bg-[#0071e3]/20 rounded-full"></div>
+                        <div className="h-2 w-24 bg-[#0071e3]/10 rounded-full"></div>
+                      </div>
                     </div>
-                    {/* AD SPOT */}
-                    <div className="bg-blue-50/50 border border-[#0071e3]/20 p-5 rounded-2xl mb-4 relative overflow-hidden">
-                       <div className="absolute top-2 right-2 bg-[#0071e3] text-white px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest">Promoted</div>
-                       <div className="flex gap-4 items-center">
-                         <div className="w-10 h-10 bg-[#0071e3] rounded-lg"></div>
-                         <div className="space-y-1.5">
-                            <div className="h-3 w-40 bg-[#0071e3]/20 rounded-full"></div>
-                            <div className="h-2 w-24 bg-[#0071e3]/10 rounded-full"></div>
-                         </div>
-                       </div>
+                  </div>
+                  {/* ORGANIC SPOT */}
+                  <div className="bg-gray-50/30 border border-gray-100 p-5 rounded-2xl opacity-40">
+                    <div className="flex gap-4 items-center">
+                      <div className="w-10 h-10 bg-gray-200 rounded-lg"></div>
+                      <div className="space-y-1.5">
+                        <div className="h-3 w-40 bg-gray-200 rounded-full"></div>
+                        <div className="h-2 w-24 bg-gray-100 rounded-full"></div>
+                      </div>
                     </div>
-                    {/* ORGANIC SPOT */}
-                    <div className="bg-gray-50/30 border border-gray-100 p-5 rounded-2xl opacity-40">
-                       <div className="flex gap-4 items-center">
-                         <div className="w-10 h-10 bg-gray-200 rounded-lg"></div>
-                         <div className="space-y-1.5">
-                            <div className="h-3 w-40 bg-gray-200 rounded-full"></div>
-                            <div className="h-2 w-24 bg-gray-100 rounded-full"></div>
-                         </div>
-                       </div>
-                    </div>
-                 </div>
-                 <div className="text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-bold text-gray-400">
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-gray-100 rounded-full text-[10px] font-bold text-gray-400">
                       Visual Mockup: Search Top-Spot
-                    </div>
-                 </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -364,18 +364,18 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
               <div className="space-y-10">
                 {[
                   {
-                    title: "Native Integration",
-                    desc: "Your agency appears as a high-trust partner, not a banner distraction.",
+                    title: 'Native Integration',
+                    desc: 'Your agency appears as a high-trust partner, not a banner distraction.',
                     icon: <Users className="w-5 h-5 text-[#0071e3]" />
                   },
                   {
-                    title: "Verified Badge Sync",
-                    desc: "All advertiser spots maintain 'Verified' status, ensuring baseline credibility is never sacrificed.",
+                    title: 'Verified Badge Sync',
+                    desc: 'All advertiser spots maintain \'Verified\' status, ensuring baseline credibility is never sacrificed.',
                     icon: <ShieldCheck className="w-5 h-5 text-[#0071e3]" />
                   },
                   {
-                    title: "Neural Synergy",
-                    desc: "Our neural matching layer prioritizes advertised agencies who meet the user's specific technical needs.",
+                    title: 'Neural Synergy',
+                    desc: 'Our neural matching layer prioritizes advertised agencies who meet the user\'s specific technical needs.',
                     icon: <Sparkles className="w-5 h-5 text-[#0071e3]" />
                   }
                 ].map((feature, i) => (
@@ -407,30 +407,30 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
               </p>
               
               <div className="space-y-6">
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
-                     <CheckCircle2 className="w-5 h-5" />
-                   </div>
-                   <span className="text-[14px] font-black">90-Day Guaranteed Lead Pipeline</span>
-                 </div>
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
-                     <CheckCircle2 className="w-5 h-5" />
-                   </div>
-                   <span className="text-[14px] font-black">Dedicated Campaign Analyst</span>
-                 </div>
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
-                     <CheckCircle2 className="w-5 h-5" />
-                   </div>
-                   <span className="text-[14px] font-black">Bi-Weekly Strategy Reviews</span>
-                 </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="text-[14px] font-black">90-Day Guaranteed Lead Pipeline</span>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="text-[14px] font-black">Dedicated Campaign Analyst</span>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-[#0071e3]">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="text-[14px] font-black">Bi-Weekly Strategy Reviews</span>
+                </div>
               </div>
             </div>
 
             <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-2xl relative">
               <div className="absolute top-0 right-0 p-8">
-                 <Lock className="w-5 h-5 text-gray-200" />
+                <Lock className="w-5 h-5 text-gray-200" />
               </div>
               <h3 className="text-[24px] font-black text-[#1d1d1f] mb-8">Campaign Inquiry</h3>
               <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
@@ -476,14 +476,14 @@ const AdvertisingLanding: React.FC<Props> = ({ onBack, onSponsorshipClick }) => 
             Our Advertiser program is currently by-application only to ensure we maintain our integrity standards for all CoreIndex users.
           </p>
           <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 grayscale opacity-30">
-             <span className="font-black text-[20px] tracking-widest uppercase italic">Fortune 500 Network</span>
-             <span className="font-black text-[20px] tracking-widest uppercase italic">Neural Integrity</span>
-             <span className="font-black text-[20px] tracking-widest uppercase italic">Enterprise Ready</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">Fortune 500 Network</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">Neural Integrity</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">Enterprise Ready</span>
           </div>
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default AdvertisingLanding;
+export default AdvertisingLanding

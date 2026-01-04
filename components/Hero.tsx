@@ -1,35 +1,35 @@
 
-import React, { useState, useEffect } from 'react';
-import { getSmartSuggestions } from '../services/gemini';
+import React, { useState, useEffect } from 'react'
+import { getSmartSuggestions } from '../services/gemini'
 
 interface Props {
   onSearch: (query: string) => void;
 }
 
 const Hero: React.FC<Props> = ({ onSearch }) => {
-  const [query, setQuery] = useState('');
-  const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [query, setQuery] = useState('')
+  const [suggestions, setSuggestions] = useState<string[]>([])
+  const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
     const timer = setTimeout(async () => {
       if (query.length >= 3) {
-        setIsLoading(true);
-        const res = await getSmartSuggestions(query);
-        setSuggestions(res);
-        setIsLoading(false);
+        setIsLoading(true)
+        const res = await getSmartSuggestions(query)
+        setSuggestions(res)
+        setIsLoading(false)
       } else {
-        setSuggestions([]);
+        setSuggestions([])
       }
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [query]);
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [query])
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
-      onSearch(query);
+      onSearch(query)
     }
-  };
+  }
 
   return (
     <div className="pt-12 pb-14 bg-[#0071e3] relative overflow-hidden">
@@ -85,9 +85,9 @@ const Hero: React.FC<Props> = ({ onSearch }) => {
                         key={idx}
                         className="w-full text-left px-5 py-3.5 hover:bg-[#f5f5f7] rounded-[18px] text-[14px] font-bold transition-all flex items-center justify-between group/s text-[#1d1d1f]"
                         onClick={() => {
-                          setQuery(s);
-                          setSuggestions([]);
-                          onSearch(s);
+                          setQuery(s)
+                          setSuggestions([])
+                          onSearch(s)
                         }}
                       >
                         {s}
@@ -143,7 +143,7 @@ const Hero: React.FC<Props> = ({ onSearch }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Hero;
+export default Hero

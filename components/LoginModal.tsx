@@ -1,6 +1,6 @@
 
-import React, { useEffect, useState } from 'react';
-import { X, Mail, Lock, Chrome, Shield, User, Building2, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react'
+import { X, Mail, Lock, Chrome, Shield, User, Building2, ChevronRight } from 'lucide-react'
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -19,36 +19,36 @@ const LogoIcon = () => (
     />
     <rect x="59" y="59" width="11" height="11" fill="white"/>
   </svg>
-);
+)
 
 const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onLoginSuccess }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSignUp, setIsSignUp] = useState(false)
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      setIsSignUp(false); // Default to login when opened
+      document.body.style.overflow = 'hidden'
+      setIsSignUp(false) // Default to login when opened
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = 'unset'
     }
     return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
+      document.body.style.overflow = 'unset'
+    }
+  }, [isOpen])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulate API call
     setTimeout(() => {
-      setIsSubmitting(false);
-      onLoginSuccess?.();
-      onClose();
-    }, 1200);
-  };
+      setIsSubmitting(false)
+      onLoginSuccess?.()
+      onClose()
+    }, 1200)
+  }
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
@@ -182,7 +182,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onLoginSuccess
           {/* Toggle Link */}
           <div className="mt-8 pt-8 border-t border-gray-100 text-center">
             <p className="text-[13px] text-gray-500 font-medium">
-              {isSignUp ? 'Already have an account?' : "Don't have an account?"} 
+              {isSignUp ? 'Already have an account?' : 'Don\'t have an account?'} 
               <button 
                 onClick={() => setIsSignUp(!isSignUp)}
                 className="text-[#0071e3] font-black hover:underline ml-1"
@@ -202,7 +202,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onLoginSuccess
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default LoginModal;
+export default LoginModal

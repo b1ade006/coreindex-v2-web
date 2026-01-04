@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { X, Mail, Lock, Shield, Building2, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react'
+import { X, Mail, Lock, Shield, Building2, ChevronRight } from 'lucide-react'
 
 interface ProviderLoginModalProps {
   isOpen: boolean;
@@ -18,32 +18,32 @@ const LogoIcon = () => (
     />
     <rect x="59" y="59" width="11" height="11" fill="white"/>
   </svg>
-);
+)
 
 const ProviderLoginModal: React.FC<ProviderLoginModalProps> = ({ isOpen, onClose, onLoginSuccess }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = 'unset'
     }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [isOpen]);
+    return () => { document.body.style.overflow = 'unset' }
+  }, [isOpen])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulate agency authentication
     setTimeout(() => {
-      setIsSubmitting(false);
-      onLoginSuccess?.();
-      onClose();
-    }, 1200);
-  };
+      setIsSubmitting(false)
+      onLoginSuccess?.()
+      onClose()
+    }, 1200)
+  }
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
@@ -132,7 +132,7 @@ const ProviderLoginModal: React.FC<ProviderLoginModalProps> = ({ isOpen, onClose
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProviderLoginModal;
+export default ProviderLoginModal

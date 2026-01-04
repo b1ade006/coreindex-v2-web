@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   ArrowLeft, 
   Building2, 
@@ -17,16 +17,16 @@ import {
   MessageSquare,
   Lock,
   ArrowRight
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
 }
 
 const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
-  const [step, setStep] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [step, setStep] = useState(1)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
   const [formData, setFormData] = useState({
     companyName: '',
     website: '',
@@ -35,21 +35,21 @@ const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
     partnerType: 'Solution Partner',
     technicalFocus: '',
     message: ''
-  });
+  })
 
-  const handleNext = () => setStep(step + 1);
-  const handlePrev = () => setStep(step - 1);
+  const handleNext = () => setStep(step + 1)
+  const handlePrev = () => setStep(step - 1)
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulate API call
     setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 1500);
-  };
+      setIsSubmitting(false)
+      setIsSuccess(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 1500)
+  }
 
   if (isSuccess) {
     return (
@@ -68,7 +68,7 @@ const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
           Return to Dashboard
         </button>
       </div>
-    );
+    )
   }
 
   return (
@@ -107,11 +107,11 @@ const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
 
       <div className="max-w-[800px] mx-auto px-6 pt-16">
         <div className="text-center mb-16">
-           <Handshake className="w-12 h-12 text-[#0071e3] mx-auto mb-6" />
-           <h2 className="text-[42px] font-black text-[#1d1d1f] tracking-tighter leading-tight mb-4">
+          <Handshake className="w-12 h-12 text-[#0071e3] mx-auto mb-6" />
+          <h2 className="text-[42px] font-black text-[#1d1d1f] tracking-tighter leading-tight mb-4">
              Join the <span className="text-[#0071e3]">CoreIndex Network.</span>
-           </h2>
-           <p className="text-[18px] text-gray-500 font-medium">Provision your node in the global intelligence ecosystem.</p>
+          </h2>
+          <p className="text-[18px] text-gray-500 font-medium">Provision your node in the global intelligence ecosystem.</p>
         </div>
 
         <div className="bg-white border border-gray-100 rounded-[48px] p-8 md:p-12 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.05)] relative overflow-hidden">
@@ -201,8 +201,8 @@ const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
                         }`}
                       >
                         <div className={`w-8 h-8 rounded-lg mb-4 flex items-center justify-center ${formData.partnerType === type ? 'bg-[#0071e3] text-white' : 'bg-gray-100 text-gray-400'}`}>
-                           {/* Fix: Users icon now correctly imported */}
-                           {type === 'Solution Partner' ? <Users className="w-4 h-4" /> : type === 'Technology Partner' ? <Zap className="w-4 h-4" /> : <Target className="w-4 h-4" />}
+                          {/* Fix: Users icon now correctly imported */}
+                          {type === 'Solution Partner' ? <Users className="w-4 h-4" /> : type === 'Technology Partner' ? <Zap className="w-4 h-4" /> : <Target className="w-4 h-4" />}
                         </div>
                         <div className="text-[14px] font-black text-[#1d1d1f] mb-1">{type}</div>
                         <div className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Select tier</div>
@@ -294,7 +294,7 @@ const PartnershipApplication: React.FC<Props> = ({ onBack }) => {
         </p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default PartnershipApplication;
+export default PartnershipApplication

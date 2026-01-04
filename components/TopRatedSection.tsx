@@ -1,7 +1,7 @@
-import React from 'react';
-import { MOCK_PROVIDERS } from '../constants';
-import { Star, ShieldCheck } from 'lucide-react';
-import { Provider } from '../types';
+import React from 'react'
+import { MOCK_PROVIDERS } from '../constants'
+import { Star, ShieldCheck } from 'lucide-react'
+import { Provider } from '../types'
 
 interface Props {
   onViewProfile?: (provider: Provider) => void;
@@ -11,7 +11,7 @@ interface Props {
 const TopRatedSection: React.FC<Props> = ({ onViewProfile, onRankingsClick }) => {
   const topRated = [...MOCK_PROVIDERS]
     .sort((a, b) => b.rating - a.rating)
-    .slice(0, 3);
+    .slice(0, 3)
 
   const getBusinessScreenshot = (id: string) => {
     const photos: Record<string, string> = {
@@ -23,17 +23,17 @@ const TopRatedSection: React.FC<Props> = ({ onViewProfile, onRankingsClick }) =>
       'p6': '1504384308090-c894fdcc538d', // Health Diagnostics
       'p7': '1589232390623-667798782a0b', // Legal Tech
       'p8': '1473341304170-b74ed883a3d3', // Sustainability
-    };
+    }
     
-    const baseId = id.split(' ')[0];
-    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d';
-    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`;
-  };
+    const baseId = id.split(' ')[0]
+    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d'
+    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`
+  }
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80';
-  };
+    const target = e.target as HTMLImageElement
+    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+  }
 
   return (
     <section className="bg-white py-14 border-b border-gray-100 overflow-hidden">
@@ -61,7 +61,7 @@ const TopRatedSection: React.FC<Props> = ({ onViewProfile, onRankingsClick }) =>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {topRated.map((provider, index) => {
-            const screenshotUrl = getBusinessScreenshot(provider.id);
+            const screenshotUrl = getBusinessScreenshot(provider.id)
             return (
               <div 
                 key={provider.id} 
@@ -144,12 +144,12 @@ const TopRatedSection: React.FC<Props> = ({ onViewProfile, onRankingsClick }) =>
                   </div>
                 </div>
               </div>
-            );
+            )
           })}
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default TopRatedSection;
+export default TopRatedSection

@@ -1,7 +1,7 @@
 
-import React, { useState, useEffect } from 'react';
-import { Provider, Inquiry } from '../types';
-import { MOCK_PROVIDERS, USE_CASES } from '../constants';
+import React, { useState, useEffect } from 'react'
+import { Provider, Inquiry } from '../types'
+import { MOCK_PROVIDERS, USE_CASES } from '../constants'
 import { 
   Bookmark, 
   Trash2, 
@@ -39,7 +39,7 @@ import {
   AlertCircle,
   Users,
   Building2
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   initialTab?: 'shortlist' | 'profile' | 'settings' | 'reviews' | 'inquiries';
@@ -56,18 +56,18 @@ const AccountDashboard: React.FC<Props> = ({
   onViewProfile, 
   onRemoveFromShortlist 
 }) => {
-  const [activeTab, setActiveTab] = useState<'shortlist' | 'profile' | 'settings' | 'reviews' | 'inquiries'>(initialTab);
-  const [marketingOptIn, setMarketingOptIn] = useState(true);
-  const [isImporting, setIsImporting] = useState(false);
-  const [profileStrength, setProfileStrength] = useState(65);
-  const [isTierModalOpen, setIsTierModalOpen] = useState(false);
-  const [viewingInquiryId, setViewingInquiryId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'shortlist' | 'profile' | 'settings' | 'reviews' | 'inquiries'>(initialTab)
+  const [marketingOptIn, setMarketingOptIn] = useState(true)
+  const [isImporting, setIsImporting] = useState(false)
+  const [profileStrength, setProfileStrength] = useState(65)
+  const [isTierModalOpen, setIsTierModalOpen] = useState(false)
+  const [viewingInquiryId, setViewingInquiryId] = useState<string | null>(null)
 
   useEffect(() => {
-    setActiveTab(initialTab);
-  }, [initialTab]);
+    setActiveTab(initialTab)
+  }, [initialTab])
 
-  const viewingInquiry = inquiries.find(inq => inq.id === viewingInquiryId);
+  const viewingInquiry = inquiries.find(inq => inq.id === viewingInquiryId)
 
   // Status management options
   const statusOptions = [
@@ -76,7 +76,7 @@ const AccountDashboard: React.FC<Props> = ({
     { label: 'Negotiating', color: 'bg-amber-50 text-amber-600 border-amber-100', icon: <DollarSign className="w-3.5 h-3.5" /> },
     { label: 'Hired', color: 'bg-green-50 text-green-700 border-green-200', icon: <CheckCircle2 className="w-3.5 h-3.5" /> },
     { label: 'Declined', color: 'bg-gray-50 text-gray-500 border-gray-100', icon: <X className="w-3.5 h-3.5" /> },
-  ];
+  ]
 
   // Mock data for reviews submitted by the user
   const myReviews = [
@@ -86,8 +86,8 @@ const AccountDashboard: React.FC<Props> = ({
       rating: 5,
       status: 'Verified',
       date: 'Jan 15, 2024',
-      comment: "Outstanding technical depth on our computer vision project. Their team was highly responsive and delivered ahead of schedule.",
-      project: "Retail Inventory AI"
+      comment: 'Outstanding technical depth on our computer vision project. Their team was highly responsive and delivered ahead of schedule.',
+      project: 'Retail Inventory AI'
     },
     {
       id: 'ur2',
@@ -95,12 +95,12 @@ const AccountDashboard: React.FC<Props> = ({
       rating: 4,
       status: 'Under Review',
       date: 'Feb 02, 2024',
-      comment: "Impressive LLM fine-tuning capabilities. Security protocols were top-notch, though initial setup took longer than expected.",
-      project: "Enterprise Knowledge Base"
+      comment: 'Impressive LLM fine-tuning capabilities. Security protocols were top-notch, though initial setup took longer than expected.',
+      project: 'Enterprise Knowledge Base'
     }
-  ];
+  ]
 
-  const recommendations = MOCK_PROVIDERS.filter(p => !shortlist.find(s => s.id === p.id)).slice(0, 2);
+  const recommendations = MOCK_PROVIDERS.filter(p => !shortlist.find(s => s.id === p.id)).slice(0, 2)
 
   const getBusinessScreenshot = (id: string) => {
     const photos: Record<string, string> = {
@@ -108,24 +108,24 @@ const AccountDashboard: React.FC<Props> = ({
       'p2': '1551288049-bbbda536339a',
       'p3': '1581091226825-a6a2a5aee158',
       'p4': '1451187580459-43490279c0fa',
-    };
-    const baseId = id.split(' ')[0];
-    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d';
-    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`;
-  };
+    }
+    const baseId = id.split(' ')[0]
+    const photoId = photos[baseId] || '1486312338219-ce68d2c6f44d'
+    return `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=800&q=80`
+  }
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    const target = e.target as HTMLImageElement;
-    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80';
-  };
+    const target = e.target as HTMLImageElement
+    target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+  }
 
   const handleLinkedInImport = () => {
-    setIsImporting(true);
+    setIsImporting(true)
     setTimeout(() => {
-      setIsImporting(false);
-      setProfileStrength(85);
-    }, 2000);
-  };
+      setIsImporting(false)
+      setProfileStrength(85)
+    }, 2000)
+  }
 
   return (
     <div className="bg-[#fbfcfd] min-h-screen relative">
@@ -221,48 +221,48 @@ const AccountDashboard: React.FC<Props> = ({
               <div className="grid gap-4">
                 {[
                   {
-                    name: "Explorer",
-                    karma: "0+",
+                    name: 'Explorer',
+                    karma: '0+',
                     icon: <Globe className="w-5 h-5" />,
-                    benefits: ["Public Shortlist", "Basic Search", "Standard Inquiries"],
-                    status: "completed",
-                    color: "text-gray-400"
+                    benefits: ['Public Shortlist', 'Basic Search', 'Standard Inquiries'],
+                    status: 'completed',
+                    color: 'text-gray-400'
                   },
                   {
-                    name: "Validator",
-                    karma: "250+",
+                    name: 'Validator',
+                    karma: '250+',
                     icon: <CheckCircle2 className="w-5 h-5" />,
-                    benefits: ["Verified Reviewer Badge", "Detailed Vendor Analytics", "Priority Support"],
-                    status: "completed",
-                    color: "text-green-500"
+                    benefits: ['Verified Reviewer Badge', 'Detailed Vendor Analytics', 'Priority Support'],
+                    status: 'completed',
+                    color: 'text-green-500'
                   },
                   {
-                    name: "Core Strategist",
-                    karma: "750+",
+                    name: 'Core Strategist',
+                    karma: '750+',
                     icon: <Target className="w-5 h-5" />,
-                    benefits: ["Neural Match Priority", "Exportable PDF Shortlists", "RFP Template Engine"],
-                    status: "current",
-                    color: "text-[#0071e3]"
+                    benefits: ['Neural Match Priority', 'Exportable PDF Shortlists', 'RFP Template Engine'],
+                    status: 'current',
+                    color: 'text-[#0071e3]'
                   },
                   {
-                    name: "Neural Visionary",
-                    karma: "1000+",
+                    name: 'Neural Visionary',
+                    karma: '1000+',
                     icon: <Zap className="w-5 h-5" />,
-                    benefits: ["Early Beta Access", "Dedicated Analyst Support", "Industry Leadership Index"],
-                    status: "locked",
-                    color: "text-purple-500"
+                    benefits: ['Early Beta Access', 'Dedicated Analyst Support', 'Industry Leadership Index'],
+                    status: 'locked',
+                    color: 'text-purple-500'
                   }
                 ].map((tier, idx) => (
                   <div 
                     key={idx} 
                     className={`p-6 rounded-[24px] border transition-all flex flex-col sm:flex-row items-center gap-6 ${
                       tier.status === 'current' ? 'bg-blue-50/50 border-[#0071e3]/30 ring-1 ring-[#0071e3]/10' : 
-                      tier.status === 'locked' ? 'bg-white border-gray-100 opacity-60' : 'bg-white border-gray-100'
+                        tier.status === 'locked' ? 'bg-white border-gray-100 opacity-60' : 'bg-white border-gray-100'
                     }`}
                   >
                     <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
                       tier.status === 'current' ? 'bg-[#0071e3] text-white shadow-lg shadow-blue-500/20' : 
-                      tier.status === 'locked' ? 'bg-gray-50 text-gray-300' : 'bg-gray-100 text-gray-500'
+                        tier.status === 'locked' ? 'bg-gray-50 text-gray-300' : 'bg-gray-100 text-gray-500'
                     }`}>
                       {tier.icon}
                     </div>
@@ -320,7 +320,7 @@ const AccountDashboard: React.FC<Props> = ({
           {/* Persistent Sidebar Navigation */}
           <div className="lg:w-64 shrink-0 space-y-2">
             <button 
-              onClick={() => { setActiveTab('shortlist'); setViewingInquiryId(null); }}
+              onClick={() => { setActiveTab('shortlist'); setViewingInquiryId(null) }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-bold transition-all ${
                 activeTab === 'shortlist' ? 'bg-[#1d1d1f] text-white shadow-lg' : 'bg-transparent text-gray-500 hover:bg-gray-50'
               }`}
@@ -329,7 +329,7 @@ const AccountDashboard: React.FC<Props> = ({
               My Shortlist
             </button>
             <button 
-              onClick={() => { setActiveTab('inquiries'); setViewingInquiryId(null); }}
+              onClick={() => { setActiveTab('inquiries'); setViewingInquiryId(null) }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-bold transition-all relative ${
                 activeTab === 'inquiries' ? 'bg-[#1d1d1f] text-white shadow-lg' : 'bg-transparent text-gray-500 hover:bg-gray-50'
               }`}
@@ -345,7 +345,7 @@ const AccountDashboard: React.FC<Props> = ({
               )}
             </button>
             <button 
-              onClick={() => { setActiveTab('reviews'); setViewingInquiryId(null); }}
+              onClick={() => { setActiveTab('reviews'); setViewingInquiryId(null) }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-bold transition-all ${
                 activeTab === 'reviews' ? 'bg-[#1d1d1f] text-white shadow-lg' : 'bg-transparent text-gray-500 hover:bg-gray-50'
               }`}
@@ -354,7 +354,7 @@ const AccountDashboard: React.FC<Props> = ({
               My Reviews
             </button>
             <button 
-              onClick={() => { setActiveTab('profile'); setViewingInquiryId(null); }}
+              onClick={() => { setActiveTab('profile'); setViewingInquiryId(null) }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-bold transition-all ${
                 activeTab === 'profile' ? 'bg-[#1d1d1f] text-white shadow-lg' : 'bg-transparent text-gray-500 hover:bg-gray-50'
               }`}
@@ -363,7 +363,7 @@ const AccountDashboard: React.FC<Props> = ({
               Public Profile
             </button>
             <button 
-              onClick={() => { setActiveTab('settings'); setViewingInquiryId(null); }}
+              onClick={() => { setActiveTab('settings'); setViewingInquiryId(null) }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-bold transition-all ${
                 activeTab === 'settings' ? 'bg-[#1d1d1f] text-white shadow-lg' : 'bg-transparent text-gray-500 hover:bg-gray-50'
               }`}
@@ -373,13 +373,13 @@ const AccountDashboard: React.FC<Props> = ({
             </button>
             
             <div className="pt-8 mt-8 border-t border-gray-100">
-               <div className="bg-blue-50/50 p-5 rounded-2xl">
-                 <h4 className="text-[11px] font-black text-[#0071e3] uppercase tracking-widest mb-2">Shortlist Status</h4>
-                 <div className="flex items-center justify-between text-[13px] font-bold text-[#1d1d1f]">
-                   <span>Saved Providers</span>
-                   <span className="bg-[#0071e3] text-white px-2 py-0.5 rounded-full text-[10px]">{shortlist.length}</span>
-                 </div>
-               </div>
+              <div className="bg-blue-50/50 p-5 rounded-2xl">
+                <h4 className="text-[11px] font-black text-[#0071e3] uppercase tracking-widest mb-2">Shortlist Status</h4>
+                <div className="flex items-center justify-between text-[13px] font-bold text-[#1d1d1f]">
+                  <span>Saved Providers</span>
+                  <span className="bg-[#0071e3] text-white px-2 py-0.5 rounded-full text-[10px]">{shortlist.length}</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -480,57 +480,57 @@ const AccountDashboard: React.FC<Props> = ({
                   <div className="grid gap-6">
                     {inquiries.map((inq) => (
                       <div key={inq.id} className="bg-white border border-gray-100 rounded-[32px] p-8 hover:shadow-xl transition-all group">
-                         <div className="flex flex-col md:flex-row gap-8">
-                           <div className="w-20 h-20 bg-gray-50 border border-gray-100 rounded-2xl p-3 flex items-center justify-center shrink-0">
-                              <img src={inq.providerLogo} alt={inq.providerName} className="w-full h-full object-contain" />
-                           </div>
-                           <div className="flex-grow">
-                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                                <div>
-                                  <h3 className="text-[18px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors">{inq.project}</h3>
-                                  <div className="flex items-center gap-2 text-[12px] font-bold text-gray-400">
-                                     <span>Recipient: {inq.providerName}</span>
-                                     <div className="w-1 h-1 bg-gray-200 rounded-full"></div>
-                                     <span>Sent {inq.date}</span>
-                                  </div>
+                        <div className="flex flex-col md:flex-row gap-8">
+                          <div className="w-20 h-20 bg-gray-50 border border-gray-100 rounded-2xl p-3 flex items-center justify-center shrink-0">
+                            <img src={inq.providerLogo} alt={inq.providerName} className="w-full h-full object-contain" />
+                          </div>
+                          <div className="flex-grow">
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                              <div>
+                                <h3 className="text-[18px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors">{inq.project}</h3>
+                                <div className="flex items-center gap-2 text-[12px] font-bold text-gray-400">
+                                  <span>Recipient: {inq.providerName}</span>
+                                  <div className="w-1 h-1 bg-gray-200 rounded-full"></div>
+                                  <span>Sent {inq.date}</span>
                                 </div>
-                                <div className="px-4 py-1.5 bg-blue-50 text-[#0071e3] rounded-full text-[11px] font-black uppercase tracking-wider flex items-center gap-2 self-start md:self-center border border-blue-100 shadow-sm">
-                                   <Clock className="w-3.5 h-3.5 animate-pulse" />
-                                   {inq.status}
-                                </div>
-                             </div>
+                              </div>
+                              <div className="px-4 py-1.5 bg-blue-50 text-[#0071e3] rounded-full text-[11px] font-black uppercase tracking-wider flex items-center gap-2 self-start md:self-center border border-blue-100 shadow-sm">
+                                <Clock className="w-3.5 h-3.5 animate-pulse" />
+                                {inq.status}
+                              </div>
+                            </div>
                              
-                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-gray-50 mb-6">
-                                <div>
-                                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Status</span>
-                                  <span className="text-[14px] font-bold text-[#1d1d1f]">Analyzing Brief</span>
-                                </div>
-                                <div>
-                                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Budget</span>
-                                  <span className="text-[14px] font-bold text-[#1d1d1f]">{inq.budget}</span>
-                                </div>
-                                <div>
-                                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Encrypted</span>
-                                  <span className="text-[14px] font-bold text-green-600 flex items-center gap-1"><Lock className="w-3 h-3" /> Yes</span>
-                                </div>
-                                <div>
-                                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Priority</span>
-                                  <span className="text-[14px] font-bold text-[#0071e3]">Enterprise</span>
-                                </div>
-                             </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-gray-50 mb-6">
+                              <div>
+                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Status</span>
+                                <span className="text-[14px] font-bold text-[#1d1d1f]">Analyzing Brief</span>
+                              </div>
+                              <div>
+                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Budget</span>
+                                <span className="text-[14px] font-bold text-[#1d1d1f]">{inq.budget}</span>
+                              </div>
+                              <div>
+                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Encrypted</span>
+                                <span className="text-[14px] font-bold text-green-600 flex items-center gap-1"><Lock className="w-3 h-3" /> Yes</span>
+                              </div>
+                              <div>
+                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Priority</span>
+                                <span className="text-[14px] font-bold text-[#0071e3]">Enterprise</span>
+                              </div>
+                            </div>
 
-                             <div className="flex items-center justify-between">
-                                <p className="text-[13px] text-gray-500 font-medium italic line-clamp-1">"{inq.brief}"</p>
-                                <button 
-                                  onClick={() => setViewingInquiryId(inq.id)}
-                                  className="flex items-center gap-1.5 text-[13px] font-black text-[#0071e3] hover:underline whitespace-nowrap ml-4 group"
-                                >
+                            <div className="flex items-center justify-between">
+                              <p className="text-[13px] text-gray-500 font-medium italic line-clamp-1">"{inq.brief}"</p>
+                              <button 
+                                onClick={() => setViewingInquiryId(inq.id)}
+                                className="flex items-center gap-1.5 text-[13px] font-black text-[#0071e3] hover:underline whitespace-nowrap ml-4 group"
+                              >
                                   Full History 
-                                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                </button>
-                             </div>
-                           </div>
-                         </div>
+                                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -548,178 +548,178 @@ const AccountDashboard: React.FC<Props> = ({
             {activeTab === 'inquiries' && viewingInquiry && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div className="flex items-center justify-between">
-                   <button 
+                  <button 
                     onClick={() => setViewingInquiryId(null)}
                     className="flex items-center gap-2 text-[12px] font-black text-gray-400 uppercase tracking-widest hover:text-[#1d1d1f] transition-colors group"
-                   >
-                     <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                  >
+                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                      Back to Inquiries
-                   </button>
-                   <div className="flex gap-2">
-                     <button className="px-5 py-2 bg-white border border-gray-200 rounded-xl text-[12px] font-bold hover:bg-gray-50 transition-all flex items-center gap-2 shadow-sm">
-                       <Download className="w-4 h-4" />
+                  </button>
+                  <div className="flex gap-2">
+                    <button className="px-5 py-2 bg-white border border-gray-200 rounded-xl text-[12px] font-bold hover:bg-gray-50 transition-all flex items-center gap-2 shadow-sm">
+                      <Download className="w-4 h-4" />
                        Export PDF Audit
-                     </button>
-                   </div>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="bg-white border border-gray-100 rounded-[40px] overflow-hidden shadow-xl">
-                   {/* Inquiry Detail Header */}
-                   <div className="p-8 lg:p-12 border-b border-gray-100 bg-gradient-to-br from-white to-slate-50/50">
-                      <div className="flex flex-col lg:flex-row justify-between gap-10">
-                        <div className="flex gap-8 items-start">
-                          <div className="w-20 h-20 bg-white border border-gray-100 rounded-2xl p-4 flex items-center justify-center shrink-0 shadow-sm">
-                            <img src={viewingInquiry.providerLogo} alt={viewingInquiry.providerName} className="w-full h-full object-contain" />
+                  {/* Inquiry Detail Header */}
+                  <div className="p-8 lg:p-12 border-b border-gray-100 bg-gradient-to-br from-white to-slate-50/50">
+                    <div className="flex flex-col lg:flex-row justify-between gap-10">
+                      <div className="flex gap-8 items-start">
+                        <div className="w-20 h-20 bg-white border border-gray-100 rounded-2xl p-4 flex items-center justify-center shrink-0 shadow-sm">
+                          <img src={viewingInquiry.providerLogo} alt={viewingInquiry.providerName} className="w-full h-full object-contain" />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-3 mb-2">
+                            <h2 className="text-[32px] font-black text-[#1d1d1f] tracking-tight leading-none">{viewingInquiry.project}</h2>
+                            <div className="w-1.5 h-1.5 bg-gray-200 rounded-full"></div>
+                            <span className="text-[12px] font-bold text-gray-400">ID: {viewingInquiry.id.split('-')[2]}</span>
                           </div>
-                          <div>
-                            <div className="flex items-center gap-3 mb-2">
-                              <h2 className="text-[32px] font-black text-[#1d1d1f] tracking-tight leading-none">{viewingInquiry.project}</h2>
-                              <div className="w-1.5 h-1.5 bg-gray-200 rounded-full"></div>
-                              <span className="text-[12px] font-bold text-gray-400">ID: {viewingInquiry.id.split('-')[2]}</span>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-6">
-                               <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
-                                  <Building2 className="w-4 h-4 text-[#0071e3]" />
+                          <div className="flex flex-wrap items-center gap-6">
+                            <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
+                              <Building2 className="w-4 h-4 text-[#0071e3]" />
                                   Recipient: <span className="text-[#1d1d1f]">{viewingInquiry.providerName}</span>
-                               </div>
-                               <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
-                                  <Calendar className="w-4 h-4 text-[#0071e3]" />
+                            </div>
+                            <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
+                              <Calendar className="w-4 h-4 text-[#0071e3]" />
                                   Sent: <span className="text-[#1d1d1f]">{viewingInquiry.date}</span>
-                               </div>
-                               <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
-                                  <Lock className="w-4 h-4 text-green-500" />
-                                  <span className="text-green-600">Enterprise Encrypted</span>
-                               </div>
+                            </div>
+                            <div className="flex items-center gap-2 text-[14px] font-bold text-gray-500">
+                              <Lock className="w-4 h-4 text-green-500" />
+                              <span className="text-green-600">Enterprise Encrypted</span>
                             </div>
                           </div>
                         </div>
+                      </div>
 
-                        <div className="shrink-0 flex flex-col items-end gap-3">
-                           <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Inquiry Pipeline Status</div>
-                           <div className="relative group">
-                              <button className="px-6 py-3 bg-white border border-gray-200 rounded-2xl text-[14px] font-black text-[#1d1d1f] flex items-center gap-3 shadow-md hover:border-[#0071e3] transition-all min-w-[200px] justify-between">
-                                <div className="flex items-center gap-2">
-                                  <Clock className="w-4 h-4 text-[#0071e3]" />
-                                  {viewingInquiry.status}
-                                </div>
-                                <ChevronDown className="w-4 h-4 text-gray-400" />
+                      <div className="shrink-0 flex flex-col items-end gap-3">
+                        <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Inquiry Pipeline Status</div>
+                        <div className="relative group">
+                          <button className="px-6 py-3 bg-white border border-gray-200 rounded-2xl text-[14px] font-black text-[#1d1d1f] flex items-center gap-3 shadow-md hover:border-[#0071e3] transition-all min-w-[200px] justify-between">
+                            <div className="flex items-center gap-2">
+                              <Clock className="w-4 h-4 text-[#0071e3]" />
+                              {viewingInquiry.status}
+                            </div>
+                            <ChevronDown className="w-4 h-4 text-gray-400" />
+                          </button>
+                          {/* Status Dropdown Mock */}
+                          <div className="absolute top-full right-0 mt-2 w-full bg-white border border-gray-100 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all z-20 py-2">
+                            {statusOptions.map((opt, i) => (
+                              <button key={i} className="w-full text-left px-5 py-3 hover:bg-gray-50 flex items-center gap-3 transition-colors">
+                                <span className={`p-1.5 rounded-lg ${opt.color.split(' ')[0]}`}>
+                                  {React.cloneElement(opt.icon as React.ReactElement, { className: 'w-3.5 h-3.5' })}
+                                </span>
+                                <span className="text-[13px] font-bold text-[#1d1d1f]">{opt.label}</span>
                               </button>
-                              {/* Status Dropdown Mock */}
-                              <div className="absolute top-full right-0 mt-2 w-full bg-white border border-gray-100 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all z-20 py-2">
-                                {statusOptions.map((opt, i) => (
-                                  <button key={i} className="w-full text-left px-5 py-3 hover:bg-gray-50 flex items-center gap-3 transition-colors">
-                                    <span className={`p-1.5 rounded-lg ${opt.color.split(' ')[0]}`}>
-                                      {React.cloneElement(opt.icon as React.ReactElement, { className: "w-3.5 h-3.5" })}
-                                    </span>
-                                    <span className="text-[13px] font-bold text-[#1d1d1f]">{opt.label}</span>
-                                  </button>
-                                ))}
-                              </div>
-                           </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                   </div>
+                    </div>
+                  </div>
 
-                   {/* Inquiry Details Body */}
-                   <div className="p-8 lg:p-12 grid lg:grid-cols-12 gap-12">
-                      <div className="lg:col-span-8 space-y-12">
-                         <section>
-                            <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Technical Brief Submitted</h3>
-                            <div className="bg-gray-50 rounded-3xl p-8 relative">
-                               <MessageSquare className="absolute top-8 right-8 w-12 h-12 text-gray-100" />
-                               <p className="text-[17px] text-gray-600 font-medium leading-relaxed relative z-10 italic">
+                  {/* Inquiry Details Body */}
+                  <div className="p-8 lg:p-12 grid lg:grid-cols-12 gap-12">
+                    <div className="lg:col-span-8 space-y-12">
+                      <section>
+                        <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Technical Brief Submitted</h3>
+                        <div className="bg-gray-50 rounded-3xl p-8 relative">
+                          <MessageSquare className="absolute top-8 right-8 w-12 h-12 text-gray-100" />
+                          <p className="text-[17px] text-gray-600 font-medium leading-relaxed relative z-10 italic">
                                  "{viewingInquiry.brief}"
-                               </p>
-                            </div>
-                         </section>
+                          </p>
+                        </div>
+                      </section>
 
-                         <section>
-                            <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Project Vitals</h3>
-                            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                               <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
-                                  <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Target Budget</div>
-                                  <div className="text-[18px] font-black text-[#1d1d1f]">{viewingInquiry.budget}</div>
-                               </div>
-                               <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
-                                  <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Timeline</div>
-                                  <div className="text-[18px] font-black text-[#1d1d1f]">{viewingInquiry.timeline}</div>
-                               </div>
-                               <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
-                                  <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Match Precision</div>
-                                  <div className="text-[18px] font-black text-blue-600">92% Node Logic</div>
-                               </div>
-                            </div>
-                         </section>
+                      <section>
+                        <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Project Vitals</h3>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                          <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
+                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Target Budget</div>
+                            <div className="text-[18px] font-black text-[#1d1d1f]">{viewingInquiry.budget}</div>
+                          </div>
+                          <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
+                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Timeline</div>
+                            <div className="text-[18px] font-black text-[#1d1d1f]">{viewingInquiry.timeline}</div>
+                          </div>
+                          <div className="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm">
+                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Match Precision</div>
+                            <div className="text-[18px] font-black text-blue-600">92% Node Logic</div>
+                          </div>
+                        </div>
+                      </section>
 
-                         <section>
-                            <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Event Timeline</h3>
-                            <div className="space-y-6 relative ml-4">
-                               <div className="absolute left-[-17px] top-4 bottom-4 w-0.5 bg-gray-100"></div>
-                               {[
-                                 { label: 'Inquiry Sent', desc: 'Brief encrypted and dispatched to provider dashboard.', date: 'Today, 10:42 AM', status: 'completed' },
-                                 { label: 'Analyst FE Review', desc: 'CoreIndex technical analyst verified project feasibility.', date: 'Today, 11:15 AM', status: 'completed' },
-                                 { label: 'Provider Receipt', desc: 'NeuralNexus Systems executive team notified of inquiry.', date: 'Today, 11:20 AM', status: 'completed' },
-                                 { label: 'Response Pending', desc: 'Waiting for provider to initialize communication channel.', date: 'Awaiting...', status: 'pending' },
-                               ].map((step, i) => (
-                                 <div key={i} className="relative pl-8">
-                                    <div className={`absolute left-[-26px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow-sm flex items-center justify-center ${step.status === 'completed' ? 'bg-green-500' : 'bg-blue-100 animate-pulse'}`}>
-                                      {step.status === 'completed' && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
-                                    </div>
-                                    <div className="flex flex-col sm:flex-row justify-between gap-2">
-                                       <h4 className={`text-[15px] font-black ${step.status === 'completed' ? 'text-[#1d1d1f]' : 'text-[#0071e3]'}`}>{step.label}</h4>
-                                       <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{step.date}</span>
-                                    </div>
-                                    <p className="text-[13px] text-gray-500 font-medium mt-1 leading-relaxed">{step.desc}</p>
-                                 </div>
-                               ))}
+                      <section>
+                        <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-6 border-b border-gray-50 pb-2">Event Timeline</h3>
+                        <div className="space-y-6 relative ml-4">
+                          <div className="absolute left-[-17px] top-4 bottom-4 w-0.5 bg-gray-100"></div>
+                          {[
+                            { label: 'Inquiry Sent', desc: 'Brief encrypted and dispatched to provider dashboard.', date: 'Today, 10:42 AM', status: 'completed' },
+                            { label: 'Analyst FE Review', desc: 'CoreIndex technical analyst verified project feasibility.', date: 'Today, 11:15 AM', status: 'completed' },
+                            { label: 'Provider Receipt', desc: 'NeuralNexus Systems executive team notified of inquiry.', date: 'Today, 11:20 AM', status: 'completed' },
+                            { label: 'Response Pending', desc: 'Waiting for provider to initialize communication channel.', date: 'Awaiting...', status: 'pending' },
+                          ].map((step, i) => (
+                            <div key={i} className="relative pl-8">
+                              <div className={`absolute left-[-26px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow-sm flex items-center justify-center ${step.status === 'completed' ? 'bg-green-500' : 'bg-blue-100 animate-pulse'}`}>
+                                {step.status === 'completed' && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
+                              </div>
+                              <div className="flex flex-col sm:flex-row justify-between gap-2">
+                                <h4 className={`text-[15px] font-black ${step.status === 'completed' ? 'text-[#1d1d1f]' : 'text-[#0071e3]'}`}>{step.label}</h4>
+                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{step.date}</span>
+                              </div>
+                              <p className="text-[13px] text-gray-500 font-medium mt-1 leading-relaxed">{step.desc}</p>
                             </div>
-                         </section>
-                      </div>
+                          ))}
+                        </div>
+                      </section>
+                    </div>
 
-                      {/* Detail Sidebar */}
-                      <div className="lg:col-span-4 space-y-8">
-                         <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100">
-                            <h4 className="text-[14px] font-black text-[#1d1d1f] mb-6 flex items-center gap-2">
-                               <AlertCircle className="w-4 h-4 text-amber-500" />
+                    {/* Detail Sidebar */}
+                    <div className="lg:col-span-4 space-y-8">
+                      <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100">
+                        <h4 className="text-[14px] font-black text-[#1d1d1f] mb-6 flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 text-amber-500" />
                                Manage Status
-                            </h4>
-                            <p className="text-[12px] text-gray-500 font-medium leading-relaxed mb-8">
+                        </h4>
+                        <p className="text-[12px] text-gray-500 font-medium leading-relaxed mb-8">
                                Manually updating the project status helps CoreIndex maintain accuracy in the provider's performance index.
-                            </p>
+                        </p>
                             
-                            <div className="space-y-3">
-                               {statusOptions.slice(1).map((opt, i) => (
-                                 <button 
-                                  key={i} 
-                                  className={`w-full py-4 px-6 rounded-2xl border-2 transition-all text-left flex items-center justify-between group bg-white hover:shadow-lg hover:border-[#0071e3] border-gray-100`}
-                                 >
-                                    <div className="flex items-center gap-3">
-                                      <span className={`p-2 rounded-xl transition-colors group-hover:bg-[#0071e3] group-hover:text-white ${opt.color.split(' ')[0]}`}>
-                                        {opt.icon}
-                                      </span>
-                                      <span className="text-[14px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors">{opt.label}</span>
-                                    </div>
-                                    <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#0071e3] transition-colors" />
-                                 </button>
-                               ))}
-                            </div>
-                         </div>
-
-                         <div className="bg-[#1d1d1f] rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
-                            <h4 className="text-[18px] font-black mb-4 relative z-10">Neural Take</h4>
-                            <p className="text-[13px] text-gray-400 font-medium leading-relaxed mb-6 relative z-10">
-                               This provider has a 92% match score for your brief. Their last 3 RAG projects were delivered <span className="text-white font-bold">ahead of schedule</span>.
-                            </p>
+                        <div className="space-y-3">
+                          {statusOptions.slice(1).map((opt, i) => (
                             <button 
-                              onClick={() => onViewProfile(MOCK_PROVIDERS.find(p => p.id === viewingInquiry.providerId)!)}
-                              className="w-full py-3 bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl font-black text-[12px] uppercase tracking-widest transition-all"
+                              key={i} 
+                              className={'w-full py-4 px-6 rounded-2xl border-2 transition-all text-left flex items-center justify-between group bg-white hover:shadow-lg hover:border-[#0071e3] border-gray-100'}
                             >
-                               Re-audit Provider
+                              <div className="flex items-center gap-3">
+                                <span className={`p-2 rounded-xl transition-colors group-hover:bg-[#0071e3] group-hover:text-white ${opt.color.split(' ')[0]}`}>
+                                  {opt.icon}
+                                </span>
+                                <span className="text-[14px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors">{opt.label}</span>
+                              </div>
+                              <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#0071e3] transition-colors" />
                             </button>
-                         </div>
+                          ))}
+                        </div>
                       </div>
-                   </div>
+
+                      <div className="bg-[#1d1d1f] rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-20 blur-[60px] rounded-full"></div>
+                        <h4 className="text-[18px] font-black mb-4 relative z-10">Neural Take</h4>
+                        <p className="text-[13px] text-gray-400 font-medium leading-relaxed mb-6 relative z-10">
+                               This provider has a 92% match score for your brief. Their last 3 RAG projects were delivered <span className="text-white font-bold">ahead of schedule</span>.
+                        </p>
+                        <button 
+                          onClick={() => onViewProfile(MOCK_PROVIDERS.find(p => p.id === viewingInquiry.providerId)!)}
+                          className="w-full py-3 bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-xl font-black text-[12px] uppercase tracking-widest transition-all"
+                        >
+                               Re-audit Provider
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -1098,8 +1098,8 @@ const AccountDashboard: React.FC<Props> = ({
                               alt={rec.name} 
                               className="w-full h-full object-contain"
                               onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.src = 'https://picsum.photos/seed/ai/200/200';
+                                const target = e.target as HTMLImageElement
+                                target.src = 'https://picsum.photos/seed/ai/200/200'
                               }}
                             />
                           </div>
@@ -1140,7 +1140,7 @@ const AccountDashboard: React.FC<Props> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default AccountDashboard;
+export default AccountDashboard

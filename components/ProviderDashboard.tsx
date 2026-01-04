@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react'
 import { 
   BarChart3, 
   Users, 
@@ -38,8 +38,8 @@ import {
   Search,
   Activity,
   MousePointer2
-} from 'lucide-react';
-import { USE_CASES, INDUSTRIES } from '../constants';
+} from 'lucide-react'
+import { USE_CASES, INDUSTRIES } from '../constants'
 
 interface ProviderDashboardProps {
   onUpgrade?: () => void;
@@ -48,68 +48,68 @@ interface ProviderDashboardProps {
 }
 
 const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onManageSponsorship, verified = false }) => {
-  const [activeTab, setActiveTab] = useState<'insights' | 'listing' | 'leads' | 'vetting' | 'billing' | 'seo' | 'sponsorship'>('insights');
-  const isVerified = verified; 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const screenshotInputRef = useRef<HTMLInputElement>(null);
+  const [activeTab, setActiveTab] = useState<'insights' | 'listing' | 'leads' | 'vetting' | 'billing' | 'seo' | 'sponsorship'>('insights')
+  const isVerified = verified 
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const screenshotInputRef = useRef<HTMLInputElement>(null)
 
   // Mock data for the provider's listing
   const [listing, setListing] = useState({
-    name: "NeuralNexus Systems",
-    tagline: "Empowering Enterprise with Sovereign Intelligence",
-    website: "https://neuralnexus.ai",
-    logo: "https://picsum.photos/seed/neural/200/200",
-    screenshot: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    location: "San Francisco, CA",
-    description: "NeuralNexus Systems is a boutique AI agency specializing in large language model fine-tuning for high-security enterprise environments.",
-    slug: "neuralnexus-systems",
-    metaTitle: "NeuralNexus Systems | Enterprise AI & LLM Specialists",
-    metaDescription: "Verified AI partner specializing in RAG architectures and custom LLM fine-tuning for the Global 2000.",
-    keywords: "Generative AI, Enterprise RAG, LLM Fine-tuning, Sovereign AI"
-  });
+    name: 'NeuralNexus Systems',
+    tagline: 'Empowering Enterprise with Sovereign Intelligence',
+    website: 'https://neuralnexus.ai',
+    logo: 'https://picsum.photos/seed/neural/200/200',
+    screenshot: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    location: 'San Francisco, CA',
+    description: 'NeuralNexus Systems is a boutique AI agency specializing in large language model fine-tuning for high-security enterprise environments.',
+    slug: 'neuralnexus-systems',
+    metaTitle: 'NeuralNexus Systems | Enterprise AI & LLM Specialists',
+    metaDescription: 'Verified AI partner specializing in RAG architectures and custom LLM fine-tuning for the Global 2000.',
+    keywords: 'Generative AI, Enterprise RAG, LLM Fine-tuning, Sovereign AI'
+  })
 
   const stats = [
-    { label: "Profile Views", value: "1,284", change: "+12%", icon: <Eye className="w-5 h-5" />, color: "text-blue-500" },
-    { label: "Direct Inquiries", value: "42", change: "+5%", icon: <MessageSquare className="w-5 h-5" />, color: "text-green-500" },
-    { label: "Shortlist Adds", value: "156", change: "+18%", icon: <Users className="w-5 h-5" />, color: "text-purple-500" },
-    { label: "Search Rank", value: "#4", change: "Unchanged", icon: <TrendingUp className="w-5 h-5" />, color: "text-amber-500" }
-  ];
+    { label: 'Profile Views', value: '1,284', change: '+12%', icon: <Eye className="w-5 h-5" />, color: 'text-blue-500' },
+    { label: 'Direct Inquiries', value: '42', change: '+5%', icon: <MessageSquare className="w-5 h-5" />, color: 'text-green-500' },
+    { label: 'Shortlist Adds', value: '156', change: '+18%', icon: <Users className="w-5 h-5" />, color: 'text-purple-500' },
+    { label: 'Search Rank', value: '#4', change: 'Unchanged', icon: <TrendingUp className="w-5 h-5" />, color: 'text-amber-500' }
+  ]
 
   const vettingSteps = [
-    { name: "Business Registration", status: "completed", date: "Jan 12, 2024" },
-    { name: "Website Ownership", status: "completed", date: "Jan 12, 2024" },
-    { name: "Identity Verification", status: "completed", date: "Jan 13, 2024" },
-    { name: "First Client Interview", status: "completed", date: "Jan 20, 2024" },
-    { name: "Technical Audit", status: "in-progress", date: "Est. Feb 15" },
-    { name: "Verified Badge Issued", status: "pending", date: "Pending Audit" }
-  ];
+    { name: 'Business Registration', status: 'completed', date: 'Jan 12, 2024' },
+    { name: 'Website Ownership', status: 'completed', date: 'Jan 12, 2024' },
+    { name: 'Identity Verification', status: 'completed', date: 'Jan 13, 2024' },
+    { name: 'First Client Interview', status: 'completed', date: 'Jan 20, 2024' },
+    { name: 'Technical Audit', status: 'in-progress', date: 'Est. Feb 15' },
+    { name: 'Verified Badge Issued', status: 'pending', date: 'Pending Audit' }
+  ]
 
   const invoices = [
-    { id: "INV-2024-001", date: "Jan 12, 2024", amount: "$499.00", status: "Paid", plan: "Verified Annual" },
-    { id: "INV-2023-084", date: "Jan 12, 2023", amount: "$499.00", status: "Paid", plan: "Verified Annual" }
-  ];
+    { id: 'INV-2024-001', date: 'Jan 12, 2024', amount: '$499.00', status: 'Paid', plan: 'Verified Annual' },
+    { id: 'INV-2023-084', date: 'Jan 12, 2023', amount: '$499.00', status: 'Paid', plan: 'Verified Annual' }
+  ]
 
   const handleAssetUpdate = (type: 'logo' | 'screenshot') => {
-    const randomId = Math.floor(Math.random() * 1000);
+    const randomId = Math.floor(Math.random() * 1000)
     if (type === 'logo') {
-      setListing(prev => ({ ...prev, logo: `https://picsum.photos/seed/${randomId}/200/200` }));
+      setListing(prev => ({ ...prev, logo: `https://picsum.photos/seed/${randomId}/200/200` }))
     } else {
-      setListing(prev => ({ ...prev, screenshot: `https://images.unsplash.com/photo-${1551288049 + randomId}?auto=format&fit=crop&w=1200&q=80` }));
+      setListing(prev => ({ ...prev, screenshot: `https://images.unsplash.com/photo-${1551288049 + randomId}?auto=format&fit=crop&w=1200&q=80` }))
     }
-  };
+  }
 
   const allLeads = [
-    { from: "Director of AI", company: "Goldman Sachs", subject: "LLM Fine-tuning Project", budget: "$100k+", date: "2h ago", unread: true },
-    { from: "CTO", company: "UnitedHealth", subject: "Medical Image Diagnostics", budget: "$50k+", date: "5h ago", unread: true },
-    { from: "Head of Data", company: "SpaceX", subject: "Predictive Analytics Architecture", budget: "$250k+", date: "1d ago", unread: false },
-    { from: "VP Engineering", company: "Morgan Stanley", subject: "Enterprise RAG Audit", budget: "$75k+", date: "1d ago", unread: true },
-    { from: "Innovation Lead", company: "Nike", subject: "Supply Chain Demand Prediction", budget: "$120k+", date: "2d ago", unread: true },
-    { from: "Chief Data Officer", company: "Walmart", subject: "Retail Agentic Workflows", budget: "$500k+", date: "2d ago", unread: false },
-    { from: "Technical Director", company: "Shell", subject: "Predictive Maintenance for Grids", budget: "$300k+", date: "3d ago", unread: false },
-    { from: "Product Manager", company: "Netflix", subject: "Recommendation System Fine-tuning", budget: "$150k+", date: "4d ago", unread: false }
-  ];
+    { from: 'Director of AI', company: 'Goldman Sachs', subject: 'LLM Fine-tuning Project', budget: '$100k+', date: '2h ago', unread: true },
+    { from: 'CTO', company: 'UnitedHealth', subject: 'Medical Image Diagnostics', budget: '$50k+', date: '5h ago', unread: true },
+    { from: 'Head of Data', company: 'SpaceX', subject: 'Predictive Analytics Architecture', budget: '$250k+', date: '1d ago', unread: false },
+    { from: 'VP Engineering', company: 'Morgan Stanley', subject: 'Enterprise RAG Audit', budget: '$75k+', date: '1d ago', unread: true },
+    { from: 'Innovation Lead', company: 'Nike', subject: 'Supply Chain Demand Prediction', budget: '$120k+', date: '2d ago', unread: true },
+    { from: 'Chief Data Officer', company: 'Walmart', subject: 'Retail Agentic Workflows', budget: '$500k+', date: '2d ago', unread: false },
+    { from: 'Technical Director', company: 'Shell', subject: 'Predictive Maintenance for Grids', budget: '$300k+', date: '3d ago', unread: false },
+    { from: 'Product Manager', company: 'Netflix', subject: 'Recommendation System Fine-tuning', budget: '$150k+', date: '4d ago', unread: false }
+  ]
 
-  const displayedLeads = isVerified ? allLeads : allLeads.slice(0, 5);
+  const displayedLeads = isVerified ? allLeads : allLeads.slice(0, 5)
 
   return (
     <div className="bg-[#fbfcfd] min-h-screen">
@@ -175,9 +175,9 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
                 key={tab.id}
                 onClick={() => {
                   if (tab.id === 'sponsorship') {
-                    onManageSponsorship?.();
+                    onManageSponsorship?.()
                   } else {
-                    setActiveTab(tab.id as any);
+                    setActiveTab(tab.id as any)
                   }
                 }}
                 className={`w-full flex items-center flex-nowrap gap-3 px-4 py-3.5 rounded-xl text-[14px] font-bold transition-all relative ${
@@ -454,14 +454,14 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
 
             {activeTab === 'listing' && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-2 duration-300">
-                 {!isVerified && (
-                    <div className="p-5 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <Trophy className="w-5 h-5 text-[#0071e3]" />
-                        <span className="text-[13px] font-bold text-[#1d1d1f]">Verified accounts get a customized direct-link URL.</span>
-                      </div>
-                      <button onClick={() => setActiveTab('seo')} className="text-[12px] font-black text-[#0071e3] hover:underline">Claim yours &rarr;</button>
+                {!isVerified && (
+                  <div className="p-5 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Trophy className="w-5 h-5 text-[#0071e3]" />
+                      <span className="text-[13px] font-bold text-[#1d1d1f]">Verified accounts get a customized direct-link URL.</span>
                     </div>
+                    <button onClick={() => setActiveTab('seo')} className="text-[12px] font-black text-[#0071e3] hover:underline">Claim yours &rarr;</button>
+                  </div>
                 )}
 
                 {/* Brand Assets Section */}
@@ -576,9 +576,9 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
                   
                   <div className="space-y-6">
                     {[
-                      { label: "Generative AI", percentage: 60, color: "bg-[#0071e3]" },
-                      { label: "Data Engineering", percentage: 20, color: "bg-[#1d1d1f]" },
-                      { label: "NLP", percentage: 20, color: "bg-gray-300" }
+                      { label: 'Generative AI', percentage: 60, color: 'bg-[#0071e3]' },
+                      { label: 'Data Engineering', percentage: 20, color: 'bg-[#1d1d1f]' },
+                      { label: 'NLP', percentage: 20, color: 'bg-gray-300' }
                     ].map((focus, i) => (
                       <div key={i}>
                         <div className="flex justify-between items-center mb-2">
@@ -740,12 +740,12 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                               {[
-                                "Verified Partner Badge",
-                                "Top 3 Ranking Priority",
-                                "Zero Competitor Ads",
-                                "Custom Profile URL",
-                                "Phone-Verified Reviews",
-                                "Full Intent Analytics"
+                                'Verified Partner Badge',
+                                'Top 3 Ranking Priority',
+                                'Zero Competitor Ads',
+                                'Custom Profile URL',
+                                'Phone-Verified Reviews',
+                                'Full Intent Analytics'
                               ].map((item, idx) => (
                                 <div key={idx} className="flex items-center gap-3">
                                   <CheckCircle2 className="w-4 h-4 text-green-500" />
@@ -799,18 +799,18 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
                     <div className="grid md:grid-cols-3 gap-6">
                       {[
                         { 
-                          title: "4x Leads", 
-                          desc: "Verified agencies receive 400% more direct inquiries from the directory.", 
+                          title: '4x Leads', 
+                          desc: 'Verified agencies receive 400% more direct inquiries from the directory.', 
                           icon: <Target className="w-5 h-5 text-red-500" /> 
                         },
                         { 
-                          title: "Verified Trust", 
-                          desc: "The 'Verified Partner' badge is the #1 decision factor for CTOs on our platform.", 
+                          title: 'Verified Trust', 
+                          desc: 'The \'Verified Partner\' badge is the #1 decision factor for CTOs on our platform.', 
                           icon: <ShieldCheck className="w-5 h-5 text-[#0071e3]" /> 
                         },
                         { 
-                          title: "Market Insight", 
-                          desc: "See exactly which industries and companies are searching for your tech stack.", 
+                          title: 'Market Insight', 
+                          desc: 'See exactly which industries and companies are searching for your tech stack.', 
                           icon: <TrendingUp className="w-5 h-5 text-green-500" /> 
                         }
                       ].map((card, i) => (
@@ -934,7 +934,7 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
                         <div key={i} className="flex gap-4">
                           <div className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center border-2 ${
                             step.status === 'completed' ? 'bg-[#0071e3] border-[#0071e3]' : 
-                            step.status === 'in-progress' ? 'border-[#0071e3] animate-pulse' : 'border-white/10'
+                              step.status === 'in-progress' ? 'border-[#0071e3] animate-pulse' : 'border-white/10'
                           }`}>
                             {step.status === 'completed' && <CheckCircle2 className="w-3.5 h-3.5" />}
                           </div>
@@ -970,7 +970,7 @@ const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onUpgrade, onMana
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProviderDashboard;
+export default ProviderDashboard

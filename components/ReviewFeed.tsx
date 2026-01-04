@@ -1,6 +1,6 @@
 
-import React from 'react';
-import { Review } from '../types';
+import React from 'react'
+import { Review } from '../types'
 
 interface Props {
   reviews: Review[];
@@ -31,7 +31,7 @@ const ReviewFeed: React.FC<Props> = ({ reviews }) => {
               </blockquote>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-white border border-gray-100 flex items-center justify-center font-bold text-black text-lg overflow-hidden shadow-sm">
-                   {review.author.charAt(0)}
+                  {review.author.charAt(0)}
                 </div>
                 <div>
                   <h4 className="font-bold text-[#1d1d1f] text-base">{review.author}</h4>
@@ -45,7 +45,7 @@ const ReviewFeed: React.FC<Props> = ({ reviews }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ReviewFeed;
+export default ReviewFeed

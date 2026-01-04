@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { X, Star, ShieldCheck, ArrowRight, Lock, CheckCircle2, MessageSquare, Briefcase, Award } from 'lucide-react';
-import { Provider } from '../types';
+import React, { useState, useEffect } from 'react'
+import { X, Star, ShieldCheck, ArrowRight, Lock, CheckCircle2, MessageSquare, Briefcase, Award } from 'lucide-react'
+import { Provider } from '../types'
 
 interface Props {
   isOpen: boolean;
@@ -11,41 +11,41 @@ interface Props {
 }
 
 const ReviewModal: React.FC<Props> = ({ isOpen, onClose, provider, isLoggedIn, onLoginSuccess }) => {
-  const [step, setStep] = useState<'auth' | 'form' | 'success'>(isLoggedIn ? 'form' : 'auth');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [ratings, setRatings] = useState({ quality: 0, schedule: 0, cost: 0 });
-  const [hoveredRating, setHoveredRating] = useState({ quality: 0, schedule: 0, cost: 0 });
+  const [step, setStep] = useState<'auth' | 'form' | 'success'>(isLoggedIn ? 'form' : 'auth')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [ratings, setRatings] = useState({ quality: 0, schedule: 0, cost: 0 })
+  const [hoveredRating, setHoveredRating] = useState({ quality: 0, schedule: 0, cost: 0 })
 
   useEffect(() => {
     if (isOpen) {
-      setStep(isLoggedIn ? 'form' : 'auth');
-      document.body.style.overflow = 'hidden';
+      setStep(isLoggedIn ? 'form' : 'auth')
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = 'unset'
     }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [isOpen, isLoggedIn]);
+    return () => { document.body.style.overflow = 'unset' }
+  }, [isOpen, isLoggedIn])
 
   const handleAuthSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     setTimeout(() => {
-      onLoginSuccess();
-      setStep('form');
-      setIsSubmitting(false);
-    }, 1200);
-  };
+      onLoginSuccess()
+      setStep('form')
+      setIsSubmitting(false)
+    }, 1200)
+  }
 
   const handleReviewSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     setTimeout(() => {
-      setStep('success');
-      setIsSubmitting(false);
-    }, 1500);
-  };
+      setStep('success')
+      setIsSubmitting(false)
+    }, 1500)
+  }
 
-  if (!isOpen || !provider) return null;
+  if (!isOpen || !provider) return null
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
@@ -212,7 +212,7 @@ const ReviewModal: React.FC<Props> = ({ isOpen, onClose, provider, isLoggedIn, o
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ReviewModal;
+export default ReviewModal

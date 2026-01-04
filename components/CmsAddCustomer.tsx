@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   ArrowLeft, 
   Users, 
@@ -13,15 +13,15 @@ import {
   Building2,
   X,
   Plus
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
 }
 
 const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
 
   const [formData, setFormData] = useState({
     name: '',
@@ -32,18 +32,18 @@ const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
     bio: '',
     initialKarma: '0',
     status: 'Active'
-  });
+  })
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulation of data processing
     setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 1200);
-  };
+      setIsSubmitting(false)
+      setIsSuccess(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 1200)
+  }
 
   if (isSuccess) {
     return (
@@ -63,14 +63,14 @@ const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
             Manage Customers
           </button>
           <button 
-            onClick={() => { setIsSuccess(false); setFormData({ ...formData, name: '', email: '' }); }}
+            onClick={() => { setIsSuccess(false); setFormData({ ...formData, name: '', email: '' }) }}
             className="px-8 py-3.5 bg-white border border-slate-200 rounded-xl font-black text-[14px] hover:bg-slate-50 transition-all"
           >
             Add Another
           </button>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -91,10 +91,10 @@ const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
         {/* Section 1: Basic Identity */}
         <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-8">
-             <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[#0071e3]">
-                <Users className="w-5 h-5" />
-             </div>
-             <h3 className="text-[18px] font-black text-slate-900">User Identity</h3>
+            <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[#0071e3]">
+              <Users className="w-5 h-5" />
+            </div>
+            <h3 className="text-[18px] font-black text-slate-900">User Identity</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -129,10 +129,10 @@ const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
         {/* Section 2: Professional Details */}
         <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-8">
-             <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
-                <Briefcase className="w-5 h-5" />
-             </div>
-             <h3 className="text-[18px] font-black text-slate-900">Professional Context</h3>
+            <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+              <Briefcase className="w-5 h-5" />
+            </div>
+            <h3 className="text-[18px] font-black text-slate-900">Professional Context</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -189,74 +189,74 @@ const CmsAddCustomer: React.FC<Props> = ({ onBack }) => {
 
         {/* Section 3: Administrative Control */}
         <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
-           <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600">
-                 <Zap className="w-5 h-5" />
-              </div>
-              <h3 className="text-[18px] font-black text-slate-900">System Parameters</h3>
-           </div>
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600">
+              <Zap className="w-5 h-5" />
+            </div>
+            <h3 className="text-[18px] font-black text-slate-900">System Parameters</h3>
+          </div>
            
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-2">
-                 <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Initial Karma Balance</label>
-                 <input 
-                   type="number" 
-                   className="w-full px-5 py-3.5 bg-slate-50 border border-transparent focus:border-[#0071e3] focus:bg-white rounded-xl text-[14px] font-bold outline-none transition-all"
-                   value={formData.initialKarma}
-                   onChange={e => setFormData({...formData, initialKarma: e.target.value})}
-                 />
-                 <p className="text-[10px] text-slate-400 font-bold px-1 uppercase">750+ grants Core Strategist status</p>
-              </div>
-              <div className="space-y-2">
-                 <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Account Status</label>
-                 <select 
-                   className="w-full px-5 py-3.5 bg-slate-50 border border-transparent focus:border-[#0071e3] focus:bg-white rounded-xl text-[14px] font-bold outline-none transition-all appearance-none"
-                   value={formData.status}
-                   onChange={e => setFormData({...formData, status: e.target.value})}
-                 >
-                   <option value="Active">Active (Default)</option>
-                   <option value="Pending">Pending Audit</option>
-                   <option value="Suspended">Suspended</option>
-                 </select>
-              </div>
-           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-2">
+              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Initial Karma Balance</label>
+              <input 
+                type="number" 
+                className="w-full px-5 py-3.5 bg-slate-50 border border-transparent focus:border-[#0071e3] focus:bg-white rounded-xl text-[14px] font-bold outline-none transition-all"
+                value={formData.initialKarma}
+                onChange={e => setFormData({...formData, initialKarma: e.target.value})}
+              />
+              <p className="text-[10px] text-slate-400 font-bold px-1 uppercase">750+ grants Core Strategist status</p>
+            </div>
+            <div className="space-y-2">
+              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-1">Account Status</label>
+              <select 
+                className="w-full px-5 py-3.5 bg-slate-50 border border-transparent focus:border-[#0071e3] focus:bg-white rounded-xl text-[14px] font-bold outline-none transition-all appearance-none"
+                value={formData.status}
+                onChange={e => setFormData({...formData, status: e.target.value})}
+              >
+                <option value="Active">Active (Default)</option>
+                <option value="Pending">Pending Audit</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
 
-           <div className="mt-10 p-6 bg-blue-50 border border-blue-100 rounded-3xl flex items-start gap-4">
-              <Info className="w-5 h-5 text-[#0071e3] shrink-0 mt-0.5" />
-              <p className="text-[12px] text-[#0071e3] font-medium leading-relaxed">
+          <div className="mt-10 p-6 bg-blue-50 border border-blue-100 rounded-3xl flex items-start gap-4">
+            <Info className="w-5 h-5 text-[#0071e3] shrink-0 mt-0.5" />
+            <p className="text-[12px] text-[#0071e3] font-medium leading-relaxed">
                 Manually adding a customer bypasses the standard registration friction. The user will receive an automated email to set their password and verify their identity via LinkedIn.
-              </p>
-           </div>
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center justify-between pt-8 border-t border-slate-200">
-           <button 
-             type="button" 
-             onClick={onBack}
-             className="px-8 py-4 bg-white border border-slate-200 rounded-2xl font-black text-[15px] text-slate-500 hover:bg-slate-50 transition-all"
-           >
+          <button 
+            type="button" 
+            onClick={onBack}
+            className="px-8 py-4 bg-white border border-slate-200 rounded-2xl font-black text-[15px] text-slate-500 hover:bg-slate-50 transition-all"
+          >
              Cancel
-           </button>
-           <button 
-             disabled={isSubmitting}
-             className="px-12 py-4 bg-[#1d1d1f] hover:bg-black text-white rounded-2xl font-black text-[15px] shadow-2xl shadow-slate-900/20 transition-all active:scale-[0.98] flex items-center gap-2"
-           >
-             {isSubmitting ? (
-               <>
-                 <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+          </button>
+          <button 
+            disabled={isSubmitting}
+            className="px-12 py-4 bg-[#1d1d1f] hover:bg-black text-white rounded-2xl font-black text-[15px] shadow-2xl shadow-slate-900/20 transition-all active:scale-[0.98] flex items-center gap-2"
+          >
+            {isSubmitting ? (
+              <>
+                <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
                  Provisioning...
-               </>
-             ) : (
-               <>
+              </>
+            ) : (
+              <>
                  Activate Account
-                 <ChevronRight className="w-5 h-5" />
-               </>
-             )}
-           </button>
+                <ChevronRight className="w-5 h-5" />
+              </>
+            )}
+          </button>
         </div>
       </form>
     </div>
-  );
-};
+  )
+}
 
-export default CmsAddCustomer;
+export default CmsAddCustomer

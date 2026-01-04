@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
-import { MOCK_PROVIDERS, INDUSTRIES } from '../constants';
-import { Provider } from '../types';
-import DetailedProviderCard from './DetailedProviderCard';
+import React, { useState, useMemo } from 'react'
+import { MOCK_PROVIDERS, INDUSTRIES } from '../constants'
+import { Provider } from '../types'
+import DetailedProviderCard from './DetailedProviderCard'
 import { 
   ChevronRight, 
   Search, 
@@ -11,7 +11,7 @@ import {
   BarChart3,
   ShieldCheck,
   CheckCircle2
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onViewProfile: (provider: Provider) => void;
@@ -19,30 +19,30 @@ interface Props {
 }
 
 const FullRankings: React.FC<Props> = ({ onViewProfile, onBack }) => {
-  const [selectedIndustry, setSelectedIndustry] = useState<string>('All Industries');
-  const [sortBy, setSortBy] = useState<'score' | 'reviews' | 'hourly'>('score');
+  const [selectedIndustry, setSelectedIndustry] = useState<string>('All Industries')
+  const [sortBy, setSortBy] = useState<'score' | 'reviews' | 'hourly'>('score')
 
   const filteredAndSortedRankings = useMemo(() => {
-    let list = [...MOCK_PROVIDERS];
+    let list = [...MOCK_PROVIDERS]
     
     if (selectedIndustry !== 'All Industries') {
-      list = list.filter(p => p.industries.includes(selectedIndustry));
+      list = list.filter(p => p.industries.includes(selectedIndustry))
     }
 
     if (sortBy === 'score') {
-      list.sort((a, b) => b.rating - a.rating);
+      list.sort((a, b) => b.rating - a.rating)
     } else if (sortBy === 'reviews') {
-      list.sort((a, b) => b.reviewsCount - a.reviewsCount);
+      list.sort((a, b) => b.reviewsCount - a.reviewsCount)
     } else if (sortBy === 'hourly') {
       const getRateValue = (rate: string) => {
-        const matches = rate.match(/\d+/);
-        return matches ? parseInt(matches[0]) : 0;
-      };
-      list.sort((a, b) => getRateValue(b.hourlyRate) - getRateValue(a.hourlyRate));
+        const matches = rate.match(/\d+/)
+        return matches ? parseInt(matches[0]) : 0
+      }
+      list.sort((a, b) => getRateValue(b.hourlyRate) - getRateValue(a.hourlyRate))
     }
 
-    return list;
-  }, [selectedIndustry, sortBy]);
+    return list
+  }, [selectedIndustry, sortBy])
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen pb-32">
@@ -136,15 +136,15 @@ const FullRankings: React.FC<Props> = ({ onViewProfile, onBack }) => {
             </div>
           </div>
           <div className="flex items-center gap-6">
-             <div className="flex items-center gap-2">
-               <ShieldCheck className="w-4 h-4 text-green-600" />
-               <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Vetting Active</span>
-             </div>
-             <div className="w-px h-8 bg-blue-100"></div>
-             <div className="flex items-center gap-2">
-               <CheckCircle2 className="w-4 h-4 text-[#0071e3]" />
-               <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Neutral Rankings</span>
-             </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-green-600" />
+              <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Vetting Active</span>
+            </div>
+            <div className="w-px h-8 bg-blue-100"></div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#0071e3]" />
+              <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Neutral Rankings</span>
+            </div>
           </div>
         </div>
 
@@ -184,7 +184,7 @@ const FullRankings: React.FC<Props> = ({ onViewProfile, onBack }) => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default FullRankings;
+export default FullRankings

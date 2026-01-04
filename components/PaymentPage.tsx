@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ShieldCheck, Lock, CreditCard, CheckCircle2, ChevronRight, ArrowRight, Shield, Award, Star, Sparkles, Rocket } from 'lucide-react';
+import React, { useState } from 'react'
+import { ShieldCheck, Lock, CreditCard, CheckCircle2, ChevronRight, ArrowRight, Shield, Award, Star, Sparkles, Rocket } from 'lucide-react'
 
 interface PaymentPageProps {
   onSuccess: () => void;
@@ -7,33 +7,33 @@ interface PaymentPageProps {
 }
 
 const PaymentPage: React.FC<PaymentPageProps> = ({ onSuccess, onCancel }) => {
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [cardName, setCardName] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [cardName, setCardName] = useState('')
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsProcessing(true);
+    e.preventDefault()
+    setIsProcessing(true)
     // Simulate payment processing
     setTimeout(() => {
-      setIsProcessing(false);
-      setIsSuccess(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 2000);
-  };
+      setIsProcessing(false)
+      setIsSuccess(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 2000)
+  }
 
   if (isSuccess) {
     return (
       <div className="bg-white min-h-screen flex items-center justify-center p-6">
         <div className="max-w-[600px] w-full text-center space-y-10 animate-in zoom-in-95 duration-700">
           <div className="relative mx-auto w-32 h-32">
-             <div className="absolute inset-0 bg-blue-100 rounded-full animate-ping opacity-20"></div>
-             <div className="relative bg-[#0071e3] text-white w-32 h-32 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/40">
-                <ShieldCheck className="w-16 h-16" />
-             </div>
-             <div className="absolute -top-2 -right-2 bg-amber-400 text-white p-2 rounded-full shadow-lg animate-bounce">
-                <Star className="w-6 h-6 fill-current" />
-             </div>
+            <div className="absolute inset-0 bg-blue-100 rounded-full animate-ping opacity-20"></div>
+            <div className="relative bg-[#0071e3] text-white w-32 h-32 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/40">
+              <ShieldCheck className="w-16 h-16" />
+            </div>
+            <div className="absolute -top-2 -right-2 bg-amber-400 text-white p-2 rounded-full shadow-lg animate-bounce">
+              <Star className="w-6 h-6 fill-current" />
+            </div>
           </div>
 
           <div>
@@ -50,18 +50,18 @@ const PaymentPage: React.FC<PaymentPageProps> = ({ onSuccess, onCancel }) => {
           </div>
 
           <div className="bg-[#fbfcfd] border border-gray-100 rounded-[32px] p-8 text-left space-y-4 shadow-inner">
-             <h3 className="text-[13px] font-black text-gray-400 uppercase tracking-widest mb-2">Unlocked Features:</h3>
-             {[
-               "Verified Partner Badge active on listing",
-               "Top-tier priority in search results",
-               "Access to Enterprise Intent Analytics",
-               "Dedicated CoreIndex Success Manager"
-             ].map((feature, i) => (
-               <div key={i} className="flex items-center gap-3">
-                 <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
-                 <span className="text-[14px] font-bold text-[#1d1d1f]">{feature}</span>
-               </div>
-             ))}
+            <h3 className="text-[13px] font-black text-gray-400 uppercase tracking-widest mb-2">Unlocked Features:</h3>
+            {[
+              'Verified Partner Badge active on listing',
+              'Top-tier priority in search results',
+              'Access to Enterprise Intent Analytics',
+              'Dedicated CoreIndex Success Manager'
+            ].map((feature, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
+                <span className="text-[14px] font-bold text-[#1d1d1f]">{feature}</span>
+              </div>
+            ))}
           </div>
 
           <button 
@@ -77,7 +77,7 @@ const PaymentPage: React.FC<PaymentPageProps> = ({ onSuccess, onCancel }) => {
           </p>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -255,11 +255,11 @@ const PaymentPage: React.FC<PaymentPageProps> = ({ onSuccess, onCancel }) => {
               </h4>
               <ul className="space-y-3">
                 {[
-                  "Verified Badge on public profile",
-                  "Priority ranking in search results",
-                  "Verified Technical Audit reports",
-                  "365-day lead analytics",
-                  "Dedicated success manager"
+                  'Verified Badge on public profile',
+                  'Priority ranking in search results',
+                  'Verified Technical Audit reports',
+                  '365-day lead analytics',
+                  'Dedicated success manager'
                 ].map((text, i) => (
                   <li key={i} className="flex gap-3 text-[12px] text-gray-500 font-medium leading-relaxed">
                     <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
@@ -272,7 +272,7 @@ const PaymentPage: React.FC<PaymentPageProps> = ({ onSuccess, onCancel }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default PaymentPage;
+export default PaymentPage

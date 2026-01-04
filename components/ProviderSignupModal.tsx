@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { X, Mail, Lock, Building2, Globe, Sparkles, ChevronRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import { USE_CASES } from '../constants';
+import React, { useState, useEffect } from 'react'
+import { X, Mail, Lock, Building2, Globe, Sparkles, ChevronRight, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { USE_CASES } from '../constants'
 
 interface ProviderSignupModalProps {
   isOpen: boolean;
@@ -19,35 +19,35 @@ const LogoIcon = () => (
     />
     <rect x="59" y="59" width="11" height="11" fill="white"/>
   </svg>
-);
+)
 
 const ProviderSignupModal: React.FC<ProviderSignupModalProps> = ({ isOpen, onClose, onSuccess }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [step, setStep] = useState(1)
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      setStep(1);
+      document.body.style.overflow = 'hidden'
+      setStep(1)
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = 'unset'
     }
-    return () => { document.body.style.overflow = 'unset'; };
-  }, [isOpen]);
+    return () => { document.body.style.overflow = 'unset' }
+  }, [isOpen])
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
     // Simulate API registration
     setTimeout(() => {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
       // Pass 'provider' to the success callback if it supports it
-      if (onSuccess) onSuccess();
-      onClose();
-    }, 1500);
-  };
+      if (onSuccess) onSuccess()
+      onClose()
+    }, 1500)
+  }
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
@@ -174,7 +174,7 @@ const ProviderSignupModal: React.FC<ProviderSignupModalProps> = ({ isOpen, onClo
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProviderSignupModal;
+export default ProviderSignupModal

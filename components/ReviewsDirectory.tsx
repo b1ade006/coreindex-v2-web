@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { MOCK_PROVIDERS, RECENT_REVIEWS } from '../constants';
-import { Star, ShieldCheck, ArrowRight, Filter, Search, Quote, CheckCircle2 } from 'lucide-react';
-import { Provider } from '../types';
+import React, { useState } from 'react'
+import { MOCK_PROVIDERS, RECENT_REVIEWS } from '../constants'
+import { Star, ShieldCheck, ArrowRight, Filter, Search, Quote, CheckCircle2 } from 'lucide-react'
+import { Provider } from '../types'
 
 interface Props {
   onViewProfile: (provider: Provider) => void;
@@ -9,13 +9,13 @@ interface Props {
 }
 
 const ReviewsDirectory: React.FC<Props> = ({ onViewProfile, onBack }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState('')
 
   // Combine providers with their specific reviews for display
   const reviewShowcase = MOCK_PROVIDERS.map(provider => ({
     ...provider,
     latestReview: RECENT_REVIEWS.find(r => r.providerId === provider.id) || RECENT_REVIEWS[0]
-  })).sort((a, b) => b.rating - a.rating);
+  })).sort((a, b) => b.rating - a.rating)
 
   return (
     <div className="bg-[#fbfcfd] min-h-screen">
@@ -191,7 +191,7 @@ const ReviewsDirectory: React.FC<Props> = ({ onViewProfile, onBack }) => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default ReviewsDirectory;
+export default ReviewsDirectory

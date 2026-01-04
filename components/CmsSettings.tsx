@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Users, 
   Plus, 
@@ -16,7 +16,7 @@ import {
   Search,
   // Added Edit to resolve "Cannot find name 'Edit'" error on line 134
   Edit
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface AdminUser {
   id: string;
@@ -28,21 +28,21 @@ interface AdminUser {
 }
 
 const CmsSettings: React.FC = () => {
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false)
   const [admins, setAdmins] = useState<AdminUser[]>([
     { id: 'a1', name: 'James Sterling', email: 'j.sterling@coreindex.ai', role: 'Super Admin', status: 'Active', lastActive: 'Now' },
     { id: 'a2', name: 'Elena Rossi', email: 'e.rossi@coreindex.ai', role: 'Editor', status: 'Active', lastActive: '2h ago' },
     { id: 'a3', name: 'Karthik Raja', email: 'k.raja@coreindex.ai', role: 'Analyst', status: 'Active', lastActive: '1d ago' },
-  ]);
+  ])
 
   const [newAdmin, setNewAdmin] = useState({
     name: '',
     email: '',
     role: 'Analyst' as const
-  });
+  })
 
   const handleAddAdmin = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     const newUser: AdminUser = {
       id: `a${Date.now()}`,
       name: newAdmin.name,
@@ -50,16 +50,16 @@ const CmsSettings: React.FC = () => {
       role: newAdmin.role,
       status: 'Pending',
       lastActive: 'Never'
-    };
-    setAdmins([...admins, newUser]);
-    setNewAdmin({ name: '', email: '', role: 'Analyst' });
-    setShowAddModal(false);
-  };
+    }
+    setAdmins([...admins, newUser])
+    setNewAdmin({ name: '', email: '', role: 'Analyst' })
+    setShowAddModal(false)
+  }
 
   const removeAdmin = (id: string) => {
-    if (id === 'a1') return; // Protect main super admin
-    setAdmins(admins.filter(a => a.id !== id));
-  };
+    if (id === 'a1') return // Protect main super admin
+    setAdmins(admins.filter(a => a.id !== id))
+  }
 
   return (
     <div className="p-8 max-w-[1000px] mx-auto w-full animate-in fade-in duration-500">
@@ -117,7 +117,7 @@ const CmsSettings: React.FC = () => {
                     <td className="px-8 py-5">
                       <span className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider ${
                         admin.role === 'Super Admin' ? 'bg-purple-50 text-purple-600' :
-                        admin.role === 'Editor' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
+                          admin.role === 'Editor' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
                       }`}>
                         {admin.role}
                       </span>
@@ -260,7 +260,7 @@ const CmsSettings: React.FC = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default CmsSettings;
+export default CmsSettings

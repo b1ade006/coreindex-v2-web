@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Layers, 
   Plus, 
@@ -23,13 +23,13 @@ import {
   RefreshCw,
   Users,
   Grid
-} from 'lucide-react';
-import { INDUSTRIES, USE_CASES } from '../constants';
+} from 'lucide-react'
+import { INDUSTRIES, USE_CASES } from '../constants'
 
 const CmsTaxonomy: React.FC = () => {
-  const [activeSubTab, setActiveSubTab] = useState<'industries' | 'capabilities'>('industries');
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [newItem, setNewItem] = useState({ name: '', description: '', iconName: 'Cpu' });
+  const [activeSubTab, setActiveSubTab] = useState<'industries' | 'capabilities'>('industries')
+  const [showAddModal, setShowAddModal] = useState(false)
+  const [newItem, setNewItem] = useState({ name: '', description: '', iconName: 'Cpu' })
 
   // Mock taxonomy data extended with ad sync info
   const industries = INDUSTRIES.map(ind => ({
@@ -37,21 +37,21 @@ const CmsTaxonomy: React.FC = () => {
     activeAds: Math.floor(Math.random() * 5),
     searchVolume: 'High',
     providerCount: ind.count
-  }));
+  }))
 
   const capabilities = USE_CASES.map(uc => ({
     ...uc,
     activeAds: Math.floor(Math.random() * 8),
     searchVolume: 'Medium-High',
     providerCount: 40 + Math.floor(Math.random() * 100)
-  }));
+  }))
 
   const handleAddItem = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     // Simulate adding to system
-    setShowAddModal(false);
-    setNewItem({ name: '', description: '', iconName: 'Cpu' });
-  };
+    setShowAddModal(false)
+    setNewItem({ name: '', description: '', iconName: 'Cpu' })
+  }
 
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-500">
@@ -90,12 +90,12 @@ const CmsTaxonomy: React.FC = () => {
         </div>
         <div className="flex items-center gap-8">
           <div className="text-right hidden sm:block border-r border-blue-100 pr-8">
-             <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Active Sectors</div>
-             <div className="text-[18px] font-black text-slate-900">{INDUSTRIES.length} Nodes</div>
+            <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Active Sectors</div>
+            <div className="text-[18px] font-black text-slate-900">{INDUSTRIES.length} Nodes</div>
           </div>
           <div className="text-right hidden sm:block">
-             <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Capabilities</div>
-             <div className="text-[18px] font-black text-slate-900">{USE_CASES.length} Nodes</div>
+            <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Capabilities</div>
+            <div className="text-[18px] font-black text-slate-900">{USE_CASES.length} Nodes</div>
           </div>
           <button 
             onClick={() => setShowAddModal(true)}
@@ -145,7 +145,7 @@ const CmsTaxonomy: React.FC = () => {
                   <td className="px-8 py-5">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-[#0071e3] group-hover:text-white transition-all">
-                        {React.isValidElement(item.icon) ? React.cloneElement(item.icon as React.ReactElement<any>, { className: "w-5 h-5" }) : <Cpu className="w-5 h-5" />}
+                        {React.isValidElement(item.icon) ? React.cloneElement(item.icon as React.ReactElement<any>, { className: 'w-5 h-5' }) : <Cpu className="w-5 h-5" />}
                       </div>
                       <div>
                         <div className="text-[14px] font-black text-slate-900">{item.name}</div>
@@ -169,9 +169,9 @@ const CmsTaxonomy: React.FC = () => {
                     </div>
                   </td>
                   <td className="px-8 py-5">
-                     <span className="px-3 py-1 bg-green-50 text-green-700 rounded-lg text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-3 py-1 bg-green-50 text-green-700 rounded-lg text-[10px] font-black uppercase tracking-wider">
                        Healthy
-                     </span>
+                    </span>
                   </td>
                   <td className="px-8 py-5 text-right">
                     <div className="flex items-center justify-end gap-2">
@@ -192,54 +192,54 @@ const CmsTaxonomy: React.FC = () => {
 
       {/* Analytics Mini-Grid */}
       <div className="grid md:grid-cols-3 gap-6">
-         <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
-            <h3 className="text-[16px] font-black text-slate-900 mb-6 flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-green-500" />
+        <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
+          <h3 className="text-[16px] font-black text-slate-900 mb-6 flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-green-500" />
               Rising Sectors
-            </h3>
-            <div className="space-y-4">
-               {['Bio-Informatics', 'Legal LLMs', 'Robotic Vision'].map((s, i) => (
-                 <div key={i} className="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
-                    <span className="text-[13px] font-bold text-slate-700">{s}</span>
-                    <span className="text-[11px] font-black text-green-600">+142%</span>
-                 </div>
-               ))}
-            </div>
-         </div>
+          </h3>
+          <div className="space-y-4">
+            {['Bio-Informatics', 'Legal LLMs', 'Robotic Vision'].map((s, i) => (
+              <div key={i} className="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
+                <span className="text-[13px] font-bold text-slate-700">{s}</span>
+                <span className="text-[11px] font-black text-green-600">+142%</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-         <div className="bg-slate-900 text-white rounded-[32px] p-8 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-10 blur-[60px] rounded-full"></div>
-            <h3 className="text-[16px] font-black mb-6 flex items-center gap-2 relative z-10">
-              <Sparkles className="w-5 h-5 text-[#0071e3]" />
+        <div className="bg-slate-900 text-white rounded-[32px] p-8 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#0071e3] opacity-10 blur-[60px] rounded-full"></div>
+          <h3 className="text-[16px] font-black mb-6 flex items-center gap-2 relative z-10">
+            <Sparkles className="w-5 h-5 text-[#0071e3]" />
               Smart Suggestions
-            </h3>
-            <p className="text-[13px] text-slate-400 leading-relaxed mb-6 relative z-10">
+          </h3>
+          <p className="text-[13px] text-slate-400 leading-relaxed mb-6 relative z-10">
               Based on global search intent, we recommend adding these taxonomy nodes to capture high-intent traffic.
-            </p>
-            <div className="space-y-3 relative z-10">
-               <button className="w-full text-left p-3 bg-white/5 border border-white/10 rounded-xl text-[12px] font-bold hover:bg-white/10 transition-all flex items-center justify-between group">
+          </p>
+          <div className="space-y-3 relative z-10">
+            <button className="w-full text-left p-3 bg-white/5 border border-white/10 rounded-xl text-[12px] font-bold hover:bg-white/10 transition-all flex items-center justify-between group">
                   Edge AI Containers
-                  <Plus className="w-3.5 h-3.5 group-hover:text-blue-400" />
-               </button>
-               <button className="w-full text-left p-3 bg-white/5 border border-white/10 rounded-xl text-[12px] font-bold hover:bg-white/10 transition-all flex items-center justify-between group">
-                  Neural Search RAG
-                  <Plus className="w-3.5 h-3.5 group-hover:text-blue-400" />
-               </button>
-            </div>
-         </div>
-
-         <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
-            <h3 className="text-[16px] font-black text-slate-900 mb-6 flex items-center gap-2">
-              <Info className="w-5 h-5 text-blue-500" />
-              Taxonomy Integrity
-            </h3>
-            <p className="text-[13px] text-slate-500 leading-relaxed">
-              Maintain lean categories. Duplicate nodes reduce SEO authority and confuse the Neural Matcher's selection logic.
-            </p>
-            <button className="mt-8 text-[12px] font-black text-[#0071e3] hover:underline flex items-center gap-2">
-              Run De-duplication Audit <ChevronRight className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5 group-hover:text-blue-400" />
             </button>
-         </div>
+            <button className="w-full text-left p-3 bg-white/5 border border-white/10 rounded-xl text-[12px] font-bold hover:bg-white/10 transition-all flex items-center justify-between group">
+                  Neural Search RAG
+              <Plus className="w-3.5 h-3.5 group-hover:text-blue-400" />
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-[32px] p-8 shadow-sm">
+          <h3 className="text-[16px] font-black text-slate-900 mb-6 flex items-center gap-2">
+            <Info className="w-5 h-5 text-blue-500" />
+              Taxonomy Integrity
+          </h3>
+          <p className="text-[13px] text-slate-500 leading-relaxed">
+              Maintain lean categories. Duplicate nodes reduce SEO authority and confuse the Neural Matcher's selection logic.
+          </p>
+          <button className="mt-8 text-[12px] font-black text-[#0071e3] hover:underline flex items-center gap-2">
+              Run De-duplication Audit <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Add Modal */}
@@ -285,10 +285,10 @@ const CmsTaxonomy: React.FC = () => {
               </div>
               
               <div className="p-4 bg-blue-50/50 border border-blue-100 rounded-2xl flex items-start gap-3">
-                 <Target className="w-5 h-5 text-[#0071e3] shrink-0 mt-0.5" />
-                 <p className="text-[11px] text-[#0071e3] font-medium leading-relaxed">
+                <Target className="w-5 h-5 text-[#0071e3] shrink-0 mt-0.5" />
+                <p className="text-[11px] text-[#0071e3] font-medium leading-relaxed">
                    Syncing this node will make it immediately available for ad targeting and provider profile updates.
-                 </p>
+                </p>
               </div>
 
               <div className="pt-4">
@@ -302,7 +302,7 @@ const CmsTaxonomy: React.FC = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default CmsTaxonomy;
+export default CmsTaxonomy

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import { 
   BarChart3, 
   TrendingUp, 
@@ -14,7 +14,7 @@ import {
   Activity,
   // Fix: Added missing CheckCircle2 import to resolve error on line 164
   CheckCircle2
-} from 'lucide-react';
+} from 'lucide-react'
 
 const CmsRevenueAnalytics: React.FC = () => {
   const transactions = [
@@ -22,7 +22,7 @@ const CmsRevenueAnalytics: React.FC = () => {
     { id: 'TX-4820', company: 'Visionary AI Lab', plan: 'Advertiser Monthly', amount: '$2,500.00', date: '5h ago', status: 'Success' },
     { id: 'TX-4819', company: 'AutoAura Robotics', plan: 'Verified Annual', amount: '$499.00', date: '1d ago', status: 'Success' },
     { id: 'TX-4818', company: 'OmniScan Health', plan: 'Verified Annual', amount: '$499.00', date: '1d ago', status: 'Success' },
-  ];
+  ]
 
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-500">
@@ -86,56 +86,56 @@ const CmsRevenueAnalytics: React.FC = () => {
           <div className="h-64 flex items-end gap-3 pb-2 border-b border-slate-100">
             {[40, 55, 45, 70, 60, 85, 95, 75, 90, 100, 85, 110].map((h, i) => (
               <div key={i} className="flex-grow flex flex-col gap-1">
-                 <div className="bg-slate-900 w-full rounded-t-sm" style={{ height: `${h * 0.4}%` }}></div>
-                 <div className="bg-blue-500 w-full rounded-t-sm" style={{ height: `${h * 0.6}%` }}></div>
+                <div className="bg-slate-900 w-full rounded-t-sm" style={{ height: `${h * 0.4}%` }}></div>
+                <div className="bg-blue-500 w-full rounded-t-sm" style={{ height: `${h * 0.6}%` }}></div>
               </div>
             ))}
           </div>
           <div className="flex justify-between mt-4 text-[10px] font-black text-slate-300 uppercase tracking-widest px-2">
-             <span>Jan</span>
-             <span>Apr</span>
-             <span>Jul</span>
-             <span>Oct</span>
-             <span>Dec</span>
+            <span>Jan</span>
+            <span>Apr</span>
+            <span>Jul</span>
+            <span>Oct</span>
+            <span>Dec</span>
           </div>
         </div>
 
         {/* Plan Breakdown */}
         <div className="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-           <h3 className="text-[18px] font-black text-slate-900 mb-8 flex items-center gap-2">
-              <PieChart className="w-5 h-5 text-slate-400" />
+          <h3 className="text-[18px] font-black text-slate-900 mb-8 flex items-center gap-2">
+            <PieChart className="w-5 h-5 text-slate-400" />
               Customer Segments
-           </h3>
-           <div className="space-y-8">
-              {[
-                { label: 'Basic (Free)', count: '1,428', color: 'bg-slate-100', percentage: 70 },
-                { label: 'Verified', count: '384', color: 'bg-blue-500', percentage: 22 },
-                { label: 'Advertisers', count: '30', color: 'bg-slate-900', percentage: 8 }
-              ].map((tier, i) => (
-                <div key={i}>
-                  <div className="flex justify-between items-end mb-2">
-                    <div>
-                      <div className="text-[14px] font-black text-slate-900">{tier.label}</div>
-                      <div className="text-[12px] font-bold text-slate-400">{tier.count} Accounts</div>
-                    </div>
-                    <div className="text-[16px] font-black text-slate-900">{tier.percentage}%</div>
+          </h3>
+          <div className="space-y-8">
+            {[
+              { label: 'Basic (Free)', count: '1,428', color: 'bg-slate-100', percentage: 70 },
+              { label: 'Verified', count: '384', color: 'bg-blue-500', percentage: 22 },
+              { label: 'Advertisers', count: '30', color: 'bg-slate-900', percentage: 8 }
+            ].map((tier, i) => (
+              <div key={i}>
+                <div className="flex justify-between items-end mb-2">
+                  <div>
+                    <div className="text-[14px] font-black text-slate-900">{tier.label}</div>
+                    <div className="text-[12px] font-bold text-slate-400">{tier.count} Accounts</div>
                   </div>
-                  <div className="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
-                    <div className={`h-full ${tier.color} rounded-full`} style={{ width: `${tier.percentage}%` }}></div>
-                  </div>
+                  <div className="text-[16px] font-black text-slate-900">{tier.percentage}%</div>
                 </div>
-              ))}
-           </div>
+                <div className="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
+                  <div className={`h-full ${tier.color} rounded-full`} style={{ width: `${tier.percentage}%` }}></div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Transaction List */}
       <div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
         <div className="p-6 border-b border-slate-100">
-           <h3 className="text-[16px] font-black text-slate-900 flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-slate-400" />
+          <h3 className="text-[16px] font-black text-slate-900 flex items-center gap-2">
+            <CreditCard className="w-5 h-5 text-slate-400" />
               Recent Transactions
-           </h3>
+          </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
@@ -174,7 +174,7 @@ const CmsRevenueAnalytics: React.FC = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CmsRevenueAnalytics;
+export default CmsRevenueAnalytics

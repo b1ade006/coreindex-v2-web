@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React from 'react'
 import { 
   ShieldCheck, 
   Target, 
@@ -16,7 +16,7 @@ import {
   Activity,
   Lock,
   Search
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
@@ -54,18 +54,18 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
               </p>
               
               <div className="flex flex-wrap gap-12 pt-10 border-t border-white/10">
-                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-white leading-none mb-2">2023</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Founded</span>
-                 </div>
-                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-[#0071e3] leading-none mb-2">1,842</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Vetted Providers</span>
-                 </div>
-                 <div className="flex flex-col">
-                    <span className="text-[32px] font-black text-white leading-none mb-2">12k+</span>
-                    <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Audited Projects</span>
-                 </div>
+                <div className="flex flex-col">
+                  <span className="text-[32px] font-black text-white leading-none mb-2">2023</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Founded</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[32px] font-black text-[#0071e3] leading-none mb-2">1,842</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Vetted Providers</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[32px] font-black text-white leading-none mb-2">12k+</span>
+                  <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Audited Projects</span>
+                </div>
               </div>
             </div>
 
@@ -74,7 +74,7 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
               <div className="relative h-[500px] w-full flex items-center justify-center">
                 {/* Central Hub */}
                 <div className="relative z-20 w-32 h-32 bg-[#0071e3] rounded-[40px] flex items-center justify-center shadow-[0_0_100px_rgba(0,113,227,0.4)] animate-shine overflow-hidden border border-blue-400/30">
-                   <ShieldCheck className="w-16 h-16 text-white relative z-10" />
+                  <ShieldCheck className="w-16 h-16 text-white relative z-10" />
                 </div>
 
                 {/* Orbiting Satellite Cards */}
@@ -176,18 +176,18 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {[
             {
-              title: "Technical Sovereignty",
-              desc: "We don't just list agencies; we audit their code quality, deployment security, and neural architecture depth.",
+              title: 'Technical Sovereignty',
+              desc: 'We don\'t just list agencies; we audit their code quality, deployment security, and neural architecture depth.',
               icon: <Cpu className="w-8 h-8" />
             },
             {
-              title: "Radical Transparency",
-              desc: "Reviews are phone-verified. Case studies are ROI-audited. Performance data is updated every 48 hours.",
+              title: 'Radical Transparency',
+              desc: 'Reviews are phone-verified. Case studies are ROI-audited. Performance data is updated every 48 hours.',
               icon: <Zap className="w-8 h-8" />
             },
             {
-              title: "Integrity Standards",
-              desc: "We prioritize vendor quality over advertising revenue. Our 'Verified' badge is earned through proof, not just payment.",
+              title: 'Integrity Standards',
+              desc: 'We prioritize vendor quality over advertising revenue. Our \'Verified\' badge is earned through proof, not just payment.',
               icon: <ShieldCheck className="w-8 h-8" />
             }
           ].map((val, idx) => (
@@ -216,11 +216,11 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
                 className="relative rounded-[48px] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 aspect-[4/3] object-cover"
               />
               <div className="absolute -bottom-8 -right-8 bg-[#1d1d1f] text-white p-10 rounded-[32px] shadow-2xl hidden md:block max-w-xs">
-                 <Sparkles className="w-8 h-8 text-[#0071e3] mb-4" />
-                 <p className="text-[14px] font-bold leading-relaxed">
+                <Sparkles className="w-8 h-8 text-[#0071e3] mb-4" />
+                <p className="text-[14px] font-bold leading-relaxed">
                    "We aren't just a directory. We are the intelligence layer for the AI revolution."
-                 </p>
-                 <div className="mt-4 text-[11px] font-black text-[#0071e3] uppercase tracking-widest">— The Founder's Vision</div>
+                </p>
+                <div className="mt-4 text-[11px] font-black text-[#0071e3] uppercase tracking-widest">— The Founder's Vision</div>
               </div>
             </div>
 
@@ -233,16 +233,16 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
                 Meanwhile, brilliant boutique engineering firms—the ones actually building custom transformers and production-ready RAG pipelines—were getting lost in the noise.
               </p>
               <div className="pt-8 border-t border-gray-100">
-                 <div className="grid grid-cols-2 gap-8">
-                    <div>
-                       <div className="text-[32px] font-black text-[#1d1d1f] mb-1">94.2%</div>
-                       <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest">Match Precision</div>
-                    </div>
-                    <div>
-                       <div className="text-[32px] font-black text-[#0071e3] mb-1">48h</div>
-                       <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest">Audit Cycle</div>
-                    </div>
-                 </div>
+                <div className="grid grid-cols-2 gap-8">
+                  <div>
+                    <div className="text-[32px] font-black text-[#1d1d1f] mb-1">94.2%</div>
+                    <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest">Match Precision</div>
+                  </div>
+                  <div>
+                    <div className="text-[32px] font-black text-[#0071e3] mb-1">48h</div>
+                    <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest">Audit Cycle</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -258,10 +258,10 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
             Based in San Francisco, with a technical audit team spanning 12 countries. We cover the entire global AI landscape.
           </p>
           <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 grayscale opacity-30">
-             <span className="font-black text-[20px] tracking-widest uppercase italic">San Francisco</span>
-             <span className="font-black text-[20px] tracking-widest uppercase italic">London</span>
-             <span className="font-black text-[20px] tracking-widest uppercase italic">Berlin</span>
-             <span className="font-black text-[20px] tracking-widest uppercase italic">Tokyo</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">San Francisco</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">London</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">Berlin</span>
+            <span className="font-black text-[20px] tracking-widest uppercase italic">Tokyo</span>
           </div>
         </div>
       </section>
@@ -269,37 +269,37 @@ const AboutUs: React.FC<Props> = ({ onBack }) => {
       {/* The Integrity Promise */}
       <section className="py-24 bg-blue-50/50">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
-           <Award className="w-12 h-12 text-[#0071e3] mx-auto mb-8" />
-           <h2 className="text-[36px] font-black text-[#1d1d1f] tracking-tight mb-6">Our Integrity Promise</h2>
-           <p className="text-[18px] text-gray-600 font-medium leading-relaxed max-w-2xl mx-auto mb-16">
+          <Award className="w-12 h-12 text-[#0071e3] mx-auto mb-8" />
+          <h2 className="text-[36px] font-black text-[#1d1d1f] tracking-tight mb-6">Our Integrity Promise</h2>
+          <p className="text-[18px] text-gray-600 font-medium leading-relaxed max-w-2xl mx-auto mb-16">
              CoreIndex will never compromise its ranking algorithm for financial gain. We believe the future of AI depends on trust, and trust depends on accurate, unbiased data.
-           </p>
+          </p>
            
-           <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button 
-                onClick={onBack}
-                className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-xl active:scale-95"
-              >
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button 
+              onClick={onBack}
+              className="bg-[#1d1d1f] hover:bg-black text-white px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-xl active:scale-95"
+            >
                 Join the Directory
-              </button>
-              <button 
-                onClick={onBack}
-                className="bg-white border border-gray-200 hover:border-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-sm"
-              >
+            </button>
+            <button 
+              onClick={onBack}
+              className="bg-white border border-gray-200 hover:border-[#0071e3] text-[#1d1d1f] px-10 py-4 rounded-2xl font-black text-[15px] transition-all shadow-sm"
+            >
                 Explore Providers
-              </button>
-           </div>
+            </button>
+          </div>
         </div>
       </section>
 
       {/* Footer Accents */}
       <div className="pt-24 border-t border-gray-100 flex justify-center gap-12 opacity-20 grayscale scale-90">
-         <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" className="h-6" alt="Partner" />
-         <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" className="h-6" alt="Partner" />
-         <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" className="h-6" alt="Partner" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" className="h-6" alt="Partner" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" className="h-6" alt="Partner" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" className="h-6" alt="Partner" />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default AboutUs;
+export default AboutUs

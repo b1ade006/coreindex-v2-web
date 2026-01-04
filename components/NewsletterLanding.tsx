@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'
 import { 
   Mail, 
   ArrowLeft, 
@@ -14,48 +14,48 @@ import {
   Users,
   BarChart3,
   Clock
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface Props {
   onBack: () => void;
 }
 
 const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [email, setEmail] = useState('')
+  const [isSubscribed, setIsSubscribed] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+    e.preventDefault()
+    setIsLoading(true)
     setTimeout(() => {
-      setIsLoading(false);
-      setIsSubscribed(true);
-    }, 1200);
-  };
+      setIsLoading(false)
+      setIsSubscribed(true)
+    }, 1200)
+  }
 
   const benefits = [
     {
-      title: "Vetted Agency Spotlights",
-      desc: "Get deep-dives into 2 elite agencies every week, including audited technical debt reports.",
+      title: 'Vetted Agency Spotlights',
+      desc: 'Get deep-dives into 2 elite agencies every week, including audited technical debt reports.',
       icon: <ShieldCheck className="w-6 h-6 text-[#0071e3]" />
     },
     {
-      title: "Pricing Benchmarks",
-      desc: "Stay updated on hourly rates and project minimums across different AI sectors.",
+      title: 'Pricing Benchmarks',
+      desc: 'Stay updated on hourly rates and project minimums across different AI sectors.',
       icon: <BarChart3 className="w-6 h-6 text-[#0071e3]" />
     },
     {
-      title: "Market Shift Alerts",
-      desc: "Be the first to know when high-demand sectors (like Agentic Workflows) see new leaders.",
+      title: 'Market Shift Alerts',
+      desc: 'Be the first to know when high-demand sectors (like Agentic Workflows) see new leaders.',
       icon: <TrendingUp className="w-6 h-6 text-[#0071e3]" />
     },
     {
-      title: "RFP Templates",
-      desc: "Exclusive access to project brief templates used by Fortune 500 innovation leads.",
+      title: 'RFP Templates',
+      desc: 'Exclusive access to project brief templates used by Fortune 500 innovation leads.',
       icon: <FileText className="w-6 h-6 text-[#0071e3]" />
     }
-  ];
+  ]
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen pb-24">
@@ -147,12 +147,12 @@ const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
 
                   <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100">
                     <div className="flex items-center gap-3 mb-3">
-                       <Zap className="w-4 h-4 text-[#0071e3]" />
-                       <span className="text-[11px] font-black uppercase tracking-widest text-[#0071e3]">Market Pulse</span>
+                      <Zap className="w-4 h-4 text-[#0071e3]" />
+                      <span className="text-[11px] font-black uppercase tracking-widest text-[#0071e3]">Market Pulse</span>
                     </div>
                     <div className="flex justify-between items-center">
-                       <span className="text-[13px] font-bold text-gray-600">RAG Hourly Rates</span>
-                       <span className="text-[14px] font-black text-green-600">+$12.50 YoY</span>
+                      <span className="text-[13px] font-bold text-gray-600">RAG Hourly Rates</span>
+                      <span className="text-[14px] font-black text-green-600">+$12.50 YoY</span>
                     </div>
                   </div>
 
@@ -177,11 +177,11 @@ const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
         <div className="max-w-[1400px] mx-auto px-6 text-center">
           <p className="text-[12px] font-black text-gray-400 uppercase tracking-[0.2em] mb-8">Trusted by technical leads from</p>
           <div className="flex flex-wrap justify-center items-center gap-16 opacity-30 grayscale scale-90">
-             <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" className="h-6" alt="Meta" />
-             <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" className="h-6" alt="Google" />
-             <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" className="h-6" alt="OpenAI" />
-             <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" className="h-5" alt="X" />
-             <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" className="h-6" alt="Netflix" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" className="h-6" alt="Meta" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" className="h-6" alt="Google" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" className="h-6" alt="OpenAI" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg" className="h-5" alt="X" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" className="h-6" alt="Netflix" />
           </div>
         </div>
       </section>
@@ -223,51 +223,51 @@ const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
               </div>
 
               <div className="space-y-8">
-                 <div className="flex gap-6">
-                   <div className="shrink-0 w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3]">
-                      <Clock className="w-5 h-5" />
-                   </div>
-                   <div>
-                     <h4 className="text-[16px] font-black text-[#1d1d1f]">Every Thursday Morning</h4>
-                     <p className="text-[14px] text-gray-500 font-medium">Timed to hit your inbox right before your technical standup.</p>
-                   </div>
-                 </div>
-                 <div className="flex gap-6">
-                   <div className="shrink-0 w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3]">
-                      <Users className="w-5 h-5" />
-                   </div>
-                   <div>
-                     <h4 className="text-[16px] font-black text-[#1d1d1f]">Community of Experts</h4>
-                     <p className="text-[14px] text-gray-500 font-medium">Join a list that includes CTOs from the Fortune 500 and leading AI startups.</p>
-                   </div>
-                 </div>
+                <div className="flex gap-6">
+                  <div className="shrink-0 w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3]">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-[16px] font-black text-[#1d1d1f]">Every Thursday Morning</h4>
+                    <p className="text-[14px] text-gray-500 font-medium">Timed to hit your inbox right before your technical standup.</p>
+                  </div>
+                </div>
+                <div className="flex gap-6">
+                  <div className="shrink-0 w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-[#0071e3]">
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-[16px] font-black text-[#1d1d1f]">Community of Experts</h4>
+                    <p className="text-[14px] text-gray-500 font-medium">Join a list that includes CTOs from the Fortune 500 and leading AI startups.</p>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="relative">
               <div className="absolute -inset-4 bg-[#0071e3] opacity-5 blur-[80px] rounded-full"></div>
               <div className="bg-[#fbfcfd] border border-gray-200 rounded-[48px] p-12 shadow-2xl relative overflow-hidden">
-                 <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest mb-6">Inside the next issue:</div>
-                 <div className="space-y-10">
-                    <div className="flex items-start gap-6">
-                       <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-900 font-black shadow-sm shrink-0 border border-gray-100">01</div>
-                       <div>
-                          <h4 className="text-[18px] font-black text-[#1d1d1f]">The RAG Efficiency Audit</h4>
-                          <p className="text-[14px] text-gray-500 font-medium leading-relaxed">Comparison of retrieval latency across Pinecone, Milvus, and Weaviate.</p>
-                       </div>
+                <div className="text-[12px] font-black text-gray-400 uppercase tracking-widest mb-6">Inside the next issue:</div>
+                <div className="space-y-10">
+                  <div className="flex items-start gap-6">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-900 font-black shadow-sm shrink-0 border border-gray-100">01</div>
+                    <div>
+                      <h4 className="text-[18px] font-black text-[#1d1d1f]">The RAG Efficiency Audit</h4>
+                      <p className="text-[14px] text-gray-500 font-medium leading-relaxed">Comparison of retrieval latency across Pinecone, Milvus, and Weaviate.</p>
                     </div>
-                    <div className="flex items-start gap-6">
-                       <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-900 font-black shadow-sm shrink-0 border border-gray-100">02</div>
-                       <div>
-                          <h4 className="text-[18px] font-black text-[#1d1d1f]">Provider Deep Dive: Lumina AI</h4>
-                          <p className="text-[14px] text-gray-500 font-medium leading-relaxed">How they delivered a 300% efficiency gain for UnitedHealth.</p>
-                       </div>
+                  </div>
+                  <div className="flex items-start gap-6">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-900 font-black shadow-sm shrink-0 border border-gray-100">02</div>
+                    <div>
+                      <h4 className="text-[18px] font-black text-[#1d1d1f]">Provider Deep Dive: Lumina AI</h4>
+                      <p className="text-[14px] text-gray-500 font-medium leading-relaxed">How they delivered a 300% efficiency gain for UnitedHealth.</p>
                     </div>
-                 </div>
-                 <div className="mt-12 p-6 bg-blue-50 border border-blue-100 rounded-3xl flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-[#0071e3]">Coming Oct 24th</span>
-                    <Target className="w-5 h-5 text-[#0071e3]" />
-                 </div>
+                  </div>
+                </div>
+                <div className="mt-12 p-6 bg-blue-50 border border-blue-100 rounded-3xl flex items-center justify-between">
+                  <span className="text-[13px] font-bold text-[#0071e3]">Coming Oct 24th</span>
+                  <Target className="w-5 h-5 text-[#0071e3]" />
+                </div>
               </div>
             </div>
           </div>
@@ -278,7 +278,7 @@ const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
       <section className="py-32 text-center relative overflow-hidden">
         <div className="max-w-2xl mx-auto px-6 relative z-10">
           <div className="w-20 h-20 bg-[#1d1d1f] rounded-[32px] flex items-center justify-center mx-auto mb-10 shadow-2xl shadow-gray-200 animate-float">
-             <Mail className="w-10 h-10 text-white" />
+            <Mail className="w-10 h-10 text-white" />
           </div>
           <h2 className="text-[42px] font-black text-[#1d1d1f] tracking-tighter mb-6 leading-tight">Master the AI market.</h2>
           <p className="text-[20px] text-gray-500 font-medium mb-12">
@@ -306,7 +306,7 @@ const NewsletterLanding: React.FC<Props> = ({ onBack }) => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default NewsletterLanding;
+export default NewsletterLanding

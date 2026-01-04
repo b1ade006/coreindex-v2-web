@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
-import { INDUSTRIES, MOCK_PROVIDERS } from '../constants';
-import { Star, ArrowRight, TrendingUp, ChevronRight } from 'lucide-react';
-import { Provider } from '../types';
+import React, { useState } from 'react'
+import { INDUSTRIES, MOCK_PROVIDERS } from '../constants'
+import { Star, ArrowRight, TrendingUp, ChevronRight } from 'lucide-react'
+import { Provider } from '../types'
 
 interface Props {
   onViewProfile?: (provider: Provider) => void;
 }
 
 const IndustryLeaderboards: React.FC<Props> = ({ onViewProfile }) => {
-  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0].name);
+  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0].name)
 
   const getProvidersForIndustry = (industryName: string) => {
     return MOCK_PROVIDERS.filter(p => p.industries.includes(industryName))
       .sort((a, b) => b.rating - a.rating)
-      .slice(0, 3);
-  };
+      .slice(0, 3)
+  }
 
-  const currentProviders = getProvidersForIndustry(selectedIndustry);
+  const currentProviders = getProvidersForIndustry(selectedIndustry)
 
   return (
     <section className="bg-[#fcfcfd] py-24 border-b border-gray-100">
@@ -140,7 +140,7 @@ const IndustryLeaderboards: React.FC<Props> = ({ onViewProfile }) => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default IndustryLeaderboards;
+export default IndustryLeaderboards

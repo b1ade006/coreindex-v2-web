@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react'
 import { 
   ShieldCheck, 
   Mail, 
@@ -13,7 +13,7 @@ import {
   Instagram,
   Apple,
   TrendingUp
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface FooterProps {
   onListAgency?: () => void;
@@ -46,58 +46,58 @@ const Footer: React.FC<FooterProps> = ({
   onProjectCatalogClick,
   onSafetySecurityClick
 }) => {
-  const [email, setEmail] = useState('');
-  const [captchaChallenge, setCaptchaChallenge] = useState({ a: 0, b: 0 });
-  const [captchaInput, setCaptchaInput] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-  const [isError, setIsError] = useState(false);
+  const [email, setEmail] = useState('')
+  const [captchaChallenge, setCaptchaChallenge] = useState({ a: 0, b: 0 })
+  const [captchaInput, setCaptchaInput] = useState('')
+  const [isSubscribed, setIsSubscribed] = useState(false)
+  const [isError, setIsError] = useState(false)
 
   // Generate a new captcha on mount or reset
   const generateCaptcha = () => {
     setCaptchaChallenge({
       a: Math.floor(Math.random() * 10) + 1,
       b: Math.floor(Math.random() * 10) + 1
-    });
-    setCaptchaInput('');
-    setIsError(false);
-  };
+    })
+    setCaptchaInput('')
+    setIsError(false)
+  }
 
   useEffect(() => {
-    generateCaptcha();
-  }, []);
+    generateCaptcha()
+  }, [])
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    const answer = captchaChallenge.a + captchaChallenge.b;
+    e.preventDefault()
+    const answer = captchaChallenge.a + captchaChallenge.b
     
     if (parseInt(captchaInput) !== answer) {
-      setIsError(true);
-      return;
+      setIsError(true)
+      return
     }
 
     // Simulate API call
-    setIsSubscribed(true);
-    setEmail('');
-    setIsError(false);
-  };
+    setIsSubscribed(true)
+    setEmail('')
+    setIsError(false)
+  }
 
   const scrollToNewsletter = () => {
-    const el = document.getElementById('newsletter-section');
+    const el = document.getElementById('newsletter-section')
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth' })
       // Optional: highlight the email field
-      const input = el.querySelector('input[type="email"]') as HTMLInputElement;
-      if (input) setTimeout(() => input.focus(), 800);
+      const input = el.querySelector('input[type="email"]') as HTMLInputElement
+      if (input) setTimeout(() => input.focus(), 800)
     }
-  };
+  }
 
   const handleNewsletterLink = () => {
     if (onNewsletterClick) {
-      onNewsletterClick();
+      onNewsletterClick()
     } else {
-      scrollToNewsletter();
+      scrollToNewsletter()
     }
-  };
+  }
 
   return (
     <footer className="bg-[#0f172a] text-white pt-20 pb-8 border-t border-white/5">
@@ -262,10 +262,10 @@ const Footer: React.FC<FooterProps> = ({
             <div className="mt-16 flex flex-col sm:flex-row items-center justify-between border-t border-white/5 pt-12 gap-8">
               <div className="flex gap-4">
                 {[
-                  { icon: <Facebook className="w-4 h-4" />, label: "Facebook" },
-                  { icon: <Linkedin className="w-4 h-4" />, label: "LinkedIn" },
-                  { icon: <Twitter className="w-4 h-4" />, label: "Twitter" },
-                  { icon: <Instagram className="w-4 h-4" />, label: "Instagram" }
+                  { icon: <Facebook className="w-4 h-4" />, label: 'Facebook' },
+                  { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
+                  { icon: <Twitter className="w-4 h-4" />, label: 'Twitter' },
+                  { icon: <Instagram className="w-4 h-4" />, label: 'Instagram' }
                 ].map((item, i) => (
                   <div key={i} className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#0071e3] hover:border-[#0071e3] transition-all cursor-pointer group" aria-label={item.label}>
                     <span className="text-[#94a3b8] group-hover:text-white transition-colors">{item.icon}</span>
@@ -322,7 +322,7 @@ const Footer: React.FC<FooterProps> = ({
         </div>
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

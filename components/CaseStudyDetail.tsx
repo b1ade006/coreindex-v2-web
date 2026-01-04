@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import { 
   ChevronRight, 
   ArrowLeft, 
@@ -16,9 +16,9 @@ import {
   Sparkles,
   Layers,
   Activity
-} from 'lucide-react';
-import { MOCK_PROVIDERS } from '../constants';
-import { Provider } from '../types';
+} from 'lucide-react'
+import { MOCK_PROVIDERS } from '../constants'
+import { Provider } from '../types'
 
 interface Props {
   onBack: () => void;
@@ -26,13 +26,13 @@ interface Props {
 }
 
 const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
-  const provider = MOCK_PROVIDERS[0]; // NeuralNexus
+  const provider = MOCK_PROVIDERS[0] // NeuralNexus
 
   const handleProviderClick = () => {
     if (onViewProvider) {
-      onViewProvider(provider);
+      onViewProvider(provider)
     }
-  };
+  }
 
   return (
     <div className="bg-[#fcfcfd] min-h-screen">
@@ -78,24 +78,24 @@ const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
                   <img src={provider.logo} alt={provider.name} className="w-full h-full object-contain" />
                 </div>
                 <div>
-                   <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-1">
+                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-1">
                      Implementation Partner
-                     <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                   </div>
-                   <div className="text-[16px] font-black group-hover:text-[#0071e3] transition-colors">{provider.name}</div>
+                    <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                  <div className="text-[16px] font-black group-hover:text-[#0071e3] transition-colors">{provider.name}</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-10">
-                 <div className="h-10 w-px bg-white/10 hidden sm:block"></div>
-                 <div>
-                    <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Global Accuracy</div>
-                    <div className="text-[28px] font-black text-[#0071e3]">94.2%</div>
-                 </div>
-                 <div>
-                    <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Latency</div>
-                    <div className="text-[28px] font-black text-[#0071e3]">&lt;180ms</div>
-                 </div>
+                <div className="h-10 w-px bg-white/10 hidden sm:block"></div>
+                <div>
+                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Global Accuracy</div>
+                  <div className="text-[28px] font-black text-[#0071e3]">94.2%</div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Latency</div>
+                  <div className="text-[28px] font-black text-[#0071e3]">&lt;180ms</div>
+                </div>
               </div>
             </div>
           </div>
@@ -174,22 +174,22 @@ const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
                   </div>
                 </div>
                 <div className="mt-12 pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-6">
-                   <div>
-                     <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Vector Store</div>
-                     <div className="text-[14px] font-black text-white">Milvus (On-Prem)</div>
-                   </div>
-                   <div>
-                     <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Embedding</div>
-                     <div className="text-[14px] font-black text-white">Custom Llama-3 8B</div>
-                   </div>
-                   <div>
-                     <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Infra</div>
-                     <div className="text-[14px] font-black text-white">H100 Cluster</div>
-                   </div>
-                   <div>
-                     <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Security</div>
-                     <div className="text-[14px] font-black text-white">Air-Gapped Proxy</div>
-                   </div>
+                  <div>
+                    <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Vector Store</div>
+                    <div className="text-[14px] font-black text-white">Milvus (On-Prem)</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Embedding</div>
+                    <div className="text-[14px] font-black text-white">Custom Llama-3 8B</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Infra</div>
+                    <div className="text-[14px] font-black text-white">H100 Cluster</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Security</div>
+                    <div className="text-[14px] font-black text-white">Air-Gapped Proxy</div>
+                  </div>
                 </div>
               </div>
 
@@ -200,31 +200,31 @@ const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
 
             {/* The Outcome */}
             <div className="space-y-8 pb-12">
-               <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-[11px] font-black uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-[11px] font-black uppercase tracking-widest">
                 <BarChart3 className="w-3.5 h-3.5" />
                 The Impact
               </div>
               <h2 className="text-[32px] font-black text-[#1d1d1f] tracking-tight">4,000+ Analyst hours saved per quarter.</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                 <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
-                    <TrendingUp className="w-8 h-8 text-green-500 mb-4" />
-                    <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">12x</div>
-                    <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Speed Increase</div>
-                    <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">In document review speed compared to previous manual indexing efforts.</p>
-                 </div>
-                 <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
-                    <Layers className="w-8 h-8 text-blue-500 mb-4" />
-                    <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">100%</div>
-                    <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Data Sovereignty</div>
-                    <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">Zero packets left the secure enterprise perimeter during inference.</p>
-                 </div>
-                 <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
-                    <Activity className="w-8 h-8 text-[#0071e3] mb-4" />
-                    <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">&lt;2s</div>
-                    <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Search Response</div>
-                    <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">Average retrieval time across 1.2M financial records and archives.</p>
-                 </div>
+                <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
+                  <TrendingUp className="w-8 h-8 text-green-500 mb-4" />
+                  <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">12x</div>
+                  <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Speed Increase</div>
+                  <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">In document review speed compared to previous manual indexing efforts.</p>
+                </div>
+                <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
+                  <Layers className="w-8 h-8 text-blue-500 mb-4" />
+                  <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">100%</div>
+                  <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Data Sovereignty</div>
+                  <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">Zero packets left the secure enterprise perimeter during inference.</p>
+                </div>
+                <div className="p-8 bg-white border border-gray-100 rounded-3xl shadow-sm">
+                  <Activity className="w-8 h-8 text-[#0071e3] mb-4" />
+                  <div className="text-[32px] font-black text-[#1d1d1f] leading-tight">&lt;2s</div>
+                  <div className="text-[13px] font-bold text-gray-400 uppercase tracking-widest">Search Response</div>
+                  <p className="mt-4 text-[14px] text-gray-500 font-medium leading-relaxed">Average retrieval time across 1.2M financial records and archives.</p>
+                </div>
               </div>
 
               <blockquote className="bg-[#fbfcfd] p-10 rounded-[32px] border-l-4 border-[#0071e3] italic text-[20px] font-medium text-gray-600 leading-relaxed shadow-sm">
@@ -279,24 +279,24 @@ const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
                 </div>
 
                 <div className="pt-6 border-t border-gray-50">
-                   <button className="w-full bg-[#0071e3] hover:bg-[#0077ed] text-white py-4 rounded-xl font-black text-[13px] shadow-lg shadow-blue-500/10 transition-all flex items-center justify-center gap-2 group">
+                  <button className="w-full bg-[#0071e3] hover:bg-[#0077ed] text-white py-4 rounded-xl font-black text-[13px] shadow-lg shadow-blue-500/10 transition-all flex items-center justify-center gap-2 group">
                       Request Similar Audit
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                   </button>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </button>
                 </div>
               </div>
             </div>
 
             <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-[32px] p-8 text-white relative overflow-hidden shadow-2xl">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-[50px] rounded-full"></div>
-               <Globe className="w-10 h-10 mb-6 opacity-40" />
-               <h4 className="text-[20px] font-black leading-tight mb-4">Enterprise AI Matching</h4>
-               <p className="text-[13px] text-white/70 font-medium mb-8">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-[50px] rounded-full"></div>
+              <Globe className="w-10 h-10 mb-6 opacity-40" />
+              <h4 className="text-[20px] font-black leading-tight mb-4">Enterprise AI Matching</h4>
+              <p className="text-[13px] text-white/70 font-medium mb-8">
                  Looking for a partner with deep expertise in Sovereign Finance or RAG security?
-               </p>
-               <button className="w-full bg-white text-blue-700 py-3 rounded-xl font-black text-[12px] uppercase tracking-widest transition-all hover:bg-blue-50">
+              </p>
+              <button className="w-full bg-white text-blue-700 py-3 rounded-xl font-black text-[12px] uppercase tracking-widest transition-all hover:bg-blue-50">
                  Speak with an Analyst
-               </button>
+              </button>
             </div>
           </div>
         </div>
@@ -318,30 +318,30 @@ const CaseStudyDetail: React.FC<Props> = ({ onBack, onViewProvider }) => {
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="group bg-[#fcfcfd] border border-gray-100 p-8 rounded-[40px] hover:shadow-xl transition-all cursor-pointer">
-               <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-[#0071e3] rounded-full text-[9px] font-black uppercase tracking-widest mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-[#0071e3] rounded-full text-[9px] font-black uppercase tracking-widest mb-6">
                   Healthcare
-               </div>
-               <h3 className="text-[24px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors mb-4">AI-Augmented Radiology for Oncology</h3>
-               <p className="text-[15px] text-gray-500 font-medium leading-relaxed mb-8">Diagnostic speed increased by 35% with Zero-Shot classification.</p>
-               <div className="flex items-center gap-2 text-[14px] font-black text-[#1d1d1f]">
+              </div>
+              <h3 className="text-[24px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors mb-4">AI-Augmented Radiology for Oncology</h3>
+              <p className="text-[15px] text-gray-500 font-medium leading-relaxed mb-8">Diagnostic speed increased by 35% with Zero-Shot classification.</p>
+              <div className="flex items-center gap-2 text-[14px] font-black text-[#1d1d1f]">
                  View Project <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-               </div>
+              </div>
             </div>
             <div className="group bg-[#fcfcfd] border border-gray-100 p-8 rounded-[40px] hover:shadow-xl transition-all cursor-pointer">
-               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[9px] font-black uppercase tracking-widest mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[9px] font-black uppercase tracking-widest mb-6">
                   Legal
-               </div>
-               <h3 className="text-[24px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors mb-4">Automated M&A Due Diligence Suite</h3>
-               <p className="text-[15px] text-gray-500 font-medium leading-relaxed mb-8">Saving paralegal teams 12,000 hours per acquisition cycle.</p>
-               <div className="flex items-center gap-2 text-[14px] font-black text-[#1d1d1f]">
+              </div>
+              <h3 className="text-[24px] font-black text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors mb-4">Automated M&A Due Diligence Suite</h3>
+              <p className="text-[15px] text-gray-500 font-medium leading-relaxed mb-8">Saving paralegal teams 12,000 hours per acquisition cycle.</p>
+              <div className="flex items-center gap-2 text-[14px] font-black text-[#1d1d1f]">
                  View Project <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-               </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default CaseStudyDetail;
+export default CaseStudyDetail
