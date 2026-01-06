@@ -114,6 +114,9 @@ const Header: React.FC<HeaderProps> = ({
               </div>
               <span className="text-[18px] lg:text-[22px] font-black tracking-tighter text-[#1d1d1f]">
                 CoreIndex<span className="text-[#0071e3]">.AI</span>
+                <span className="ml-1 text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full align-super">
+                  Alpha
+                </span>
               </span>
             </a>
             
