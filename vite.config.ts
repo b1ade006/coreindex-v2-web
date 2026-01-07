@@ -26,13 +26,13 @@ export default defineConfig(({ mode }) => {
             'react-vendor': ['react', 'react-dom'],
             'lucide': ['lucide-react'],
             'cms': [
-              './components/cms-dashboard/CmsDashboard',
-              './components/cms-add-provider/CmsAddProvider',
-              './components/cms-add-customer/CmsAddCustomer',
-              './components/cms-advertisers/CmsAdvertisers',
-              './components/cms-settings/CmsSettings',
-              './components/cms-taxonomy/CmsTaxonomy',
-              './components/cms-reviews/CmsReviews'
+              './src/components/cms-dashboard/CmsDashboard',
+              './src/components/cms-add-provider/CmsAddProvider',
+              './src/components/cms-add-customer/CmsAddCustomer',
+              './src/components/cms-advertisers/CmsAdvertisers',
+              './src/components/cms-settings/CmsSettings',
+              './src/components/cms-taxonomy/CmsTaxonomy',
+              './src/components/cms-reviews/CmsReviews'
             ]
           }
         }
