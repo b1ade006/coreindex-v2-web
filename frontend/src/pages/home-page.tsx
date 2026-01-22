@@ -63,7 +63,7 @@ function HomePage () {
   }, [navigate])
 
   const handleItemClick = useCallback((item: Industry | UseCase) => {
-    navigate('/search', { state: { category: item } })
+    navigate('/search', { state: { category: { id: item.id, name: item.name } } })
   }, [navigate])
 
   const handleViewAllProviders = useCallback(() => {
@@ -89,7 +89,7 @@ function HomePage () {
             title="Industry Segments" 
             items={INDUSTRIES.slice(0, 8)} 
             type="industry" 
-            onItemClick={handleItemClick} 
+            onItemClick={handleItemClick}
           />
         </div>
       </section>
